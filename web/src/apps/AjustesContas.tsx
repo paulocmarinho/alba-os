@@ -282,7 +282,9 @@ export function AjustesContas() {
         <p className="dica">
           {telaEntrada
             ? "Ao encerrar a sessão, a tela de entrada aparece com todas as contas."
-            : "A tela de entrada com as contas passa a funcionar depois que você reiniciar o computador."}
+            : entradaPedida
+              ? "A tela de entrada com as contas passa a funcionar depois que você reiniciar o computador."
+              : "Para trocar de conta, ligue a tela de entrada acima (experimental)."}
         </p>
       </div>
     </>
