@@ -1,0 +1,682 @@
+
+(process:1674): Gdk-WARNING **: 12:13:07.013: Cannot get portal org.freedesktop.portal.Settings version: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Settings”
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:07.030: Cannot get portal org.freedesktop.portal.Inhibit version: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Inhibit”
+alba-casca: desenho da tela: GLRenderer
+alba-casca: desenho da tela: GLRenderer
+alba-casca: desenho da tela: GLRenderer
+alba-casca: desenho da tela: GLRenderer
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:07.272: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:07.272: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:07.332: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:07.340: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:07.582: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:07.621: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:07.625: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:07.639: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+http://127.0.0.1:7070/main.js:13:70940: CONSOLE LOG [alba dock] iniciando 1024x124
+http://127.0.0.1:7070/main.js:13:71169: CONSOLE LOG [alba dock] sistema carregado
+http://127.0.0.1:7070/main.js:13:70940: CONSOLE LOG [alba barra] iniciando 1024x36
+http://127.0.0.1:7070/main.js:13:71169: CONSOLE LOG [alba barra] sistema carregado
+[casca] dock → {'tipo': 'regiao', 'x': 434.8000183105469, 'l': 154.60000610351562, 'y': 26, 'a': 88}
+[casca] dock → {'tipo': 'pronto'}
+/usr/share/alba/casca/casca.py:298: PyGIDeprecationWarning: Gio.DesktopAppInfo is deprecated; use GioUnix.DesktopAppInfo instead
+  info = Gio.DesktopAppInfo.new(fixo["desktop"])
+/usr/share/alba/casca/casca.py:260: PyGIDeprecationWarning: Gio.DesktopAppInfo is deprecated; use GioUnix.DesktopAppInfo instead
+  info = Gio.DesktopAppInfo.new(id_desktop)
+[casca] dock → {'y': 26, 'l': 154.60000610351562, 'a': 88, 'x': 434.8000183105469, 'tipo': 'regiao'}
+[casca] barra → {'tipo': 'pronto'}
+http://127.0.0.1:7070/main.js:13:70940: CONSOLE LOG [alba sobre] iniciando 1024x576
+http://127.0.0.1:7070/main.js:13:71169: CONSOLE LOG [alba sobre] sistema carregado
+[casca] sobre → {'tipo': 'dialogo', 'aberto': False}
+[casca] sobre → {'tipo': 'regiaoAvisos', 'r': None}
+http://127.0.0.1:7070/main.js:13:70940: CONSOLE LOG [alba fundo] iniciando 1024x576
+[casca] dock → {'x': 224.8000030517578, 'y': 26, 'a': 88, 'tipo': 'regiao', 'l': 574.6000366210938}
+[casca] sobre → {'tipo': 'pronto'}
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'x': 224.8000030517578, 'a': 88, 'l': 574.6000366210938}
+http://127.0.0.1:7070/main.js:13:71169: CONSOLE LOG [alba fundo] sistema carregado
+[casca] fundo → {'tipo': 'pronto'}
+[casca] dock → {'x': 224.8000030517578, 'y': 26, 'l': 574.6000366210938, 'tipo': 'regiao', 'a': 88}
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:10.620: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:10.621: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:10.622: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:10.622: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'a': 88, 'l': 574.6000366210938, 'x': 480.8000183105469, 'tipo': 'regiao', 'y': 26}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra → {'tipo': 'desbloquear-teste'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:47.819: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:13:47.819: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'y': 26, 'x': 480.8000183105469, 'tipo': 'regiao', 'l': 574.6000366210938, 'a': 88}
+[casca] dock → {'l': 574.6000366210938, 'x': 480.8000183105469, 'tipo': 'regiao', 'y': 26, 'a': 88}
+[casca] dock → {'y': 26, 'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938}
+[casca] dock → {'x': 480.8000183105469, 'l': 574.6000366210938, 'a': 88, 'tipo': 'regiao', 'y': 26}
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938, 'a': 88}
+[casca] dock → {'x': 480.8000183105469, 'a': 88, 'tipo': 'regiao', 'l': 574.6000366210938, 'y': 26}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'l': 574.6000366210938, 'a': 88, 'x': 480.8000183105469}
+[casca] dock → {'tipo': 'regiao', 'y': 26, 'l': 574.6000366210938, 'x': 480.8000183105469, 'a': 88}
+[casca] barra → {'tipo': 'lancar', 'desktop': 'firefox.desktop'}
+alba-casca: abrindo firefox.desktop
+[2012] Sandbox: CanCreateUserNamespace() clone() failure: EPERM
+[casca] dock → {'tipo': 'regiao', 'y': 26, 'l': 574.6000366210938, 'x': 480.8000183105469, 'a': 88}
+[casca] dock → {'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938, 'a': 88}
+[casca] dock → {'a': 88, 'y': 26, 'l': 574.6000366210938, 'x': 480.8000183105469, 'tipo': 'regiao'}
+[casca] dock → {'a': 88, 'tipo': 'regiao', 'l': 574.6000366210938, 'y': 26, 'x': 480.8000183105469}
+WARNING: Glycin running without sandbox. Bubblewrap (bwrap) doesn't work in the environment.
+[casca] dock → {'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938, 'a': 88, 'tipo': 'regiao'}
+[casca] dock → {'l': 574.6000366210938, 'x': 480.8000183105469, 'tipo': 'regiao', 'y': 26, 'a': 88}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'l': 574.6000366210938, 'a': 88, 'y': 26, 'tipo': 'regiao', 'x': 480.8000183105469}
+[casca] dock → {'x': 480.8000183105469, 'y': 26, 'tipo': 'regiao', 'l': 574.6000366210938, 'a': 88}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'y': 26, 'l': 574.6000366210938, 'tipo': 'regiao', 'a': 88, 'x': 480.8000183105469}
+[casca] dock → {'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938, 'a': 88}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938}
+[casca] barra → {'qual': 'calendario', 'tipo': 'painel'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:14:27.485: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:14:27.485: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'x': 480.8000183105469, 'a': 88, 'y': 26, 'tipo': 'regiao', 'l': 574.6000366210938}
+[casca] dock → {'l': 574.6000366210938, 'x': 480.8000183105469, 'y': 26, 'a': 88, 'tipo': 'regiao'}
+[casca] dock → {'l': 574.6000366210938, 'y': 26, 'x': 480.8000183105469, 'a': 88, 'tipo': 'regiao'}
+[casca] barra → {'tipo': 'painel', 'qual': 'calendario'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:14:30.618: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:14:30.618: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] barra → {'tipo': 'painel', 'qual': 'central'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:14:30.653: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:14:30.671: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'l': 574.6000366210938, 'tipo': 'regiao', 'x': 480.8000183105469, 'a': 88, 'y': 26}
+[casca] dock → {'y': 26, 'l': 574.6000366210938, 'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469}
+[casca] dock → {'l': 574.6000366210938, 'tipo': 'regiao', 'a': 88, 'x': 480.8000183105469, 'y': 26}
+[casca] barra → {'qual': 'central', 'tipo': 'painel'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:14:33.771: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:14:33.771: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'a': 88, 'x': 480.8000183105469, 'l': 574.6000366210938, 'tipo': 'regiao', 'y': 26}
+[casca] dock → {'y': 26, 'l': 574.6000366210938, 'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469}
+[casca] dock → {'x': 480.8000183105469, 'a': 88, 'tipo': 'regiao', 'l': 574.6000366210938, 'y': 26}
+[casca] dock → {'l': 574.6000366210938, 'a': 88, 'x': 480.8000183105469, 'y': 26, 'tipo': 'regiao'}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938}
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'l': 574.6000366210938, 'x': 480.8000183105469, 'a': 88}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938}
+[casca] dock → {'a': 88, 'y': 26, 'x': 480.8000183105469, 'tipo': 'regiao', 'l': 574.6000366210938}
+[casca] dock → {'a': 88, 'x': 480.8000183105469, 'l': 574.6000366210938, 'tipo': 'regiao', 'y': 26}
+[casca] barra → {'tipo': 'launchpad'}
+/usr/share/alba/casca/casca.py:463: PyGIDeprecationWarning: Gio.DesktopAppInfo is deprecated; use GioUnix.DesktopAppInfo instead
+  if not info.should_show() or not isinstance(info, Gio.DesktopAppInfo):
+
+(alba-casca:1674): Gdk-WARNING **: 12:14:43.916: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:14:43.916: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'tipo': 'regiao', 'x': 480.8000183105469, 'a': 88, 'l': 574.6000366210938, 'y': 26}
+[casca] dock → {'a': 88, 'x': 480.8000183105469, 'l': 574.6000366210938, 'y': 26, 'tipo': 'regiao'}
+[casca] dock → {'l': 574.6000366210938, 'y': 26, 'x': 480.8000183105469, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938, 'a': 88}
+[casca] dock → {'y': 26, 'x': 480.8000183105469, 'tipo': 'regiao', 'l': 574.6000366210938, 'a': 88}
+[casca] sobre → {'tipo': 'fecharSobre'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:14:50.438: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:14:50.438: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] sobre → {'tipo': 'regiaoAvisos', 'r': {'x': 1182, 'a': 74.67500305175781, 'y': 48, 'l': 340}}
+[casca] dock → {'a': 88, 'y': 26, 'l': 574.6000366210938, 'x': 480.8000183105469, 'tipo': 'regiao'}
+[casca] dock → {'a': 88, 'x': 480.8000183105469, 'l': 574.6000366210938, 'tipo': 'regiao', 'y': 26}
+[casca] dock → {'y': 26, 'l': 574.6000366210938, 'tipo': 'regiao', 'a': 88, 'x': 480.8000183105469}
+[casca] dock → {'x': 480.8000183105469, 'a': 88, 'y': 26, 'tipo': 'regiao', 'l': 574.6000366210938}
+[casca] dock → {'y': 26, 'x': 480.8000183105469, 'tipo': 'regiao', 'a': 88, 'l': 574.6000366210938}
+[casca] dock → {'a': 88, 'x': 480.8000183105469, 'y': 26, 'tipo': 'regiao', 'l': 574.6000366210938}
+[casca] dock → {'y': 26, 'l': 574.6000366210938, 'x': 480.8000183105469, 'a': 88, 'tipo': 'regiao'}
+[casca] dock → {'a': 88, 'tipo': 'regiao', 'y': 26, 'l': 574.6000366210938, 'x': 480.8000183105469}
+[casca] dock → {'l': 574.6000366210938, 'x': 480.8000183105469, 'y': 26, 'a': 88, 'tipo': 'regiao'}
+[casca] dock → {'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938, 'y': 26, 'a': 88}
+[casca] dock → {'y': 26, 'l': 574.6000366210938, 'x': 480.8000183105469, 'tipo': 'regiao', 'a': 88}
+[casca] sobre → {'tipo': 'regiaoAvisos', 'r': None}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'l': 574.6000366210938, 'tipo': 'regiao', 'x': 480.8000183105469, 'a': 88, 'y': 26}
+[casca] dock → {'x': 480.8000183105469, 'a': 88, 'l': 574.6000366210938, 'tipo': 'regiao', 'y': 26}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'y': 26, 'l': 574.6000366210938, 'x': 480.8000183105469}
+[casca] barra → {'tipo': 'painel', 'qual': 'rede'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:01.598: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:01.599: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'y': 26, 'x': 480.8000183105469, 'tipo': 'regiao', 'l': 574.6000366210938, 'a': 88}
+[casca] dock → {'a': 88, 'x': 480.8000183105469, 'tipo': 'regiao', 'y': 26, 'l': 574.6000366210938}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'x': 480.8000183105469, 'l': 574.6000366210938, 'y': 26}
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'l': 574.6000366210938, 'x': 480.8000183105469, 'a': 88}
+[casca] barra → {'tipo': 'fecharSobre'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:04.746: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:04.746: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] barra → {'tipo': 'painel', 'qual': 'calendario'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:05.762: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:05.762: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938, 'a': 88, 'y': 26}
+[casca] dock → {'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938, 'y': 26}
+[casca] dock → {'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938, 'a': 88}
+[casca] dock → {'a': 88, 'l': 574.6000366210938, 'y': 26, 'x': 480.8000183105469, 'tipo': 'regiao'}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938}
+[casca] barra → {'tipo': 'fecharSobre'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:08.891: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:08.891: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] barra → {'direcao': 1, 'tipo': 'alternar', 'manter': True}
+/usr/share/alba/casca/casca.py:279: PyGIDeprecationWarning: Gio.DesktopAppInfo is deprecated; use GioUnix.DesktopAppInfo instead
+  if Gio.DesktopAppInfo.new(candidato):
+/usr/share/alba/casca/casca.py:367: PyGIDeprecationWarning: Gio.DesktopAppInfo is deprecated; use GioUnix.DesktopAppInfo instead
+  nome = Gio.DesktopAppInfo.new(desktop).get_display_name()
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:09.907: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:09.907: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'y': 26, 'x': 480.8000183105469, 'a': 88, 'l': 574.6000366210938, 'tipo': 'regiao'}
+[casca] dock → {'x': 480.8000183105469, 'l': 574.6000366210938, 'tipo': 'regiao', 'y': 26, 'a': 88}
+[casca] dock → {'x': 480.8000183105469, 'tipo': 'regiao', 'l': 574.6000366210938, 'y': 26, 'a': 88}
+[casca] dock → {'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938}
+[casca] sobre → {'tipo': 'fecharSobre'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:13.101: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:13.101: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] barra → {'tipo': 'busca'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:14.084: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:14.084: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'l': 574.6000366210938, 'tipo': 'regiao', 'y': 26, 'a': 88, 'x': 480.8000183105469}
+[casca] dock → {'tipo': 'regiao', 'l': 574.6000366210938, 'y': 26, 'a': 88, 'x': 480.8000183105469}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'x': 480.8000183105469, 'l': 574.6000366210938, 'y': 26}
+[casca] sobre → {'tipo': 'fecharSobre'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:20.280: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:20.280: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] barra → {'tipo': 'busca'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:21.281: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:21.281: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'x': 480.8000183105469, 'tipo': 'regiao', 'l': 574.6000366210938, 'y': 26, 'a': 88}
+[casca] dock → {'a': 88, 'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938, 'tipo': 'regiao'}
+[casca] dock → {'l': 574.6000366210938, 'y': 26, 'x': 480.8000183105469, 'a': 88, 'tipo': 'regiao'}
+[casca] sobre → {'tipo': 'fecharSobre'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:25.487: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:15:25.487: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938, 'y': 26}
+[casca] dock → {'y': 26, 'l': 574.6000366210938, 'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469}
+[casca] dock → {'x': 480.8000183105469, 'a': 88, 'tipo': 'regiao', 'y': 26, 'l': 574.6000366210938}
+[casca] dock → {'a': 88, 'l': 574.6000366210938, 'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26}
+[casca] dock → {'y': 26, 'x': 480.8000183105469, 'l': 574.6000366210938, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'tipo': 'regiao', 'x': 480.8000183105469, 'a': 88, 'l': 574.6000366210938, 'y': 26}
+[casca] dock → {'y': 26, 'a': 88, 'l': 574.6000366210938, 'tipo': 'regiao', 'x': 480.8000183105469}
+[casca] dock → {'l': 574.6000366210938, 'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26}
+[casca] dock → {'x': 480.8000183105469, 'l': 574.6000366210938, 'a': 88, 'tipo': 'regiao', 'y': 26}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'a': 88, 'l': 574.6000366210938, 'y': 26, 'tipo': 'regiao', 'x': 480.8000183105469}
+[casca] dock → {'l': 574.6000366210938, 'x': 480.8000183105469, 'y': 26, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'a': 88, 'l': 574.6000366210938, 'x': 480.8000183105469}
+[casca] dock → {'y': 26, 'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938}
+[casca] dock → {'y': 26, 'a': 88, 'x': 480.8000183105469, 'l': 574.6000366210938, 'tipo': 'regiao'}
+[casca] dock → {'a': 88, 'y': 26, 'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938}
+[casca] barra → {'app': 'org.alba.loja', 'tipo': 'ativar-app'}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938, 'y': 26, 'a': 88}
+[casca] dock → {'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938, 'a': 88, 'y': 26}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'x': 480.8000183105469, 'l': 574.6000366210938, 'y': 26}
+[casca] dock → {'l': 574.6000366210938, 'y': 26, 'tipo': 'regiao', 'x': 480.8000183105469, 'a': 88}
+[casca] dock → {'x': 480.8000183105469, 'l': 574.6000366210938, 'y': 26, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938, 'a': 88}
+[casca] dock → {'y': 26, 'a': 88, 'x': 480.8000183105469, 'tipo': 'regiao', 'l': 574.6000366210938}
+[casca] barra → {'tipo': 'ativar-app', 'app': 'org.alba.ajustes'}
+[casca] dock → {'y': 26, 'a': 88, 'x': 480.8000183105469, 'l': 574.6000366210938, 'tipo': 'regiao'}
+[casca] dock → {'x': 480.8000183105469, 'y': 26, 'tipo': 'regiao', 'l': 574.6000366210938, 'a': 88}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'x': 480.8000183105469, 'a': 88, 'l': 574.6000366210938, 'y': 26, 'tipo': 'regiao'}
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938, 'a': 88}
+[casca] dock → {'l': 574.6000366210938, 'y': 26, 'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469}
+[casca] dock → {'l': 574.6000366210938, 'a': 88, 'y': 26, 'tipo': 'regiao', 'x': 480.8000183105469}
+[casca] barra → {'tipo': 'ativar-app', 'app': 'org.alba.ajustes'}
+[casca] dock → {'y': 26, 'l': 574.6000366210938, 'x': 480.8000183105469, 'tipo': 'regiao', 'a': 88}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'a': 88, 'y': 26, 'x': 480.8000183105469, 'tipo': 'regiao', 'l': 574.6000366210938}
+[casca] dock → {'a': 88, 'l': 574.6000366210938, 'y': 26, 'tipo': 'regiao', 'x': 480.8000183105469}
+[casca] dock → {'l': 574.6000366210938, 'tipo': 'regiao', 'x': 480.8000183105469, 'a': 88, 'y': 26}
+[casca] dock → {'a': 88, 'y': 26, 'tipo': 'regiao', 'l': 574.6000366210938, 'x': 480.8000183105469}
+[casca] dock → {'tipo': 'regiao', 'l': 574.6000366210938, 'y': 26, 'x': 480.8000183105469, 'a': 88}
+[casca] dock → {'y': 26, 'a': 88, 'l': 574.6000366210938, 'x': 480.8000183105469, 'tipo': 'regiao'}
+[casca] dock → {'l': 574.6000366210938, 'x': 480.8000183105469, 'tipo': 'regiao', 'y': 26, 'a': 88}
+[casca] dock → {'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938}
+[casca] barra → {'tipo': 'ativar-app', 'app': 'org.alba.ajustes'}
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'l': 574.6000366210938, 'a': 88, 'x': 480.8000183105469}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'a': 88, 'tipo': 'regiao', 'y': 26, 'l': 574.6000366210938, 'x': 480.8000183105469}
+[casca] dock → {'y': 26, 'l': 574.6000366210938, 'a': 88, 'x': 480.8000183105469, 'tipo': 'regiao'}
+[casca] dock → {'x': 480.8000183105469, 'tipo': 'regiao', 'y': 26, 'a': 88, 'l': 574.6000366210938}
+[casca] dock → {'y': 26, 'l': 574.6000366210938, 'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469}
+[casca] dock → {'tipo': 'regiao', 'y': 26, 'l': 574.6000366210938, 'x': 480.8000183105469, 'a': 88}
+[casca] dock → {'x': 480.8000183105469, 'tipo': 'regiao', 'a': 88, 'y': 26, 'l': 574.6000366210938}
+[casca] barra → {'tipo': 'ativar-app', 'app': 'org.alba.ajustes'}
+[casca] dock → {'a': 88, 'x': 480.8000183105469, 'l': 574.6000366210938, 'y': 26, 'tipo': 'regiao'}
+[casca] dock → {'tipo': 'regiao', 'y': 26, 'a': 88, 'l': 574.6000366210938, 'x': 480.8000183105469}
+[casca] dock → {'x': 480.8000183105469, 'l': 574.6000366210938, 'tipo': 'regiao', 'y': 26, 'a': 88}
+[casca] dock → {'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938, 'tipo': 'regiao', 'a': 88}
+[casca] barra → {'tipo': 'escala'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:25.513: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:25.518: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'x': 480.8000183105469, 'y': 26, 'a': 88, 'tipo': 'regiao', 'l': 574.6000366210938}
+[casca] dock → {'x': 480.8000183105469, 'l': 574.6000366210938, 'a': 88, 'tipo': 'regiao', 'y': 26}
+[casca] dock → {'x': 480.8000183105469, 'l': 574.6000366210938, 'y': 26, 'a': 88, 'tipo': 'regiao'}
+[casca] dock → {'l': 574.6000366210938, 'x': 480.8000183105469, 'a': 88, 'tipo': 'regiao', 'y': 26}
+[casca] dock → {'x': 480.8000183105469, 'l': 574.6000366210938, 'tipo': 'regiao', 'y': 26, 'a': 88}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'l': 574.6000366210938, 'y': 26, 'x': 480.8000183105469}
+[casca] dock → {'y': 26, 'x': 480.8000183105469, 'tipo': 'regiao', 'l': 574.6000366210938, 'a': 88}
+[casca] barra → {'tipo': 'ativar-app', 'app': 'org.alba.ajustes'}
+[casca] dock → {'l': 574.6000366210938, 'a': 88, 'tipo': 'regiao', 'y': 26, 'x': 480.8000183105469}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'y': 26, 'l': 574.6000366210938, 'a': 88, 'x': 480.8000183105469, 'tipo': 'regiao'}
+[casca] dock → {'tipo': 'regiao', 'l': 574.6000366210938, 'y': 26, 'a': 88, 'x': 480.8000183105469}
+[casca] dock → {'l': 574.6000366210938, 'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26}
+[casca] dock → {'x': 480.8000183105469, 'y': 26, 'tipo': 'regiao', 'l': 574.6000366210938, 'a': 88}
+[casca] barra → {'tipo': 'escala'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:33.738: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:33.745: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938}
+[casca] dock → {'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26, 'a': 88, 'l': 574.6000366210938}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra → {'tipo': 'escala'}
+/usr/share/alba/casca/casca.py:326: PyGIDeprecationWarning: Gio.DesktopAppInfo is deprecated; use GioUnix.DesktopAppInfo instead
+  nome = Gio.DesktopAppInfo.new(desktop).get_display_name()
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:37.746: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:37.746: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'a': 88, 'y': 26, 'tipo': 'regiao', 'l': 647.6000366210938, 'x': 444}
+[casca] dock → {'y': 26, 'l': 647.6000366210938, 'tipo': 'regiao', 'a': 88, 'x': 444}
+[casca] dock → {'x': 444, 'l': 647.6000366210938, 'y': 26, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'a': 88, 'y': 26, 'x': 444, 'l': 647.6000366210938, 'tipo': 'regiao'}
+[casca] dock → {'tipo': 'regiao', 'x': 444, 'y': 26, 'l': 647.6000366210938, 'a': 88}
+[casca] dock → {'a': 88, 'l': 647.6000366210938, 'x': 444, 'tipo': 'regiao', 'y': 26}
+[casca] dock → {'a': 88, 'x': 444, 'tipo': 'regiao', 'y': 26, 'l': 647.6000366210938}
+[casca] dock → {'a': 88, 'l': 647.6000366210938, 'x': 444, 'tipo': 'regiao', 'y': 26}
+[casca] barra → {'tipo': 'menuDock', 'x': 820, 'item': {'ativa': False, 'nome': 'Monitor de Atividade', 'fixar': 'monitor', 'app': 'monitor', 'janelas': [], 'fixo': True, 'chave': 'monitor', 'tipo': 'alba'}}
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:41.971: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:41.971: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'y': 26, 'x': 444, 'l': 647.6000366210938, 'a': 88, 'tipo': 'regiao'}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'x': 444, 'y': 26, 'l': 647.6000366210938}
+[casca] dock → {'l': 647.6000366210938, 'a': 88, 'x': 444, 'y': 26, 'tipo': 'regiao'}
+[casca] dock → {'x': 444, 'l': 647.6000366210938, 'tipo': 'regiao', 'y': 26, 'a': 88}
+[casca] dock → {'a': 88, 'l': 647.6000366210938, 'tipo': 'regiao', 'x': 444, 'y': 26}
+[casca] barra → {'tipo': 'fecharSobre'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:45.195: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:45.195: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] barra → {'tipo': 'escala'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:46.242: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:46.253: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] barra → {'tipo': 'launchpad'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:46.300: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:46.328: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'y': 26, 'a': 88, 'tipo': 'regiao', 'x': 444, 'l': 647.6000366210938}
+[casca] dock → {'tipo': 'regiao', 'x': 444, 'l': 647.6000366210938, 'a': 88, 'y': 26}
+[casca] dock → {'y': 26, 'a': 88, 'tipo': 'regiao', 'x': 444, 'l': 647.6000366210938}
+[casca] dock → {'tipo': 'regiao', 'y': 26, 'l': 647.6000366210938, 'a': 88, 'x': 444}
+[casca] dock → {'y': 26, 'x': 444, 'l': 647.6000366210938, 'a': 88, 'tipo': 'regiao'}
+[casca] dock → {'y': 26, 'l': 647.6000366210938, 'a': 88, 'x': 444, 'tipo': 'regiao'}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'l': 647.6000366210938, 'y': 26, 'x': 444}
+[casca] dock → {'l': 647.6000366210938, 'x': 444, 'tipo': 'regiao', 'y': 26, 'a': 88}
+[casca] sobre → {'tipo': 'fecharSobre'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:50.454: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:50.454: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra → {'tipo': 'escala'}
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:51.439: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:1674): Gdk-WARNING **: 12:16:51.445: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'l': 574.6000366210938, 'tipo': 'regiao', 'a': 88, 'x': 480.8000183105469, 'y': 26}
+[casca] dock → {'a': 88, 'x': 480.8000183105469, 'y': 26, 'tipo': 'regiao', 'l': 574.6000366210938}
+[casca] dock → {'a': 88, 'x': 480.8000183105469, 'y': 26, 'tipo': 'regiao', 'l': 574.6000366210938}
+[casca] dock → {'a': 88, 'y': 26, 'tipo': 'regiao', 'x': 480.8000183105469, 'l': 574.6000366210938}
+[casca] dock → {'tipo': 'regiao', 'y': 26, 'l': 574.6000366210938, 'x': 480.8000183105469, 'a': 88}
+[casca] dock → {'x': 480.8000183105469, 'l': 574.6000366210938, 'y': 26, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'y': 26, 'l': 647.6000366210938, 'x': 444, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'x': 444, 'l': 647.6000366210938, 'a': 88}
+[casca] dock → {'a': 88, 'l': 647.6000366210938, 'tipo': 'regiao', 'y': 26, 'x': 444}
+[casca] dock → {'x': 444, 'y': 26, 'l': 647.6000366210938, 'a': 88, 'tipo': 'regiao'}
+[casca] dock → {'y': 26, 'x': 444, 'tipo': 'regiao', 'l': 647.6000366210938, 'a': 88}
+[casca] dock → {'a': 88, 'tipo': 'regiao', 'y': 26, 'l': 647.6000366210938, 'x': 444}
+[casca] dock → {'l': 647.6000366210938, 'tipo': 'regiao', 'y': 26, 'a': 88, 'x': 444}
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'a': 88, 'x': 444, 'l': 647.6000366210938}
+[casca] dock → {'y': 26, 'l': 647.6000366210938, 'a': 88, 'x': 444, 'tipo': 'regiao'}
+[casca] dock → {'x': 444, 'l': 647.6000366210938, 'a': 88, 'tipo': 'regiao', 'y': 26}
+[casca] dock → {'x': 444, 'l': 647.6000366210938, 'tipo': 'regiao', 'y': 26, 'a': 88}
+[casca] dock → {'tipo': 'regiao', 'x': 444, 'a': 88, 'y': 26, 'l': 647.6000366210938}
+[casca] dock → {'l': 647.6000366210938, 'x': 444, 'y': 26, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'y': 26, 'a': 88, 'tipo': 'regiao', 'x': 444, 'l': 647.6000366210938}
+[casca] dock → {'l': 647.6000366210938, 'x': 444, 'tipo': 'regiao', 'y': 26, 'a': 88}
+[casca] dock → {'a': 88, 'y': 26, 'tipo': 'regiao', 'l': 647.6000366210938, 'x': 444}
+[casca] dock → {'tipo': 'regiao', 'y': 26, 'l': 647.6000366210938, 'a': 88, 'x': 444}
+[casca] dock → {'y': 26, 'l': 647.6000366210938, 'a': 88, 'tipo': 'regiao', 'x': 444}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'l': 647.6000366210938, 'y': 26, 'tipo': 'regiao', 'a': 88, 'x': 444}
+[casca] dock → {'x': 444, 'y': 26, 'tipo': 'regiao', 'l': 647.6000366210938, 'a': 88}
+[casca] dock → {'l': 647.6000366210938, 'x': 444, 'tipo': 'regiao', 'a': 88, 'y': 26}
+[casca] dock → {'l': 647.6000366210938, 'y': 26, 'tipo': 'regiao', 'x': 444, 'a': 88}
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'l': 647.6000366210938, 'x': 444, 'a': 88}
+[casca] dock → {'tipo': 'regiao', 'l': 647.6000366210938, 'a': 88, 'x': 444, 'y': 26}
+[casca] dock → {'x': 444, 'y': 26, 'l': 647.6000366210938, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'x': 444, 'a': 88, 'l': 647.6000366210938, 'y': 26, 'tipo': 'regiao'}
+[casca] dock → {'y': 26, 'a': 88, 'l': 647.6000366210938, 'x': 444, 'tipo': 'regiao'}
+[casca] dock → {'y': 26, 'x': 444, 'tipo': 'regiao', 'l': 647.6000366210938, 'a': 88}
+[casca] dock → {'x': 444, 'l': 647.6000366210938, 'tipo': 'regiao', 'y': 26, 'a': 88}
+[casca] dock → {'l': 647.6000366210938, 'y': 26, 'tipo': 'regiao', 'x': 444, 'a': 88}
+[casca] barra → {'tipo': 'ativar-app', 'app': 'org.alba.monitor'}
+[casca] dock → {'x': 444, 'y': 26, 'l': 647.6000366210938, 'a': 88, 'tipo': 'regiao'}
+[casca] dock → {'y': 26, 'a': 88, 'tipo': 'regiao', 'x': 444, 'l': 647.6000366210938}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'a': 88, 'tipo': 'regiao', 'y': 26, 'x': 444, 'l': 647.6000366210938}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'l': 647.6000366210938, 'y': 26, 'x': 444}
+[casca] dock → {'l': 647.6000366210938, 'x': 444, 'y': 26, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'a': 88, 'y': 26, 'tipo': 'regiao', 'l': 647.6000366210938, 'x': 444}
+[casca] dock → {'y': 26, 'tipo': 'regiao', 'a': 88, 'x': 444, 'l': 647.6000366210938}
+[casca] dock → {'y': 26, 'x': 444, 'a': 88, 'l': 647.6000366210938, 'tipo': 'regiao'}
+Terminated                 python3 /usr/share/alba/casca/casca.py "$@"
+alba-casca: a casca saiu (código 143).
+
+(process:3740): Gdk-WARNING **: 12:17:14.041: Cannot get portal org.freedesktop.portal.Settings version: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Settings”
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:14.058: Cannot get portal org.freedesktop.portal.Inhibit version: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Inhibit”
+alba-casca: desenho da tela: GLRenderer
+alba-casca: desenho da tela: GLRenderer
+alba-casca: desenho da tela: GLRenderer
+alba-casca: desenho da tela: GLRenderer
+/usr/share/alba/casca/casca.py:298: PyGIDeprecationWarning: Gio.DesktopAppInfo is deprecated; use GioUnix.DesktopAppInfo instead
+  info = Gio.DesktopAppInfo.new(fixo["desktop"])
+/usr/share/alba/casca/casca.py:260: PyGIDeprecationWarning: Gio.DesktopAppInfo is deprecated; use GioUnix.DesktopAppInfo instead
+  info = Gio.DesktopAppInfo.new(id_desktop)
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:14.292: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:14.292: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:14.348: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:14.356: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:14.570: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:14.570: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+http://127.0.0.1:7070/main.js:13:70940: CONSOLE LOG [alba dock] iniciando 1536x124
+http://127.0.0.1:7070/main.js:13:71169: CONSOLE LOG [alba dock] sistema carregado
+http://127.0.0.1:7070/main.js:13:70940: CONSOLE LOG [alba barra] iniciando 1536x36
+http://127.0.0.1:7070/main.js:13:71169: CONSOLE LOG [alba barra] sistema carregado
+[casca] dock → {'tipo': 'regiao', 'x': 690.7999877929688, 'l': 154.60000610351562, 'y': 26, 'a': 88}
+[casca] dock → {'tipo': 'pronto'}
+[casca] dock → {'y': 26, 'l': 154.60000610351562, 'a': 88, 'x': 690.7999877929688, 'tipo': 'regiao'}
+http://127.0.0.1:7070/main.js:13:70940: CONSOLE LOG [alba fundo] iniciando 1536x864
+http://127.0.0.1:7070/main.js:13:71169: CONSOLE LOG [alba fundo] sistema carregado
+[casca] dock → {'x': 480.8000183105469, 'y': 26, 'a': 88, 'tipo': 'regiao', 'l': 574.6000366210938}
+[casca] barra → {'tipo': 'pronto'}
+[casca] dock → {'l': 574.6000366210938, 'a': 88, 'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26}
+[casca] dock → {'x': 444, 'tipo': 'regiao', 'l': 647.6000366210938, 'y': 26, 'a': 88}
+[casca] dock → {'x': 444, 'a': 88, 'l': 647.6000366210938, 'y': 26, 'tipo': 'regiao'}
+[casca] fundo → {'tipo': 'pronto'}
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:14.841: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:14.841: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+http://127.0.0.1:7070/main.js:13:70940: CONSOLE LOG [alba sobre] iniciando 1536x864
+[casca] sobre → {'tipo': 'dialogo', 'aberto': False}
+[casca] sobre → {'tipo': 'regiaoAvisos', 'r': None}
+http://127.0.0.1:7070/main.js:13:71169: CONSOLE LOG [alba sobre] sistema carregado
+[casca] sobre → {'tipo': 'pronto'}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'tipo': 'regiao', 'l': 647.6000366210938, 'y': 26, 'x': 444, 'a': 88}
+[casca] dock → {'a': 88, 'l': 647.6000366210938, 'tipo': 'regiao', 'x': 444, 'y': 26}
+[casca] dock → {'l': 647.6000366210938, 'a': 88, 'x': 444, 'tipo': 'regiao', 'y': 26}
+[casca] dock → {'x': 444, 'y': 26, 'l': 647.6000366210938, 'a': 88, 'tipo': 'regiao'}
+[casca] dock → {'l': 647.6000366210938, 'tipo': 'regiao', 'x': 444, 'y': 26, 'a': 88}
+[casca] barra → {'tipo': 'busca'}
+/usr/share/alba/casca/casca.py:463: PyGIDeprecationWarning: Gio.DesktopAppInfo is deprecated; use GioUnix.DesktopAppInfo instead
+  if not info.should_show() or not isinstance(info, Gio.DesktopAppInfo):
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:23.032: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:23.032: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] sobre → {'tipo': 'fecharSobre'}
+[casca] sobre → {'tipo': 'dialogo', 'aberto': True}
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:27.096: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:27.096: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'a': 88, 'y': 26, 'tipo': 'regiao', 'l': 647.6000366210938, 'x': 444}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'x': 444, 'l': 647.6000366210938, 'y': 26}
+[casca] dock → {'tipo': 'regiao', 'l': 647.6000366210938, 'x': 444, 'a': 88, 'y': 26}
+[casca] dock → {'tipo': 'regiao', 'l': 647.6000366210938, 'x': 444, 'y': 26, 'a': 88}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra → {'tipo': 'fecharSobre'}
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:31.267: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:31.268: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'x': 444, 'y': 26, 'tipo': 'regiao', 'a': 88, 'l': 647.6000366210938}
+[casca] dock → {'a': 88, 'tipo': 'regiao', 'y': 26, 'x': 444, 'l': 647.6000366210938}
+[casca] dock → {'l': 574.6000366210938, 'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26, 'a': 88}
+[casca] dock → {'l': 574.6000366210938, 'x': 480.8000183105469, 'y': 26, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'y': 26, 'x': 480.8000183105469, 'l': 574.6000366210938, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'y': 26, 'x': 480.8000183105469, 'a': 88, 'l': 574.6000366210938, 'tipo': 'regiao'}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'y': 26, 'x': 480.8000183105469, 'l': 574.6000366210938}
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+[casca] dock → {'x': 480.8000183105469, 'tipo': 'regiao', 'y': 26, 'l': 574.6000366210938, 'a': 88}
+[casca] dock → {'a': 88, 'y': 26, 'l': 574.6000366210938, 'x': 480.8000183105469, 'tipo': 'regiao'}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra → {'tipo': 'escala'}
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:38.839: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:38.840: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'l': 574.6000366210938, 'tipo': 'regiao', 'a': 88, 'y': 26, 'x': 480.8000183105469}
+[casca] dock → {'l': 574.6000366210938, 'y': 26, 'a': 88, 'x': 480.8000183105469, 'tipo': 'regiao'}
+[casca] barra → {'tipo': 'escala'}
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:42.141: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-casca:3740): Gdk-WARNING **: 12:17:42.143: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[casca] dock → {'l': 574.6000366210938, 'x': 480.8000183105469, 'a': 88, 'tipo': 'regiao', 'y': 26}
+[casca] dock → {'l': 574.6000366210938, 'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26, 'a': 88}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'l': 574.6000366210938, 'tipo': 'regiao', 'x': 480.8000183105469, 'y': 26, 'a': 88}
+[casca] dock → {'tipo': 'regiao', 'l': 574.6000366210938, 'x': 480.8000183105469, 'a': 88, 'y': 26}
+[casca] dock → {'y': 26, 'x': 480.8000183105469, 'tipo': 'regiao', 'l': 574.6000366210938, 'a': 88}
+[casca] dock → {'y': 26, 'x': 480.8000183105469, 'a': 88, 'tipo': 'regiao', 'l': 574.6000366210938}
+[casca] dock → {'x': 480.8000183105469, 'y': 26, 'l': 574.6000366210938, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'x': 480.8000183105469, 'a': 88, 'tipo': 'regiao', 'y': 26, 'l': 574.6000366210938}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'l': 574.6000366210938, 'x': 480.8000183105469, 'y': 26, 'a': 88, 'tipo': 'regiao'}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'l': 574.6000366210938, 'y': 26, 'x': 480.8000183105469}
+[casca] dock → {'l': 574.6000366210938, 'x': 480.8000183105469, 'tipo': 'regiao', 'y': 26, 'a': 88}
+[casca] dock → {'x': 480.8000183105469, 'l': 574.6000366210938, 'tipo': 'regiao', 'y': 26, 'a': 88}
+[casca] dock → {'l': 647.6000366210938, 'a': 88, 'tipo': 'regiao', 'y': 26, 'x': 444}
+[casca] dock → {'tipo': 'regiao', 'l': 647.6000366210938, 'y': 26, 'x': 444, 'a': 88}
+[casca] dock → {'a': 88, 'x': 444, 'l': 647.6000366210938, 'y': 26, 'tipo': 'regiao'}
+[casca] dock → {'l': 647.6000366210938, 'y': 26, 'x': 444, 'tipo': 'regiao', 'a': 88}
+[casca] fundo: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] barra: visível=True 1920x45 view=1920x45 pronta=True
+[casca] dock: visível=True 1920x155 view=1920x155 pronta=True
+[casca] sobre: visível=True 1920x1080 view=1920x1080 pronta=True
+[casca] dock → {'l': 647.6000366210938, 'y': 26, 'a': 88, 'x': 444, 'tipo': 'regiao'}
+[casca] dock → {'a': 88, 'y': 26, 'tipo': 'regiao', 'x': 444, 'l': 647.6000366210938}
+[casca] dock → {'a': 88, 'y': 26, 'l': 647.6000366210938, 'x': 444, 'tipo': 'regiao'}
+[casca] dock → {'a': 88, 'x': 444, 'l': 647.6000366210938, 'tipo': 'regiao', 'y': 26}
+[casca] dock → {'x': 444, 'y': 26, 'l': 647.6000366210938, 'tipo': 'regiao', 'a': 88}
+[casca] dock → {'tipo': 'regiao', 'a': 88, 'l': 647.6000366210938, 'x': 444, 'y': 26}
+CONSOLE NETWORK ERROR WebSocket connection to 'ws://127.0.0.1:7070/ws/eventos' failed: WebSocket network error: Network process crashed.
+CONSOLE NETWORK ERROR WebSocket connection to 'ws://127.0.0.1:7070/ws/eventos' failed: WebSocket network error: Network process crashed.
+CONSOLE NETWORK ERROR WebSocket connection to 'ws://127.0.0.1:7070/ws/eventos' failed: WebSocket network error: Network process crashed.
+CONSOLE NETWORK ERROR WebSocket connection to 'ws://127.0.0.1:7070/ws/eventos' failed: WebSocket network error: Network process crashed.
+Terminated                 python3 /usr/share/alba/casca/casca.py "$@"
+alba-casca: a casca saiu (código 143).
