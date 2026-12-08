@@ -51,8 +51,9 @@ if [[ -f "$GRUB" ]]; then
   done
   novo="$(echo "$novo" | xargs)"
   sed -i -E "s|^GRUB_CMDLINE_LINUX_DEFAULT=.*|GRUB_CMDLINE_LINUX_DEFAULT=\"$novo\"|" "$GRUB"
-  grep -q '^GRUB_TIMEOUT_STYLE=' "$GRUB" && sed -i 's/^GRUB_TIMEOUT_STYLE=.*/GRUB_TIMEOUT_STYLE=hidden/' "$GRUB" \
-    || echo 'GRUB_TIMEOUT_STYLE=hidden' >>"$GRUB"
+  # O menu do início fica visível (3 s): é lá que está o "modo seguro".
+  grep -q '^GRUB_TIMEOUT_STYLE=' "$GRUB" && sed -i 's/^GRUB_TIMEOUT_STYLE=.*/GRUB_TIMEOUT_STYLE=menu/' "$GRUB" \
+    || echo 'GRUB_TIMEOUT_STYLE=menu' >>"$GRUB"
 fi
 
 # 4. Entre a abertura e a área de trabalho: sem texto do login automático na tela

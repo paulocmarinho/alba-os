@@ -15,6 +15,7 @@ mkdir -p "$L/web" "$L/servidor" "$L/sistema"
 cp -a "$RAIZ/web/dist/." "$L/web/"
 cp -a "$RAIZ/servidor/alba_servidor.py" "$RAIZ/servidor/pam.py" "$RAIZ/servidor/musica.py" "$RAIZ/servidor/loja.py" "$RAIZ/servidor/rede.py" "$RAIZ/servidor/notificacoes.py" "$RAIZ/servidor/busca.py" "$RAIZ/servidor/monitor.py" "$RAIZ/servidor/apps.py" "$L/servidor/"
 install -m755 "$RAIZ/sistema/instalar.sh" "$L/sistema/instalar.sh"
+install -m755 "$RAIZ/sistema/41_alba-seguro" "$L/sistema/41_alba-seguro"
 
 # Identidade da compilação (versão + commit + data), usada para saber se há atualização.
 if [[ -f "$RAIZ/compilacao.json" ]]; then

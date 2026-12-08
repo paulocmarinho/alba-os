@@ -173,8 +173,8 @@ arch-chroot "$ALVO" mkinitcpio -P
 
 progresso 93 "Instalando o carregador de boot"
 sed -i -e 's/^GRUB_DISTRIBUTOR=.*/GRUB_DISTRIBUTOR="Alba OS"/' \
-       -e 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=2/' \
-       -e 's/^#\?GRUB_TIMEOUT_STYLE=.*/GRUB_TIMEOUT_STYLE=hidden/' \
+       -e 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=3/' \
+       -e 's/^#\?GRUB_TIMEOUT_STYLE=.*/GRUB_TIMEOUT_STYLE=menu/' \
        -e 's/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=3 rd.udev.log_level=3 systemd.show_status=auto vt.global_cursor_default=0"/' \
        "$ALVO/etc/default/grub"
 if [[ $UEFI == 1 ]]; then
@@ -183,6 +183,9 @@ if [[ $UEFI == 1 ]]; then
 else
   arch-chroot "$ALVO" grub-install --target=i386-pc "$DISCO"
 fi
+# Opção "Alba OS (modo seguro)" no menu do início (sem animação e sem tela de entrada).
+install -m 755 /usr/share/alba/sistema/41_alba-seguro "$ALVO/etc/grub.d/41_alba-seguro"
+install -d "$ALVO/etc/alba" && touch "$ALVO/etc/alba/menu-seguro-1"
 arch-chroot "$ALVO" grub-mkconfig -o /boot/grub/grub.cfg
 
 progresso 98 "Finalizando"

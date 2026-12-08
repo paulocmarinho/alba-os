@@ -25,6 +25,7 @@ export function AjustesContas() {
   const [lista, setLista] = useState<Conta[] | null>(null);
   const [souAdmin, setSouAdmin] = useState(false);
   const [telaEntrada, setTelaEntrada] = useState(false);
+  const [entradaPedida, setEntradaPedida] = useState(false);
   const [criando, setCriando] = useState(false);
   const [ocupado, setOcupado] = useState(false);
   const [novo, setNovo] = useState({ nome: "", login: "", senha: "", senha2: "", admin: false, loginEditado: false });
@@ -37,6 +38,7 @@ export function AjustesContas() {
         setLista(r.contas);
         setSouAdmin(r.souAdmin);
         setTelaEntrada(r.telaEntrada);
+        setEntradaPedida(r.telaEntradaPedida);
       })
       .catch((e) => aviso(e.message));
   useEffect(() => {
@@ -111,6 +113,27 @@ export function AjustesContas() {
     );
   }
 
+  async function mudarTelaEntrada() {
+    const ligar = !entradaPedida;
+    if (
+      ligar &&
+      !(await confirmar({
+        titulo: "Ligar a tela de entrada?",
+        texto:
+          "Ao ligar o computador, aparece a escolha de conta e a senha. Ainda é experimental: no Hyper-V ela já deixou a tela preta. Se acontecer, escolha “Alba OS — modo de segurança” no menu do início e desligue aqui de novo.",
+        ok: "Ligar no próximo boot",
+      }))
+    )
+      return;
+    const atual = await minhaSenha();
+    if (atual === null) return;
+    const eu = lista?.find((c) => c.eu);
+    await fazer(
+      { acao: "entrada", login: eu?.login || "", ligar, senha_atual: atual },
+      ligar ? "A tela de entrada aparece no próximo boot." : "No próximo boot o Alba entra direto na sua conta.",
+    );
+  }
+
   async function criar(e: React.FormEvent) {
     e.preventDefault();
     setErroNovo("");
@@ -176,10 +199,12 @@ export function AjustesContas() {
                   <span>Administrador</span>
                   <Interruptor rotulo={`${c.nome} é administrador`} ligado={c.admin} aoMudar={() => !ocupado && mudarAdmin(c)} />
                 </label>
+                {telaEntrada && (
                 <label>
                   <span>Entrar sozinha ao ligar</span>
                   <Interruptor rotulo={`Entrar direto na conta de ${c.nome}`} ligado={c.automatico} aoMudar={() => !ocupado && automatico(c)} />
                 </label>
+                )}
               </div>
             )}
           </div>
@@ -238,6 +263,14 @@ export function AjustesContas() {
 
       <h3>Entrar e sair</h3>
       <div className="ajuste-grupo">
+        {souAdmin && (
+          <div className="setting-row">
+            <span>
+              <Icone name="lock" /> Tela de entrada ao ligar <em className="conta-selo">Experimental</em>
+            </span>
+            <Interruptor rotulo="Tela de entrada ao ligar" ligado={entradaPedida} aoMudar={() => !ocupado && mudarTelaEntrada()} />
+          </div>
+        )}
         <div className="setting-row">
           <span>
             <Icone name="user" /> Trocar de conta

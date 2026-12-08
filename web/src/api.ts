@@ -157,9 +157,10 @@ export type ItemMesa = {
 export type Conta = { login: string; nome: string; admin: boolean; eu: boolean; automatico: boolean };
 
 export const contas = {
-  listar: () => pedir<{ contas: Conta[]; souAdmin: boolean; telaEntrada: boolean }>("GET", "/api/contas"),
+  listar: () => pedir<{ contas: Conta[]; souAdmin: boolean; telaEntrada: boolean; telaEntradaPedida: boolean }>("GET", "/api/contas"),
   acao: (corpo: {
-    acao: "criar" | "senha" | "nome" | "admin" | "remover" | "automatico";
+    acao: "criar" | "senha" | "nome" | "admin" | "remover" | "automatico" | "entrada";
+    ligar?: boolean;
     login: string;
     nome?: string;
     admin?: boolean;

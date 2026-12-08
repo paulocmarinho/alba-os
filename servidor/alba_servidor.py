@@ -431,7 +431,8 @@ def api_contas(_q, _c):
     contas = _contas_lista()
     eu = next((c for c in contas if c["eu"]), None)
     return {"contas": contas, "souAdmin": bool(eu and eu["admin"]),
-            "telaEntrada": Path("/etc/alba/entrada-greetd").exists()}
+            "telaEntrada": Path("/etc/alba/entrada-greetd").exists(),
+            "telaEntradaPedida": Path("/etc/alba/entrada-pedida").exists() or Path("/etc/alba/entrada-greetd").exists()}
 
 
 def _trocar_senha_propria(atual: str, nova: str) -> None:
@@ -492,6 +493,8 @@ def api_contas_acao(_q, c):
         extra = ["1" if c.get("admin") else "0"]
     elif acao == "remover":
         extra = ["1" if c.get("apagar_arquivos") else "0"]
+    elif acao == "entrada":
+        extra = ["1" if c.get("ligar") else "0"]
     elif acao not in ("senha", "automatico"):
         raise ErroApi(400, "Ação desconhecida.")
     r = subprocess.run(["sudo", "-n", "/usr/local/bin/alba-atualizar", "--conta", acao, login, *extra],
@@ -812,8 +815,8 @@ def ajustes_do_sistema():
     falta = falta or (Path("/usr/bin/plymouth-set-default-theme").exists() and Path("/usr/local/bin/alba-abertura").exists()
                       and not Path("/etc/alba/abertura-1").exists())
     # Tela de entrada com as contas (greetd): passa a valer no próximo boot.
-    falta = falta or (Path("/usr/bin/greetd").exists() and Path("/usr/bin/alba-entrada").exists()
-                      and not Path("/etc/alba/entrada-greetd").exists() and not Path("/etc/alba/entrada-desligada").exists())
+    falta = falta or (Path("/etc/alba/entrada-pedida").exists() and Path("/usr/bin/greetd").exists()
+                      and Path("/usr/bin/alba-entrada").exists() and not Path("/etc/alba/entrada-greetd").exists())
     falta = falta or (Path("/etc/alba/entrada-greetd").exists() and not Path("/etc/systemd/system/greetd.service.d/alba.conf").exists())
     if falta and Path("/usr/local/bin/alba-atualizar").exists():
         subprocess.Popen(["sudo", "-n", "/usr/local/bin/alba-atualizar", "--ajustes"], stdout=subprocess.DEVNULL,

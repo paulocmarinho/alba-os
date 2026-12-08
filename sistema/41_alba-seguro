@@ -1,0 +1,8 @@
+#!/bin/sh
+# Alba OS: entrada "modo seguro" no menu do início. Liga sem a animação e sem a tela de entrada,
+# com o login de texto no tty1 (que abre o Alba normalmente). Para quando algo deixa a tela preta.
+export GRUB_DISABLE_SUBMENU=y GRUB_DISABLE_RECOVERY=true
+export GRUB_DISTRIBUTOR="Alba OS (modo seguro)"
+export GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 plymouth.enable=0 systemd.mask=greetd.service systemd.wants=getty@tty1.service"
+/etc/grub.d/10_linux | awk '/^menuentry /{if(feito)exit; dentro=1} dentro{print} dentro&&/^}/{feito=1; dentro=0}' \
+  | sed "s/gnulinux-simple-/alba-seguro-/"

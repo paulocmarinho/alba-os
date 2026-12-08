@@ -38,7 +38,7 @@ ExecStart=-/sbin/agetty -o '-p -f -- \\u' --noclear --autologin $usuario %I \$TE
 UNIT
   systemctl disable greetd.service >/dev/null 2>&1 || true
   systemctl enable getty@tty1.service >/dev/null 2>&1 || true
-  rm -f /etc/alba/entrada-greetd
+  rm -f /etc/alba/entrada-greetd /etc/alba/entrada-pedida
   touch /etc/alba/entrada-desligada
 }
 
@@ -76,13 +76,23 @@ aplicar_ajustes() {
     chown root:polkitd /etc/polkit-1/rules.d 2>/dev/null || true
     cmp -s "$S/50-alba.rules" /etc/polkit-1/rules.d/50-alba.rules || install -m 644 "$S/50-alba.rules" /etc/polkit-1/rules.d/50-alba.rules
   fi
+  # Menu do início visível por 3 s, com a opção "Alba OS (modo seguro)" (no Hyper-V não dá
+  # para chegar a um terminal de texto com Ctrl+Alt+F2, então a saída fica no menu).
+  if [[ -f /etc/default/grub && -x /usr/bin/grub-mkconfig && ! -e /etc/alba/menu-seguro-1 ]]; then
+    install -d /etc/alba
+    install -m 755 /usr/share/alba/sistema/41_alba-seguro /etc/grub.d/41_alba-seguro
+    sed -i -e 's/^GRUB_TIMEOUT_STYLE=.*/GRUB_TIMEOUT_STYLE=menu/' -e 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=3/' /etc/default/grub
+    grub-mkconfig -o /boot/grub/grub.cfg >/var/log/alba-menu.log 2>&1 && touch /etc/alba/menu-seguro-1
+  fi
   # Tela de abertura (refaz a inicialização só na primeira vez; volta atrás se falhar)
   [[ -x /usr/local/bin/alba-abertura ]] && /usr/local/bin/alba-abertura || true
   # Tela de entrada com as contas (greetd) no lugar do login automático pelo tty1. Vale a
   # partir do próximo boot; quem entrava sozinho continua entrando sozinho. O tty2 continua
   # com o login de texto, como saída de emergência (Ctrl+Alt+F2).
   [[ -e /etc/alba/entrada-greetd && -x /usr/bin/greetd ]] && entrada_servico
-  if [[ ! -e /etc/alba/entrada-greetd && ! -e /etc/alba/entrada-desligada && -x /usr/bin/greetd && -x /usr/bin/alba-entrada && -x /usr/bin/cage ]] \
+  # Só quando o usuário ligou em Ajustes › Contas (/etc/alba/entrada-pedida): no Hyper-V a tela
+  # de entrada já deixou a tela preta no boot, então ela não liga mais sozinha.
+  if [[ -e /etc/alba/entrada-pedida && ! -e /etc/alba/entrada-greetd && -x /usr/bin/greetd && -x /usr/bin/alba-entrada && -x /usr/bin/cage ]] \
      && getent passwd greeter >/dev/null; then
     local auto=""
     auto="$(sed -n 's/.*--autologin \([^ ]*\).*/\1/p' /etc/systemd/system/getty@tty1.service.d/autologin.conf 2>/dev/null | head -1)"
@@ -192,6 +202,11 @@ if [[ "${1:-}" == "--conta" ]]; then
       if [[ "${4:-0}" == 1 ]]; then userdel -r "$alvo" 2>/dev/null || userdel "$alvo"; else userdel "$alvo"; fi
       [[ -f /etc/greetd/config.toml ]] && grep -q "user = \"$alvo\"" /etc/greetd/config.toml && /usr/local/bin/alba-atualizar --entrada-auto ""
       echo "Pronto: conta removida." ;;
+    entrada)
+      # Ligar/desligar a tela de entrada com as contas (vale no próximo boot).
+      if [[ "${4:-0}" == 1 ]]; then exec /usr/local/bin/alba-atualizar --entrada-nova; fi
+      entrada_antiga "$quem"
+      echo "Pronto: no próximo boot o Alba entra direto na conta de $quem." ;;
     automatico)
       # alvo vazio = sempre pedir a senha ao ligar
       [[ -z "$alvo" ]] || e_pessoa "$alvo" || falhar "conta inválida."
@@ -210,6 +225,7 @@ if [[ "${1:-}" == "--entrada-antiga" ]]; then
 fi
 if [[ "${1:-}" == "--entrada-nova" ]]; then
   rm -f /etc/alba/entrada-desligada /etc/alba/entrada-greetd
+  install -d /etc/alba && touch /etc/alba/entrada-pedida
   aplicar_ajustes
   echo "Pronto: a tela de entrada volta no próximo boot."
   exit 0
