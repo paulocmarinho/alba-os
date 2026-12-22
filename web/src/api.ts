@@ -1,297 +1,343 @@
-// Comunicação com o servidor do sistema Alba (127.0.0.1, autenticado por cookie de sessão).
+// Client for Alba's system server (127.0.0.1, authenticated by a session cookie/token).
+// Errors come back as {"error": {"code", "message", "params"}}: ApiError carries the code, and
+// errorText() (i18n) turns it into text in the user's language.
+import type { Language } from "./i18n";
 
-export type Sistema = {
-  usuario: string;
-  nome: string;
-  maquina: string;
-  sistema: string;
-  versao: string;
+// ---------------------------------------------------------------- system and settings
+export type SystemInfo = {
+  user: string;
+  full_name: string;
+  hostname: string;
+  os_name: string;
+  version: string;
   kernel: string;
-  processador: string;
-  nucleos: number;
-  memoria_total: number;
-  memoria_usada: number;
-  disco_total: number;
-  disco_usado: number;
-  ligado_segundos: number;
+  cpu: string;
+  cores: number;
+  memory_total: number;
+  memory_used: number;
+  disk_total: number;
+  disk_used: number;
+  uptime_seconds: number;
   live: boolean;
-  casa: string;
+  home: string;
+  commit: string;
 };
 
-export type Config = {
-  tema: "claro" | "escuro";
-  destaque: string;
-  papel: string;
-  papel_arquivo?: string;
-  papel_definido?: boolean;
-  escala: number;
-  teclado: string;
-  relogio24h: boolean;
-  /** O vidro (barra, dock, painéis, barra de título) muda de tom com a hora do dia. */
-  vidro_horario?: boolean;
-  /** A cor de destaque acompanha o horário. */
-  destaque_auto?: boolean;
-  /** Apps fixos no dock, na ordem (null = a lista que vem com o Alba). */
-  dock?: string[] | null;
-  /** Lugar de cada ícone na área de trabalho: nome do arquivo → [coluna a partir da direita, linha]. */
-  mesa_posicoes?: Record<string, [number, number]>;
+export type Wallpaper = "rio" | "mountains" | "alba" | "custom";
+
+export type Settings = {
+  language: Language;
+  theme: "light" | "dark";
+  accent: string;
+  /** The accent colour follows the time of day. */
+  accent_auto: boolean;
+  /** The glass (bar, dock, panels, title bars) is tinted by the time of day. */
+  daylight_glass: boolean;
+  wallpaper: Wallpaper;
+  wallpaper_file: string;
+  wallpaper_chosen: boolean;
+  keyboard: string;
+  clock_24h: boolean;
+  scale: number;
+  /** Pinned dock items in order (null = Alba's default list). */
+  dock: string[] | null;
+  /** Place of each desktop icon: file name → [column from the right, row]. */
+  desktop_positions: Record<string, [number, number]>;
 };
 
-export type Teclado = { id: string; nome: string };
+// ---------------------------------------------------------------- files
+export type FileKind = "folder" | "image" | "video" | "audio" | "archive" | "text" | "pdf" | "file";
 
-export type Item = {
-  nome: string;
-  caminho: string;
-  tipo: "pasta" | "arquivo";
-  categoria: string;
-  tamanho?: number;
-  modificado?: number;
+export type FileItem = {
+  name: string;
+  path: string;
+  type: "folder" | "file";
+  kind: FileKind;
+  size?: number;
+  modified?: number;
+  /** Trash only: where the item came from. */
   original?: string;
 };
 
-export type Pasta = { caminho: string; pai: string | null; itens: Item[]; gravavel: boolean };
-export type Local = { nome: string; caminho: string; icone: string };
-export type Disco = { caminho: string; tamanho: number; modelo: string; removivel: boolean };
-export type Rede = {
+export type Folder = { path: string; parent: string | null; items: FileItem[]; writable: boolean };
+/** A sidebar place. `name` is null for "home" and "computer" (the interface names them). */
+export type Place = { id: string; name: string | null; path: string; icon: string };
+export type Drive = { device: string; label: string | null; size: number; mountpoint: string | null };
+export type FoundFile = { path: string; name: string; folder: boolean; location: string };
+
+export type DesktopItem = {
+  name: string;
+  path: string;
+  type: "folder" | "file" | "app";
+  kind: FileKind;
+  shortcut: boolean;
+  size: number;
+  alba_app?: string | null;
+  icon?: string;
+};
+
+// ---------------------------------------------------------------- network, sound, notifications
+export type NetworkStatus = {
+  has_wifi: boolean;
+  wifi_enabled: boolean;
+  wifi: { name: string; signal: number | null } | null;
+  wired: { name: string; device: string } | null;
   online: boolean;
-  conexoes: { dispositivo: string; tipo: string; estado: string; nome: string }[];
-  ips: string[];
+  addresses: string[];
 };
-export type Som = { disponivel: boolean; volume: number; mudo: boolean; placa?: boolean; bip?: boolean };
+export type WifiNetwork = { ssid: string; signal: number; secured: boolean; enterprise: boolean; active: boolean; saved?: boolean };
+export type Audio = { available: boolean; volume: number; muted: boolean; has_device?: boolean; beep?: boolean };
 
-export class ErroAlba extends Error {}
-
-async function pedir<T>(metodo: "GET" | "POST", rota: string, corpo?: unknown): Promise<T> {
-  const resp = await fetch(rota, {
-    method: metodo,
-    credentials: "same-origin",
-    headers: corpo === undefined ? {} : { "Content-Type": "application/json" },
-    body: corpo === undefined ? undefined : JSON.stringify(corpo),
-  });
-  let dados: any = {};
-  try {
-    dados = await resp.json();
-  } catch {
-    // resposta vazia
-  }
-  if (!resp.ok) throw new ErroAlba(dados.erro || `Erro ${resp.status}`);
-  return dados as T;
-}
-
-const q = (caminho: string) => encodeURIComponent(caminho);
-
-export type AppLoja = { id: string; nome: string; resumo: string; icone: string | null; instalado?: boolean };
-export type DetalheLoja = AppLoja & {
-  descricao: string;
-  capturas: string[];
-  desenvolvedor: string;
-  versao: string;
-  licenca: string;
-  site?: string;
-  verificado: boolean;
-  tamanho_download?: number | null;
-  tamanho_instalado?: number | null;
-};
-export type Vitrine = {
-  destaque: { id: string; titulo: string; texto: string; cor: string; app: AppLoja };
-  secoes: { titulo: string; apps: AppLoja[] }[];
-};
-export type TarefaLoja = { acao: string; progresso: number; estado: "rodando" | "pronto" | "erro"; texto: string; nome: string };
-export type InstaladoLoja = { id: string; nome: string; versao: string; tamanho: string };
-
-export type EstadoRede = {
-  tem_wifi: boolean;
-  wifi_ligado: boolean;
-  wifi: { nome: string; sinal: number | null } | null;
-  cabo: { nome: string; dispositivo: string } | null;
-  online: boolean;
-};
-export type RedeWifi = { ssid: string; sinal: number; segura: boolean; empresarial: boolean; ativa: boolean; salva: boolean };
-export type Notificacao = {
+export type OpenTarget = { app?: string; props?: Record<string, unknown>; desktop?: string } | null;
+export type Notification = {
   id: number;
   app: string;
-  titulo: string;
-  texto: string;
-  abrir: { app?: string; props?: Record<string, unknown>; desktop?: string } | null;
-  quando: number;
-  lida: boolean;
+  title: string;
+  text: string;
+  /** i18n key for notifications that come from Alba itself (title and text are then empty). */
+  key: string | null;
+  params: Record<string, string | number> | null;
+  open: OpenTarget;
+  time: number;
+  read: boolean;
 };
-export type EstadoNotificacoes = { lista: Notificacao[]; nao_perturbe: boolean; nao_lidas: number };
-export type Unidade = { dispositivo: string; nome: string; tamanho: number; montada: string | null };
-export type ArquivoAchado = { caminho: string; nome: string; pasta: boolean; onde: string };
+export type NotificationState = { items: Notification[]; do_not_disturb: boolean; unread: number };
 
-export const rede = {
-  estado: () => pedir<EstadoRede>("GET", "/api/rede/estado"),
-  redes: (buscar = false) => pedir<{ redes: RedeWifi[] }>("GET", `/api/rede/redes${buscar ? "?buscar=1" : ""}`),
-  wifi: (corpo: { acao: "ligar"; ligado: boolean } | { acao: "conectar"; ssid: string; senha?: string } | { acao: "desconectar" } | { acao: "esquecer"; ssid: string }) =>
-    pedir<EstadoRede>("POST", "/api/rede/wifi", corpo),
-};
-
-export const notificacoes = {
-  listar: () => pedir<EstadoNotificacoes>("GET", "/api/notificacoes"),
-  lidas: () => pedir<EstadoNotificacoes>("POST", "/api/notificacoes/acao", { acao: "lidas" }),
-  apagar: (id?: number) => pedir<EstadoNotificacoes>("POST", "/api/notificacoes/acao", { acao: "apagar", id }),
-  naoPerturbe: (ligado: boolean) => pedir<EstadoNotificacoes>("POST", "/api/notificacoes/acao", { acao: "nao_perturbe", ligado }),
-};
-
-export const arquivosExtra = {
-  colar: (itens: string[], destino: string, acao: "copiar" | "mover") => pedir<{ itens: string[] }>("POST", "/api/colar", { itens, destino, acao }),
-  unidades: () => pedir<{ unidades: Unidade[] }>("GET", "/api/unidades"),
-  montar: (dispositivo: string) => pedir<{ caminho: string | null }>("POST", "/api/unidade", { dispositivo, acao: "montar" }),
-  ejetar: (dispositivo: string) => pedir("POST", "/api/unidade", { dispositivo, acao: "ejetar" }),
-  abrirExterno: (caminho: string) => pedir("POST", "/api/abrir", { caminho }),
-  buscar: (q: string) => pedir<{ arquivos: ArquivoAchado[] }>("GET", `/api/busca/arquivos?q=${encodeURIComponent(q)}`),
-  novoArquivo: (pai: string, nome: string) => pedir<{ caminho: string }>("POST", "/api/arquivo/novo", { pai, nome }),
+// ---------------------------------------------------------------- accounts, store, apps, updates
+export type Account = { login: string; name: string; admin: boolean; me: boolean; autologin: boolean };
+export type AccountAction = {
+  action: "create" | "password" | "name" | "admin" | "remove" | "autologin" | "greeter";
+  login: string;
+  current_password: string;
+  new_password?: string;
+  name?: string;
+  admin?: boolean;
+  delete_files?: boolean;
+  enabled?: boolean;
 };
 
-export type ItemMesa = {
-  nome: string;
-  caminho: string;
-  tipo: "pasta" | "arquivo" | "app";
-  categoria: string;
-  atalho: boolean;
-  alba?: string | null;
-  icone?: string;
+export type StoreApp = { id: string; name: string; summary: string; icon: string | null; installed?: boolean };
+export type StoreDetails = StoreApp & {
+  description: string;
+  screenshots: string[];
+  developer: string;
+  version: string;
+  license: string;
+  website?: string;
+  verified: boolean;
+  download_size?: number | null;
+  installed_size?: number | null;
 };
+export type StoreSectionId = "music_video" | "chat_browse" | "games" | "work" | "create";
+export type Storefront = { featured: StoreApp; sections: { id: StoreSectionId; apps: StoreApp[] }[] };
+export type StoreTaskStep = "preparing" | "downloading" | "installing" | "updating" | "removing";
+export type StoreTask = {
+  action: "install" | "remove" | "update";
+  progress: number;
+  state: "running" | "done" | "error";
+  step: StoreTaskStep | "error";
+  name: string;
+  error?: string;
+};
+export type StoreInstalled = { id: string; name: string; version: string; size: string };
 
-export type Conta = { login: string; nome: string; admin: boolean; eu: boolean; automatico: boolean };
-
-export const contas = {
-  listar: () => pedir<{ contas: Conta[]; souAdmin: boolean; telaEntrada: boolean; telaEntradaPedida: boolean }>("GET", "/api/contas"),
-  acao: (corpo: {
-    acao: "criar" | "senha" | "nome" | "admin" | "remover" | "automatico" | "entrada";
-    ligar?: boolean;
-    login: string;
-    nome?: string;
-    admin?: boolean;
-    senha_atual: string;
-    senha_nova?: string;
-    apagar_arquivos?: boolean;
-  }) => pedir<{ ok: boolean }>("POST", "/api/contas", corpo),
-};
-
-export const mesa = {
-  listar: () => pedir<{ caminho: string; itens: ItemMesa[] }>("GET", "/api/mesa"),
-  atalho: (alvo: { caminho?: string; desktop?: string; alba?: string }) => pedir<{ caminho: string }>("POST", "/api/mesa/atalho", alvo),
-};
-
-export type AppMonitor = {
-  pid: number;
-  pids: number[];
-  nome: string;
-  icone: string;
-  alba: string | null;
-  desktop: string | null;
-  processos: number;
-  cpu: number;
-  memoria: number;
-  protegido: boolean;
-};
-export type AmostraMonitor = {
-  cpu: { total: number; nucleos: number[]; carga: number[] };
-  memoria: { total: number; usada: number; cache: number; swap_total: number; swap_usada: number };
-  disco: { leitura: number; escrita: number };
-  rede: { recebendo: number; enviando: number };
-  apps: AppMonitor[];
-  sistema: AppMonitor[];
-  total_processos: number;
-};
-export const monitor = {
-  amostra: () => pedir<AmostraMonitor>("GET", "/api/monitor"),
-  encerrar: (pids: number[], forcar = false) => pedir<{ encerrados: number }>("POST", "/api/monitor/encerrar", { pids, forcar }),
-  urlIcone: (nome: string) => `/api/icone?nome=${encodeURIComponent(nome)}`,
-};
-
-export type AppInstalado = {
+export type InstalledApp = {
   id: string;
   desktop: string;
-  nome: string;
-  icone: string;
-  origem: "sistema" | "loja";
-  pacote: string | null;
-  versao: string;
-  tamanho: number;
-  protegido: boolean;
-  motivo: string;
+  name: string;
+  icon: string;
+  source: "system" | "store";
+  package: string | null;
+  version: string;
+  size: number;
+  protected: boolean;
+  protected_reason: "part_of_alba" | "not_from_package" | null;
 };
-export type AppPadrao = { nome: string; atual: string | null; opcoes: { desktop: string; nome: string; icone: string }[] };
-export type AppAutoinicio = { id: string; nome: string; alba?: string; icone?: string; ligado: boolean };
-export type TudoAtualizacao = {
-  alba: InfoAtualizacao;
-  sistema?: { pendentes: number | null; pacotes: string[]; nucleo?: boolean; erro?: string };
-  loja?: { pendentes: number; apps: string[] };
-  reiniciar?: boolean;
+export type DefaultAppCategory = "browser" | "video" | "pdf" | "email";
+export type DefaultApp = { current: string | null; options: { desktop: string; name: string; icon: string }[] };
+export type AutostartApp = { id: string; name?: string; alba_app?: string; icon?: string; enabled: boolean };
+
+export type BuildInfo = { version: string; commit: string; date: number; build?: number; sleeve?: { version: string; commit: string } };
+export type UpdateInfo = { current: BuildInfo; latest: BuildInfo | null; available: boolean; live: boolean; error?: string };
+export type AllUpdates = {
+  alba: UpdateInfo;
+  system?: { pending: number | null; packages: string[]; kernel?: boolean; error?: string };
+  store?: { pending: number; apps: string[] };
+  reboot_required?: boolean;
+};
+export type UpdatePart = "alba" | "system" | "store";
+
+// ---------------------------------------------------------------- activity monitor
+export type MonitorApp = {
+  pid: number;
+  pids: number[];
+  name: string | null;
+  alba_app: string | null;
+  component: string | null;
+  icon: string;
+  desktop: string | null;
+  processes: number;
+  cpu: number;
+  memory: number;
+  protected: boolean;
+};
+export type MonitorSample = {
+  cpu: { total: number; cores: number[]; load: number[] };
+  memory: { total: number; used: number; cache: number; swap_total: number; swap_used: number };
+  disk: { read: number; write: number };
+  network: { received: number; sent: number };
+  apps: MonitorApp[];
+  system: MonitorApp[];
+  process_count: number;
+  user: string;
 };
 
-export const gerenciarApps = {
-  listar: () => pedir<{ apps: AppInstalado[]; tarefas: Record<string, TarefaLoja> }>("GET", "/api/apps"),
-  desinstalar: (a: AppInstalado, senha?: string) =>
-    pedir("POST", "/api/apps/desinstalar", { origem: a.origem, pacote: a.pacote, nome: a.nome, senha }),
-  padroes: () => pedir<Record<string, AppPadrao>>("GET", "/api/apps/padrao"),
-  definirPadrao: (categoria: string, desktop: string) => pedir<Record<string, AppPadrao>>("POST", "/api/apps/padrao", { categoria, desktop }),
-  autoinicio: () => pedir<{ apps: AppAutoinicio[] }>("GET", "/api/apps/autoinicio"),
-  definirAutoinicio: (id: string, ligado: boolean) => pedir<{ apps: AppAutoinicio[] }>("POST", "/api/apps/autoinicio", { id, ligado }),
-  atualizacoes: (forcar = false) => pedir<TudoAtualizacao>("GET", `/api/atualizacao/tudo${forcar ? "?forcar=1" : ""}`),
-  atualizar: (partes: ("alba" | "sistema" | "loja")[]) =>
-    pedir<{ ok: boolean; alba: boolean; sistema: boolean; loja: boolean; reiniciar: boolean }>("POST", "/api/atualizacao", { partes }),
-};
+// ---------------------------------------------------------------- installer
+export type InstallDisk = { path: string; size: number; model: string; removable: boolean };
+export type InstallOptions = { timezones: string[]; default_timezone: string; keyboards: string[]; languages: Language[] };
 
-export const loja = {
-  vitrine: () => pedir<Vitrine>("GET", "/api/loja/vitrine"),
-  buscar: (termo: string) => pedir<{ apps: AppLoja[] }>("GET", `/api/loja/buscar?q=${encodeURIComponent(termo)}`),
-  app: (id: string) => pedir<DetalheLoja>("GET", `/api/loja/app?id=${encodeURIComponent(id)}`),
-  instalados: () => pedir<{ apps: InstaladoLoja[]; tarefas: Record<string, TarefaLoja> }>("GET", "/api/loja/instalados"),
-  atualizacoes: () => pedir<{ apps: string[] }>("GET", "/api/loja/atualizacoes"),
-  instalar: (id: string, nome: string) => pedir("POST", "/api/loja/instalar", { id, nome }),
-  remover: (id: string, nome: string) => pedir("POST", "/api/loja/remover", { id, nome }),
-  atualizarTudo: () => pedir("POST", "/api/loja/atualizar", {}),
-};
+// ---------------------------------------------------------------- transport
+export class ApiError extends Error {
+  constructor(
+    readonly code: string,
+    readonly params: Record<string, string | number> = {},
+    readonly status = 0,
+  ) {
+    super(code);
+  }
+}
+
+async function request<T>(method: "GET" | "POST", route: string, body?: unknown): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(route, {
+      method,
+      credentials: "same-origin",
+      headers: body === undefined ? {} : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    throw new ApiError("offline");
+  }
+  let data: any = {};
+  try {
+    data = await response.json();
+  } catch {
+    // empty response
+  }
+  if (!response.ok) {
+    const error = data?.error;
+    throw new ApiError(error?.code || "generic", error?.params || {}, response.status);
+  }
+  return data as T;
+}
+
+const get = <T>(route: string) => request<T>("GET", route);
+const post = <T = { ok: boolean }>(route: string, body: unknown = {}) => request<T>("POST", route, body);
+const enc = encodeURIComponent;
 
 export const api = {
-  sistema: () => pedir<Sistema>("GET", "/api/sistema"),
-  locais: () => pedir<{ locais: Local[] }>("GET", "/api/locais"),
-  pasta: (caminho: string, ocultos = false) =>
-    pedir<Pasta>("GET", `/api/arquivos?caminho=${q(caminho)}${ocultos ? "&ocultos=1" : ""}`),
-  lerTexto: (caminho: string) =>
-    pedir<{ caminho: string; conteudo: string; gravavel: boolean }>("GET", `/api/texto?caminho=${q(caminho)}`),
-  gravarTexto: (caminho: string, conteudo: string) =>
-    pedir<{ ok: boolean; caminho: string }>("POST", "/api/texto", { caminho, conteudo }),
-  novaPasta: (pai: string, nome: string) => pedir<{ caminho: string }>("POST", "/api/pasta", { pai, nome }),
-  renomear: (caminho: string, nome: string) => pedir<{ caminho: string }>("POST", "/api/renomear", { caminho, nome }),
-  paraLixeira: (caminho: string) => pedir("POST", "/api/lixeira", { caminho }),
-  lixeira: () => pedir<{ itens: Item[] }>("GET", "/api/lixeira"),
-  restaurar: (caminho: string) => pedir("POST", "/api/lixeira/restaurar", { caminho }),
-  esvaziarLixeira: () => pedir("POST", "/api/lixeira/esvaziar", {}),
-  autenticar: (senha: string) => pedir<{ ok: boolean }>("POST", "/api/autenticar", { senha }),
-  config: () => pedir<{ config: Config; teclados: Teclado[] }>("GET", "/api/config"),
-  gravarConfig: (mudancas: Partial<Config>) => pedir<{ config: Config }>("POST", "/api/config", mudancas),
-  som: () => pedir<Som>("GET", "/api/som"),
-  gravarSom: (mudancas: Partial<Som>) => pedir<Som>("POST", "/api/som", mudancas),
-  rede: () => pedir<Rede>("GET", "/api/rede"),
-  energia: (acao: "desligar" | "reiniciar" | "sair") => pedir("POST", "/api/energia", { acao }),
-  discos: () => pedir<{ discos: Disco[] }>("GET", "/api/discos"),
-  fusos: () => pedir<{ fusos: string[]; padrao: string; teclados: Teclado[] }>("GET", "/api/fusos"),
-  recarregar: (sessao = false) => pedir<{ ok: boolean }>("POST", "/api/recarregar", { sessao }),
-  verAtualizacao: () => pedir<InfoAtualizacao>("GET", "/api/atualizacao"),
-  instalarAtualizacao: () => pedir<{ ok: boolean; atual: Compilacao }>("POST", "/api/atualizacao", {}),
-  urlArquivo: (caminho: string) => `/api/arquivo?caminho=${q(caminho)}`,
+  system: () => get<SystemInfo>("/api/system"),
+  settings: () => get<{ settings: Settings; keyboards: string[]; languages: Language[] }>("/api/settings"),
+  saveSettings: (changes: Partial<Settings>) => post<{ settings: Settings }>("/api/settings", changes),
+  authenticate: (password: string) => post<{ ok: boolean }>("/api/auth", { password }),
+  audio: () => get<Audio>("/api/audio"),
+  setAudio: (changes: Partial<Audio>) => post<Audio>("/api/audio", changes),
+  power: (action: "shutdown" | "restart" | "logout") => post("/api/power", { action }),
+  reload: (afterUpdate = false) => post("/api/reload", { after_update: afterUpdate }),
+  checkUpdate: () => get<UpdateInfo>("/api/update"),
+  installUpdate: () => post<{ ok: boolean; current: BuildInfo }>("/api/update", { parts: ["alba"] }),
 };
 
-export function abrirSocket(rota: string) {
-  const protocolo = location.protocol === "https:" ? "wss:" : "ws:";
-  return new WebSocket(`${protocolo}//${location.host}${rota}`);
-}
+export const files = {
+  places: () => get<{ places: Place[] }>("/api/places"),
+  list: (path: string, hidden = false) => get<Folder>(`/api/files?path=${enc(path)}${hidden ? "&hidden=1" : ""}`),
+  readText: (path: string) => get<{ path: string; content: string; writable: boolean }>(`/api/text?path=${enc(path)}`),
+  writeText: (path: string, content: string) => post<{ ok: boolean; path: string }>("/api/text", { path, content }),
+  newFolder: (parent: string, name: string) => post<{ path: string }>("/api/folder", { parent, name }),
+  newFile: (parent: string, name: string) => post<{ path: string }>("/api/file/new", { parent, name }),
+  rename: (path: string, name: string) => post<{ path: string }>("/api/rename", { path, name }),
+  paste: (items: string[], target: string, action: "copy" | "move") => post<{ items: string[] }>("/api/paste", { items, target, action }),
+  open: (path: string) => post("/api/open", { path }),
+  url: (path: string) => `/api/file?path=${enc(path)}`,
+  search: (q: string) => get<{ files: FoundFile[] }>(`/api/search/files?q=${enc(q)}`),
+  drives: () => get<{ drives: Drive[] }>("/api/drives"),
+  mount: (device: string) => post<{ path: string | null }>("/api/drive", { device, action: "mount" }),
+  eject: (device: string) => post("/api/drive", { device, action: "eject" }),
+};
 
-export function tamanhoLegivel(bytes = 0) {
-  const unidades = ["B", "KB", "MB", "GB", "TB"];
-  let n = bytes;
-  let i = 0;
-  while (n >= 1024 && i < unidades.length - 1) {
-    n /= 1024;
-    i++;
-  }
-  return `${n.toLocaleString("pt-BR", { maximumFractionDigits: n < 10 && i > 0 ? 1 : 0 })} ${unidades[i]}`;
-}
+export const trash = {
+  list: () => get<{ items: FileItem[] }>("/api/trash"),
+  add: (path: string) => post("/api/trash", { path }),
+  restore: (path: string) => post<{ path: string }>("/api/trash/restore", { path }),
+  empty: () => post("/api/trash/empty"),
+};
 
-export type Compilacao = { versao: string; commit: string; data: number };
-export type InfoAtualizacao = { atual: Compilacao; nova: Compilacao | null; disponivel: boolean; live: boolean; erro?: string };
+export const desktop = {
+  list: () => get<{ path: string; items: DesktopItem[] }>("/api/desktop"),
+  shortcut: (target: { path?: string; desktop?: string; alba_app?: string }) => post<{ path: string }>("/api/desktop/shortcut", target),
+};
+
+export const network = {
+  status: () => get<NetworkStatus>("/api/network"),
+  wifiNetworks: (rescan = false) => get<{ networks: WifiNetwork[] }>(`/api/network/wifi${rescan ? "?rescan=1" : ""}`),
+  wifi: (
+    body:
+      | { action: "enable"; enabled: boolean }
+      | { action: "connect"; ssid: string; password?: string }
+      | { action: "disconnect" }
+      | { action: "forget"; ssid: string },
+  ) => post<NetworkStatus>("/api/network/wifi", body),
+};
+
+export const notifications = {
+  list: () => get<NotificationState>("/api/notifications"),
+  markRead: () => post<NotificationState>("/api/notifications/action", { action: "mark_read" }),
+  remove: (id?: number) => post<NotificationState>("/api/notifications/action", { action: "delete", id }),
+  doNotDisturb: (enabled: boolean) => post<NotificationState>("/api/notifications/action", { action: "do_not_disturb", enabled }),
+};
+
+export const accounts = {
+  list: () => get<{ accounts: Account[]; is_admin: boolean; greeter_enabled: boolean; greeter_requested: boolean }>("/api/accounts"),
+  act: (body: AccountAction) => post("/api/accounts", body),
+};
+
+export const monitor = {
+  sample: () => get<MonitorSample>("/api/monitor"),
+  end: (pids: number[], force = false) => post<{ ended: number }>("/api/monitor/end", { pids, force }),
+  iconUrl: (name: string) => `/api/icon?name=${enc(name)}`,
+};
+
+export const apps = {
+  list: () => get<{ apps: InstalledApp[]; tasks: Record<string, StoreTask> }>("/api/apps"),
+  uninstall: (a: InstalledApp, password?: string) => post("/api/apps/uninstall", { source: a.source, package: a.package, name: a.name, password }),
+  defaults: () => get<Record<DefaultAppCategory, DefaultApp>>("/api/apps/defaults"),
+  setDefault: (category: DefaultAppCategory, desktopId: string) =>
+    post<Record<DefaultAppCategory, DefaultApp>>("/api/apps/defaults", { category, desktop: desktopId }),
+  autostart: () => get<{ apps: AutostartApp[] }>("/api/apps/autostart"),
+  setAutostart: (id: string, enabled: boolean) => post<{ apps: AutostartApp[] }>("/api/apps/autostart", { id, enabled }),
+  updates: (force = false) => get<AllUpdates>(`/api/update/all${force ? "?force=1" : ""}`),
+  update: (parts: UpdatePart[]) =>
+    post<{ ok: boolean; alba: boolean; system: boolean; store: boolean; reboot: boolean }>("/api/update", { parts }),
+};
+
+export const store = {
+  storefront: () => get<Storefront>("/api/store"),
+  search: (term: string) => get<{ apps: StoreApp[] }>(`/api/store/search?q=${enc(term)}`),
+  app: (id: string) => get<StoreDetails>(`/api/store/app?id=${enc(id)}`),
+  installed: () => get<{ apps: StoreInstalled[]; tasks: Record<string, StoreTask> }>("/api/store/installed"),
+  updates: () => get<{ apps: string[] }>("/api/store/updates"),
+  install: (id: string, name: string) => post("/api/store/install", { id, name }),
+  remove: (id: string, name: string) => post("/api/store/remove", { id, name }),
+  updateAll: () => post("/api/store/update"),
+};
+
+export const installer = {
+  disks: () => get<{ disks: InstallDisk[] }>("/api/install/disks"),
+  options: () => get<InstallOptions>("/api/install/options"),
+};
+
+export function openSocket(route: string) {
+  const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+  return new WebSocket(`${protocol}//${location.host}${route}`);
+}

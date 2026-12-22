@@ -57,7 +57,7 @@ def post_event(_query, body):
     if body.get("type") == "notify":  # e.g. alba-screenshot
         from . import notifications
         notifications.notify(str(body.get("app", "")), str(body.get("title", "")), str(body.get("text", "")),
-                             body.get("open"))
+                             body.get("open"), body.get("key"), body.get("params"))
         return {"ok": True}
     publish(body)
     return {"ok": True}

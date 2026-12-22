@@ -1,4 +1,4 @@
-/* Visual do Alba: base vinda do protótipo do Figma. */
+/* Alba's look: base from the Figma prototype. */
 @font-face {
   font-family: "Inter";
   src: url("./fonts/InterVariable.woff2") format("woff2");
@@ -263,7 +263,7 @@ button {
   border-bottom: 1px solid rgba(72, 77, 102, 0.12);
 }
 
-/* Controles de janela do Alba: cápsula de vidro à direita, ícones sempre visíveis. */
+/* Alba's window controls: glass pill on the right, icons always visible. */
 .window-controls {
   display: flex;
   align-items: center;
@@ -302,7 +302,7 @@ button {
 
 .window-controls .wc-close:hover {
   color: #ffffff;
-  background: var(--destaque);
+  background: var(--accent);
 }
 
 .window-controls button:active {
@@ -310,7 +310,7 @@ button {
 }
 
 .window-controls button:focus-visible {
-  outline: 2px solid var(--destaque);
+  outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 
@@ -324,7 +324,7 @@ button {
 }
 
 .desktop.dark .window-controls .wc-close:hover {
-  background: var(--destaque);
+  background: var(--accent);
 }
 
 .file-window .window-bar .window-actions {
@@ -889,7 +889,7 @@ button {
 
 .connection-row.enabled .round-icon {
   color: #f7f9ff;
-  background: var(--destaque);
+  background: var(--accent);
 }
 
 .connection-card strong,
@@ -945,7 +945,7 @@ button {
 }
 
 .switch.on {
-  background: var(--destaque);
+  background: var(--accent);
 }
 
 .switch.on span {
@@ -1262,7 +1262,7 @@ button {
 }
 
 .terminal-window .window-controls .wc-close:hover {
-  background: var(--destaque);
+  background: var(--accent);
 }
 
 .terminal-window .window-title {

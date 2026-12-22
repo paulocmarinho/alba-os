@@ -1,39 +1,39 @@
 import { useId, type ReactNode } from "react";
 
 /**
- * Ícones dos apps do Alba: formato arredondado, luz quente vindo de cima e sombra azulada
- * embaixo (a luz do amanhecer). Cada ícone tem versão clara e escura: as cores vêm de
- * variáveis CSS (--ic-a, --ic-b, --ic-glifo, --ic-acento) definidas por app em alba.css,
- * com outros valores dentro de `.dark`.
+ * Icons of Alba's apps: rounded shape, warm light from above and a bluish shadow below (the
+ * light of dawn). Each icon has a light and a dark version: the colours come from CSS variables
+ * (--ic-a, --ic-b, --ic-glyph, --ic-accent) defined per app in alba.css, with other values
+ * inside `.dark`.
  */
-export type IdArte =
+export type ArtId =
   | "apps"
-  | "arquivos"
-  | "musica"
+  | "files"
+  | "music"
   | "terminal"
-  | "notas"
-  | "loja"
-  | "ajustes"
+  | "notes"
+  | "store"
+  | "settings"
   | "monitor"
-  | "visualizador"
-  | "lixeira"
-  | "instalador";
+  | "viewer"
+  | "trash"
+  | "installer";
 
-const GLIFOS: Record<IdArte, ReactNode> = {
+const GLYPHS: Record<ArtId, ReactNode> = {
   apps: (
     <>
       {[27, 42, 57].flatMap((y) => [27, 42, 57].map((x) => (x === 42 && y === 42 ? null : <circle key={`${x}-${y}`} className="g" cx={x} cy={y} r="5" />)))}
       <circle className="ac" cx="42" cy="42" r="5.5" />
     </>
   ),
-  arquivos: (
+  files: (
     <>
       <path className="g" d="M19 30a4 4 0 0 1 4-4h12l5 5h21a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4z" />
       <path className="ac" d="M34 54a8 8 0 0 1 16 0z" />
       <path className="hz" d="M27 54h30" strokeWidth="2.4" strokeLinecap="round" />
     </>
   ),
-  musica: (
+  music: (
     <g className="gs" strokeWidth="12" strokeLinecap="round">
       <path d="M21 41 52 18" />
       <path d="M32 66 63 43" />
@@ -45,7 +45,7 @@ const GLIFOS: Record<IdArte, ReactNode> = {
       <path className="gs" d="M41 53h19" strokeWidth="4.5" strokeLinecap="round" />
     </>
   ),
-  notas: (
+  notes: (
     <>
       <rect className="g" x="23" y="17" width="38" height="50" rx="7" />
       <g className="acs" strokeWidth="3" strokeLinecap="round">
@@ -55,16 +55,16 @@ const GLIFOS: Record<IdArte, ReactNode> = {
       </g>
     </>
   ),
-  loja: (
+  store: (
     <>
       <path className="gs" d="M34 35v-4a8 8 0 0 1 16 0v4" strokeWidth="3.6" strokeLinecap="round" />
       <path className="g" d="M23 35h38l-3 28a4 4 0 0 1-4 3.6H30a4 4 0 0 1-4-3.6z" />
       <circle className="ac" cx="42" cy="52" r="6.5" />
     </>
   ),
-  ajustes: (
+  settings: (
     <>
-      <g className="gs suave" strokeWidth="3.5" strokeLinecap="round">
+      <g className="gs soft" strokeWidth="3.5" strokeLinecap="round">
         <path d="M23 30h38" />
         <path d="M23 42h38" />
         <path d="M23 54h38" />
@@ -80,13 +80,13 @@ const GLIFOS: Record<IdArte, ReactNode> = {
       <circle className="ac" cx="62" cy="28" r="5" />
     </>
   ),
-  visualizador: (
+  viewer: (
     <>
       <circle className="ac" cx="56" cy="31" r="7.5" />
       <path className="g" d="M17 63 36 39l10 12 8-8 13 20z" />
     </>
   ),
-  lixeira: (
+  trash: (
     <g className="gs" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
       <path d="M27 30h30" />
       <path d="M36 30v-4h12v4" />
@@ -94,7 +94,7 @@ const GLIFOS: Record<IdArte, ReactNode> = {
       <path d="M39 41v15M45 41v15" />
     </g>
   ),
-  instalador: (
+  installer: (
     <>
       <path className="g" d="M24 50a18 18 0 0 1 36 0z" />
       <g className="gs" strokeWidth="3.4" strokeLinecap="round">
@@ -105,10 +105,10 @@ const GLIFOS: Record<IdArte, ReactNode> = {
   ),
 };
 
-export function ArteApp({ id }: { id: IdArte }) {
+export function AppArtwork({ id }: { id: ArtId }) {
   const u = useId().replace(/[^a-zA-Z0-9]/g, "");
   return (
-    <svg className={`arte-app arte-${id}`} viewBox="0 0 84 84" aria-hidden="true" focusable="false">
+    <svg className={`art-app art-${id}`} viewBox="0 0 84 84" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={`f${u}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" style={{ stopColor: "var(--ic-a)" }} />
@@ -121,17 +121,17 @@ export function ArteApp({ id }: { id: IdArte }) {
         </linearGradient>
       </defs>
       <rect width="84" height="84" rx="20" fill={`url(#f${u})`} />
-      <rect className="luz" width="84" height="84" rx="20" fill={`url(#l${u})`} />
-      {GLIFOS[id]}
+      <rect className="light" width="84" height="84" rx="20" fill={`url(#l${u})`} />
+      {GLYPHS[id]}
     </svg>
   );
 }
 
-/** O ícone dentro da "pastilha" (.dock-icon) usada no dock, no Launchpad e nas listas. */
-export function IconeAlba({ id, className = "" }: { id: IdArte; className?: string }) {
+/** The icon inside the "tile" (.dock-icon) used in the dock, the Launchpad and lists. */
+export function AppIcon({ id, className = "" }: { id: ArtId; className?: string }) {
   return (
-    <span className={`dock-icon com-arte ${className}`}>
-      <ArteApp id={id} />
+    <span className={`dock-icon with-art ${className}`}>
+      <AppArtwork id={id} />
     </span>
   );
 }

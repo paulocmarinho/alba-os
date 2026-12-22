@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type NomeIcone =
+export type IconName =
   | "logo"
   | "wifi"
   | "bluetooth"
@@ -67,12 +67,12 @@ export type NomeIcone =
   | "heart"
   | "camera";
 
-export function Icone({
+export function Icon({
   name,
   size = 20,
   strokeWidth = 1.8,
 }: {
-  name: NomeIcone;
+  name: IconName;
   size?: number;
   strokeWidth?: number;
 }) {
@@ -88,7 +88,7 @@ export function Icone({
     "aria-hidden": true,
   };
 
-  const paths: Record<NomeIcone, ReactNode> = {
+  const paths: Record<IconName, ReactNode> = {
     logo: (
       <>
         <path d="M6.5 16.5a5.5 5.5 0 0 1 11 0" />

@@ -1,18 +1,18 @@
-/* Componentes próprios do Alba OS (janelas, bloqueio, apps, diálogos). */
+/* Alba OS's own components (windows, lock screen, apps, dialogs). */
 
 .desktop {
-  --destaque: #2d3d8e;
-  --vidro-cartao: rgba(255, 255, 255, 0.42);
-  --linha: rgba(73, 78, 100, 0.12);
-  --campo: rgba(255, 255, 255, 0.72);
-  --perigo: #c64553;
+  --accent: #2d3d8e;
+  --frost-card: rgba(255, 255, 255, 0.42);
+  --line: rgba(73, 78, 100, 0.12);
+  --field: rgba(255, 255, 255, 0.72);
+  --danger: #c64553;
   user-select: none;
 }
 
 .desktop.dark {
-  --vidro-cartao: rgba(255, 255, 255, 0.06);
-  --linha: rgba(255, 255, 255, 0.1);
-  --campo: rgba(255, 255, 255, 0.08);
+  --frost-card: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.1);
+  --field: rgba(255, 255, 255, 0.08);
 }
 
 .desktop input,
@@ -31,53 +31,53 @@
   opacity: 0.5;
 }
 
-/* ---------- botões genéricos ---------- */
-.desktop .primario,
-.desktop .instalador-acoes button,
-.desktop .dialogo-acoes button,
-.desktop .notas-barra button,
-.desktop .falha-inicio button {
+/* ---------- generic buttons ---------- */
+.desktop .primary,
+.desktop .installer-actions button,
+.desktop .dialog-actions button,
+.desktop .notes-bar button,
+.desktop .startup-failure button {
   height: 36px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 0 16px;
   color: var(--ink);
-  background: var(--campo);
-  border: 1px solid var(--linha);
+  background: var(--field);
+  border: 1px solid var(--line);
   border-radius: 11px;
   font-size: 13px;
   font-weight: 600;
 }
 
-.desktop .primario {
+.desktop .primary {
   color: #ffffff !important;
-  background: var(--destaque) !important;
+  background: var(--accent) !important;
   border-color: transparent !important;
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--destaque) 35%, transparent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
-.desktop .primario.perigo,
-.desktop .perigo.primario {
-  background: var(--perigo) !important;
+.desktop .primary.danger,
+.desktop .danger.primary {
+  background: var(--danger) !important;
   box-shadow: 0 6px 16px rgba(198, 69, 83, 0.3);
 }
 
 .desktop button.link {
   padding: 0;
-  color: var(--destaque);
+  color: var(--accent);
   background: none;
   border: 0;
   font-size: 12px;
   font-weight: 600;
 }
 
-/* ---------- barra superior ---------- */
+/* ---------- menu bar ---------- */
 .topbar .app-menu strong {
   font-size: 13px;
 }
 
-.menu-alba {
+.alba-menu {
   position: relative;
   display: flex;
   align-items: center;
@@ -95,8 +95,8 @@
   background: rgba(255, 255, 255, 0.18);
 }
 
-.menu-suspenso,
-.menu-contexto {
+.dropdown-menu,
+.context-menu {
   min-width: 230px;
   display: flex;
   flex-direction: column;
@@ -113,27 +113,27 @@
   font-size: 13px;
 }
 
-.menu-suspenso {
+.dropdown-menu {
   position: absolute;
   top: 32px;
   left: 0;
   z-index: 60;
 }
 
-.menu-contexto {
+.context-menu {
   position: fixed;
   z-index: 300;
 }
 
-.desktop.dark .menu-suspenso,
-.menu-contexto.escuro {
+.desktop.dark .dropdown-menu,
+.context-menu.theme-dark {
   color: #edeff5;
   background: rgba(25, 26, 42, 0.92);
   border-color: rgba(255, 255, 255, 0.12);
 }
 
-.menu-suspenso button,
-.menu-contexto button {
+.dropdown-menu button,
+.context-menu button {
   display: flex !important;
   align-items: center;
   gap: 9px;
@@ -146,17 +146,17 @@
   border-radius: 8px;
 }
 
-.menu-suspenso button:hover,
-.menu-contexto button:hover {
+.dropdown-menu button:hover,
+.context-menu button:hover {
   color: #ffffff;
-  background: var(--destaque, #2d3d8e);
+  background: var(--accent, #2d3d8e);
 }
 
-.menu-contexto button.perigo:hover {
+.context-menu button.danger:hover {
   background: #c64553;
 }
 
-.menu-suspenso hr {
+.dropdown-menu hr {
   width: 100%;
   height: 1px;
   margin: 4px 0;
@@ -169,7 +169,7 @@
   place-items: center;
 }
 
-.status-menu > span.desligado {
+.status-menu > span.off {
   opacity: 0.45;
 }
 
@@ -181,8 +181,8 @@
   text-transform: none;
 }
 
-/* ---------- janelas ---------- */
-.janela {
+/* ---------- windows ---------- */
+.app-window {
   border-radius: 20px;
   min-width: 0;
   transition:
@@ -190,20 +190,20 @@
     opacity 0.2s ease;
 }
 
-.janela.minimizada {
+.app-window.minimized {
   display: none;
 }
 
-.janela:not(.ativa) {
+.app-window:not(.activated) {
   box-shadow: 0 16px 40px rgba(15, 18, 38, 0.16);
 }
 
-.janela .window-bar {
+.app-window .window-bar {
   cursor: default;
   touch-action: none;
 }
 
-.janela .window-title {
+.app-window .window-title {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -214,18 +214,18 @@
   pointer-events: none;
 }
 
-.janela.ativa .window-title {
+.app-window.activated .window-title {
   color: var(--ink);
 }
 
-.barra-direita {
+.bar-right {
   margin-left: auto;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.janela-conteudo {
+.app-window-content {
   position: relative;
   flex: 1;
   min-height: 0;
@@ -234,12 +234,12 @@
   overflow: hidden;
 }
 
-.janela-conteudo > * {
+.app-window-content > * {
   flex: 1;
   min-height: 0;
 }
 
-.alca-redim {
+.resize-handle {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -254,7 +254,7 @@
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
-/* ---------- central de controle ---------- */
+/* ---------- control center ---------- */
 .desktop .connection-row {
   background: none;
   border: 0;
@@ -272,14 +272,14 @@
   opacity: 0.7;
 }
 
-.energia-card {
+.power-card {
   display: grid;
   grid-auto-flow: column;
   gap: 8px;
   margin-top: 10px;
 }
 
-.energia-card button {
+.power-card button {
   height: 40px;
   display: flex;
   align-items: center;
@@ -293,22 +293,22 @@
   font-weight: 600;
 }
 
-.desktop.dark .energia-card button {
+.desktop.dark .power-card button {
   background: rgba(255, 255, 255, 0.07);
   border-color: rgba(255, 255, 255, 0.1);
 }
 
-.energia-card button:hover {
+.power-card button:hover {
   color: #fff;
-  background: var(--destaque);
+  background: var(--accent);
 }
 
-.energia-card button.perigo:hover {
-  background: var(--perigo);
+.power-card button.danger:hover {
+  background: var(--danger);
 }
 
-/* ---------- tela de bloqueio ---------- */
-.tela-bloqueio {
+/* ---------- lock screen ---------- */
+.lock-screen {
   position: absolute;
   inset: 0;
   z-index: 50;
@@ -320,7 +320,7 @@
   animation: window-in 0.4s ease both;
 }
 
-.bloqueio-relogio {
+.lock-clock {
   margin-top: 7vh;
   display: flex;
   flex-direction: column;
@@ -328,13 +328,13 @@
   text-shadow: 0 2px 30px rgba(9, 12, 33, 0.35);
 }
 
-.bloqueio-data {
+.lock-date {
   font-size: 23px;
   font-weight: 600;
   opacity: 0.94;
 }
 
-.bloqueio-hora {
+.lock-time {
   margin-top: -6px;
   font-size: clamp(110px, 15vw, 190px);
   font-weight: 600;
@@ -344,7 +344,7 @@
   opacity: 0.92;
 }
 
-.bloqueio-entrar {
+.lock-enter {
   margin-top: auto;
   margin-bottom: 12vh;
   display: flex;
@@ -353,18 +353,18 @@
   gap: 10px;
 }
 
-.bloqueio-entrar strong {
+.lock-enter strong {
   font-size: 16px;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
 }
 
-.bloqueio-entrar small {
+.lock-enter small {
   min-height: 16px;
   font-size: 12px;
   opacity: 0.8;
 }
 
-.bloqueio-avatar {
+.lock-avatar {
   width: 70px;
   height: 70px;
   display: grid;
@@ -378,7 +378,7 @@
   box-shadow: 0 10px 30px rgba(9, 12, 33, 0.3);
 }
 
-.bloqueio-senha {
+.lock-password {
   width: 240px;
   height: 38px;
   display: flex;
@@ -391,7 +391,7 @@
   -webkit-backdrop-filter: blur(24px);
 }
 
-.bloqueio-senha input {
+.lock-password input {
   flex: 1;
   min-width: 0;
   color: #fff;
@@ -401,11 +401,11 @@
   font-size: 13px;
 }
 
-.bloqueio-senha input::placeholder {
+.lock-password input::placeholder {
   color: rgba(255, 255, 255, 0.75);
 }
 
-.bloqueio-senha button {
+.lock-password button {
   width: 30px;
   height: 30px;
   display: grid;
@@ -416,11 +416,11 @@
   border-radius: 50%;
 }
 
-.bloqueio-entrar.erro .bloqueio-senha {
-  animation: tremer 0.45s ease;
+.lock-enter.error .lock-password {
+  animation: shake 0.45s ease;
 }
 
-@keyframes tremer {
+@keyframes shake {
   20%,
   60% {
     transform: translateX(-9px);
@@ -431,7 +431,7 @@
   }
 }
 
-.bloqueio-energia {
+.lock-power {
   position: absolute;
   right: 22px;
   bottom: 20px;
@@ -439,7 +439,7 @@
   gap: 8px;
 }
 
-.bloqueio-energia button {
+.lock-power button {
   width: 38px;
   height: 38px;
   display: grid;
@@ -450,27 +450,27 @@
   border-radius: 50%;
 }
 
-/* ---------- Arquivos ---------- */
-.app-arquivos {
+/* ---------- Files ---------- */
+.app-files {
   display: grid;
 }
 
-.app-arquivos .sidebar {
+.app-files .sidebar {
   display: flex;
   flex-direction: column;
   overflow-y: auto;
 }
 
-.app-arquivos .storage {
+.app-files .storage {
   margin-top: auto;
 }
 
-.app-arquivos .file-content {
+.app-files .file-content {
   display: flex;
   flex-direction: column;
 }
 
-.app-arquivos .system-footer {
+.app-files .system-footer {
   margin-top: auto;
 }
 
@@ -484,25 +484,25 @@
   border-color: rgba(255, 255, 255, 0.08);
 }
 
-.barra-navegacao {
+.nav-bar {
   display: flex;
   align-items: center;
   gap: 6px;
   margin: -8px 0 14px;
 }
 
-.barra-navegacao > button {
+.nav-bar > button {
   width: 30px;
   height: 30px;
   display: grid;
   place-items: center;
   color: var(--ink);
-  background: var(--vidro-cartao);
-  border: 1px solid var(--linha);
+  background: var(--frost-card);
+  border: 1px solid var(--line);
   border-radius: 9px;
 }
 
-.barra-navegacao .window-actions {
+.nav-bar .window-actions {
   margin-left: auto;
 }
 
@@ -510,9 +510,9 @@
   cursor: default;
 }
 
-.folder-card.selecionado {
-  background: color-mix(in srgb, var(--destaque) 16%, transparent);
-  border-color: color-mix(in srgb, var(--destaque) 55%, transparent);
+.folder-card.chosen {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 .folder-copy strong {
@@ -521,7 +521,7 @@
   text-overflow: ellipsis;
 }
 
-.mais-opcoes {
+.more-options {
   display: grid;
   place-items: center;
   width: 22px;
@@ -531,35 +531,35 @@
   cursor: pointer;
 }
 
-.mais-opcoes:hover {
+.more-options:hover {
   color: var(--ink);
-  background: var(--vidro-cartao);
+  background: var(--frost-card);
 }
 
-.app-arquivos .folder-grid {
+.app-files .folder-grid {
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
 }
 
-.app-arquivos .folder-grid.list {
+.app-files .folder-grid.list {
   grid-template-columns: 1fr;
 }
 
-.arquivos-titulo {
+.files-title {
   margin-top: 18px;
 }
 
-.vazio,
-.dica {
+.empty,
+.hint {
   color: var(--muted);
   font-size: 13px;
 }
 
-.dica.destaque {
-  color: var(--destaque);
+.hint.highlight {
+  color: var(--accent);
   font-weight: 600;
 }
 
-.aviso-erro {
+.toast-error {
   padding: 10px 12px;
   color: #8a2433;
   background: rgba(214, 87, 103, 0.12);
@@ -569,7 +569,7 @@
 }
 
 /* ---------- Terminal ---------- */
-.terminal-vivo {
+.terminal-live {
   position: relative;
   overflow-y: auto;
   padding: 10px 12px;
@@ -579,19 +579,19 @@
   cursor: text;
 }
 
-.linha-terminal {
+.terminal-line {
   height: 1.38em;
   white-space: pre;
   overflow: hidden;
 }
 
-.cursor-terminal {
+.terminal-cursor {
   color: #101220;
   background: #9db1f2;
   border-radius: 2px;
 }
 
-.entrada-terminal {
+.greeter-terminal {
   position: absolute;
   left: 0;
   top: 0;
@@ -603,45 +603,45 @@
   pointer-events: none;
 }
 
-.medida-terminal {
+.terminal-measure {
   position: absolute;
   visibility: hidden;
   white-space: pre;
   line-height: 1.38;
 }
 
-.terminal-fim {
+.terminal-end {
   margin-top: 8px;
   color: #ffd98a;
 }
 
-/* ---------- Notas e visualizador ---------- */
-.app-notas {
+/* ---------- Notes and viewer ---------- */
+.app-notes {
   display: flex;
   flex-direction: column;
 }
 
-.notas-barra {
+.notes-bar {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  border-bottom: 1px solid var(--linha);
+  border-bottom: 1px solid var(--line);
 }
 
-.notas-barra button {
+.notes-bar button {
   height: 32px !important;
   padding: 0 12px !important;
   font-size: 12px !important;
 }
 
-.notas-info {
+.notes-info {
   margin-left: auto;
   color: var(--muted);
   font-size: 12px;
 }
 
-.notas-texto {
+.notes-text {
   flex: 1;
   width: 100%;
   padding: 20px 24px;
@@ -653,18 +653,18 @@
   font: 15px/1.6 "DM Sans", sans-serif;
 }
 
-.desktop.dark .notas-texto {
+.desktop.dark .notes-text {
   background: rgba(255, 255, 255, 0.03);
 }
 
-.app-visualizador {
+.app-viewer {
   display: grid;
   place-items: center;
   padding: 16px;
   background: rgba(10, 11, 22, 0.55);
 }
 
-.app-visualizador img {
+.app-viewer img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
@@ -672,26 +672,26 @@
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
 
-/* ---------- Ajustes ---------- */
-.app-ajustes {
+/* ---------- Settings ---------- */
+.app-settings {
   display: grid;
   grid-template-columns: 210px 1fr;
 }
 
-.ajustes-lado {
+.settings-sidebar {
   display: flex;
   flex-direction: column;
   gap: 3px;
   padding: 18px 12px;
   background: rgba(231, 233, 241, 0.4);
-  border-right: 1px solid var(--linha);
+  border-right: 1px solid var(--line);
 }
 
-.desktop.dark .ajustes-lado {
+.desktop.dark .settings-sidebar {
   background: rgba(255, 255, 255, 0.03);
 }
 
-.ajustes-lado button {
+.settings-sidebar button {
   height: 40px;
   display: flex;
   align-items: center;
@@ -706,53 +706,53 @@
   text-align: left;
 }
 
-.ajustes-lado button.active {
-  background: var(--vidro-cartao);
+.settings-sidebar button.active {
+  background: var(--frost-card);
   box-shadow: 0 1px 6px rgba(14, 18, 41, 0.08);
   font-weight: 700;
 }
 
-.ajustes-icone {
+.settings-icon {
   width: 28px;
   height: 28px;
   display: grid;
   place-items: center;
   color: #fff;
-  background: var(--destaque);
+  background: var(--accent);
   border-radius: 8px;
 }
 
-.ajustes-conteudo {
+.settings-body {
   overflow-y: auto;
   padding: 24px 28px;
 }
 
-.ajustes-conteudo h2 {
+.settings-body h2 {
   margin: 0 0 16px;
   font-size: 22px;
   letter-spacing: -0.02em;
 }
 
-.ajustes-conteudo h3 {
+.settings-body h3 {
   margin: 22px 0 10px;
   font-size: 13px;
 }
 
-.ajuste-grupo {
+.setting-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
   padding: 6px 14px;
-  background: var(--vidro-cartao);
-  border: 1px solid var(--linha);
+  background: var(--frost-card);
+  border: 1px solid var(--line);
   border-radius: 14px;
 }
 
-.ajuste-grupo .setting-row {
+.setting-group .setting-row {
   font-size: 13px;
 }
 
-.ajuste-grupo .setting-row:last-child {
+.setting-group .setting-row:last-child {
   border-bottom: 0;
 }
 
@@ -763,20 +763,20 @@
 }
 
 .setting-row strong.ok {
-  color: var(--destaque);
+  color: var(--accent);
 }
 
 .setting-row small {
   color: var(--muted);
 }
 
-.tema-opcoes {
+.theme-options {
   display: flex;
   gap: 14px;
   padding: 12px 0;
 }
 
-.tema-opcao {
+.theme-option {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -790,11 +790,11 @@
   font-weight: 600;
 }
 
-.tema-opcao.selecionado {
-  border-color: var(--destaque);
+.theme-option.chosen {
+  border-color: var(--accent);
 }
 
-.tema-amostra {
+.theme-preview {
   width: 130px;
   height: 80px;
   display: flex;
@@ -806,28 +806,28 @@
   background: linear-gradient(135deg, #d8b98c 0%, #6b76ad 45%, #383c6a 100%);
 }
 
-.tema-amostra i {
+.theme-preview i {
   display: block;
   height: 14px;
   border-radius: 5px;
   background: rgba(248, 249, 252, 0.85);
 }
 
-.tema-amostra i:last-child {
+.theme-preview i:last-child {
   width: 60%;
 }
 
-.tema-amostra.escuro i {
+.theme-preview.theme-dark i {
   background: rgba(25, 26, 42, 0.92);
 }
 
-.destaques {
+.highlights {
   flex-direction: row;
   gap: 12px;
   padding: 14px;
 }
 
-.amostra-cor {
+.color-swatch {
   width: 34px;
   height: 34px;
   display: grid;
@@ -838,56 +838,56 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-.amostra-cor.selecionado {
+.color-swatch.chosen {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
-.opcao-lista {
+.option-list {
   min-height: 48px;
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 0 6px;
-  border-bottom: 1px solid var(--linha);
+  border-bottom: 1px solid var(--line);
   font-size: 13px;
   cursor: pointer;
 }
 
-.opcao-lista:last-child {
+.option-list:last-child {
   border-bottom: 0;
 }
 
-.opcao-lista input {
+.option-list input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
 
-.opcao-lista > span {
+.option-list > span {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.opcao-lista small {
+.option-list small {
   color: var(--muted);
   font-size: 12px;
 }
 
-.opcao-lista.selecionado {
-  color: var(--destaque);
+.option-list.chosen {
+  color: var(--accent);
   font-weight: 700;
 }
 
-.opcao-lista:focus-within {
-  outline: 2px solid color-mix(in srgb, var(--destaque) 45%, transparent);
+.option-list:focus-within {
+  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
   outline-offset: -2px;
   border-radius: 8px;
 }
 
-.campo {
+.field {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -896,32 +896,32 @@
   font-weight: 600;
 }
 
-.campo input,
-.campo select,
-.dialogo input {
+.field input,
+.field select,
+.dialog input {
   height: 38px;
   padding: 0 12px;
   color: var(--ink);
-  background: var(--campo);
-  border: 1px solid var(--linha);
+  background: var(--field);
+  border: 1px solid var(--line);
   border-radius: 10px;
   outline: none;
   font: 500 13px "DM Sans", sans-serif;
 }
 
-.campo input:focus,
-.campo select:focus,
-.dialogo input:focus {
-  border-color: var(--destaque);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--destaque) 20%, transparent);
+.field input:focus,
+.field select:focus,
+.dialog input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
-.campo input[aria-invalid="true"] {
-  border-color: var(--perigo);
+.field input[aria-invalid="true"] {
+  border-color: var(--danger);
 }
 
-.campo small.erro {
-  color: var(--perigo);
+.field small.error {
+  color: var(--danger);
   font-weight: 500;
 }
 
@@ -929,19 +929,19 @@
   margin-bottom: 18px;
 }
 
-/* ---------- Instalador ---------- */
-.app-instalador {
+/* ---------- Installer ---------- */
+.app-installer {
   display: grid;
   grid-template-columns: 230px 1fr;
 }
 
-.instalador-passos {
+.installer-steps {
   padding: 24px 20px;
   color: #e3e6f4;
   background: linear-gradient(170deg, rgba(27, 33, 65, 0.92), rgba(18, 22, 47, 0.95));
 }
 
-.instalador-marca {
+.installer-brand {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -949,7 +949,7 @@
   font-size: 16px;
 }
 
-.instalador-passos ol {
+.installer-steps ol {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -959,7 +959,7 @@
   font-size: 13px;
 }
 
-.instalador-passos li {
+.installer-steps li {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -969,7 +969,7 @@
   opacity: 0.6;
 }
 
-.instalador-passos li span {
+.installer-steps li span {
   width: 22px;
   height: 22px;
   display: grid;
@@ -980,49 +980,49 @@
   border-radius: 50%;
 }
 
-.instalador-passos li.atual {
+.installer-steps li.current {
   opacity: 1;
   background: rgba(255, 255, 255, 0.1);
   font-weight: 700;
 }
 
-.instalador-passos li.atual span,
-.instalador-passos li.feito span {
+.installer-steps li.current span,
+.installer-steps li.done span {
   color: #fff;
-  background: var(--destaque);
+  background: var(--accent);
   border-color: transparent;
 }
 
-.instalador-passos li.feito {
+.installer-steps li.done {
   opacity: 0.9;
 }
 
-.instalador-corpo {
+.installer-body {
   overflow-y: auto;
   padding: 30px 36px;
 }
 
-.instalador-tela {
+.installer-screen {
   max-width: 560px;
   display: flex;
   flex-direction: column;
   animation: window-in 0.25s ease both;
 }
 
-.instalador-tela h1 {
+.installer-screen h1 {
   margin: 0 0 8px;
   font-size: 26px;
   letter-spacing: -0.02em;
 }
 
-.instalador-tela > p {
+.installer-screen > p {
   margin: 0 0 16px;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.5;
 }
 
-.instalador-heroi {
+.installer-hero {
   width: 96px;
   height: 96px;
   display: grid;
@@ -1035,45 +1035,45 @@
   box-shadow: 0 14px 34px rgba(33, 48, 120, 0.35);
 }
 
-.instalador-acoes {
+.installer-actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
   margin-top: 26px;
 }
 
-.campos-duplos {
+.field-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 16px;
 }
 
-.campos-duplos .campo:first-child,
-.campos-duplos .campo:last-child {
+.field-pair .field:first-child,
+.field-pair .field:last-child {
   grid-column: span 2;
 }
 
-.barra-progresso {
+.progress-bar {
   height: 12px;
   margin: 10px 0 14px;
   overflow: hidden;
-  background: var(--linha);
+  background: var(--line);
   border-radius: 999px;
 }
 
-.barra-progresso span {
+.progress-bar span {
   display: block;
   height: 100%;
-  background: var(--destaque);
+  background: var(--accent);
   border-radius: 999px;
   transition: width 0.5s ease;
 }
 
-.barra-progresso.falhou span {
-  background: var(--perigo);
+.progress-bar.failed span {
+  background: var(--danger);
 }
 
-.registro-instalacao {
+.install-log {
   max-height: 220px;
   margin: 10px 0 0;
   overflow: auto;
@@ -1085,8 +1085,8 @@
   white-space: pre-wrap;
 }
 
-/* ---------- diálogos e avisos ---------- */
-.fundo-dialogo {
+/* ---------- dialogs and toasts ---------- */
+.dialog-backdrop {
   position: fixed;
   inset: 0;
   z-index: 200;
@@ -1096,7 +1096,7 @@
   animation: panel-in 0.15s ease both;
 }
 
-.dialogo {
+.dialog {
   width: min(420px, calc(100vw - 40px));
   padding: 22px;
   color: var(--ink);
@@ -1108,31 +1108,31 @@
   -webkit-backdrop-filter: blur(30px) saturate(150%);
 }
 
-.dialogo h2 {
+.dialog h2 {
   margin: 0 0 6px;
   font-size: 17px;
 }
 
-.dialogo p {
+.dialog p {
   margin: 0 0 14px;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.5;
 }
 
-.dialogo input {
+.dialog input {
   width: 100%;
   margin-bottom: 4px;
 }
 
-.dialogo-acoes {
+.dialog-actions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
   margin-top: 16px;
 }
 
-.avisos {
+.toasts {
   position: fixed;
   left: 50%;
   bottom: 96px;
@@ -1145,7 +1145,7 @@
   pointer-events: none;
 }
 
-.aviso {
+.toast {
   padding: 10px 16px;
   color: #eef0f8;
   background: rgba(19, 22, 42, 0.86);
@@ -1157,7 +1157,7 @@
   animation: panel-in 0.2s ease both;
 }
 
-.falha-inicio {
+.startup-failure {
   position: absolute;
   inset: 0;
   z-index: 10;
@@ -1170,7 +1170,7 @@
   text-align: center;
 }
 
-.falha-inicio button {
+.startup-failure button {
   color: var(--ink) !important;
 }
 
@@ -1182,7 +1182,7 @@
   background: linear-gradient(145deg, #7d81db, #2d328e);
 }
 
-/* ---------- ajustes do modo escuro ---------- */
+/* ---------- dark mode adjustments ---------- */
 .desktop.dark .connection-card,
 .desktop.dark .focus-card,
 .desktop.dark .control-slider-card {
@@ -1207,12 +1207,12 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
-.janela-terminal .window-bar {
+.terminal-app-window .window-bar {
   background: rgba(255, 255, 255, 0.05);
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
-.janela-terminal .window-title,
-.janela-terminal.ativa .window-title {
+.terminal-app-window .window-title,
+.terminal-app-window.activated .window-title {
   color: #b8bdd1;
 }
