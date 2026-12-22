@@ -6,6 +6,9 @@ on:
     tags:
       - "iso-v*"
 
+permissions:
+  contents: write
+
 jobs:
   iso:
     runs-on: ubuntu-latest
@@ -73,3 +76,22 @@ jobs:
             saida/SHA256SUMS.txt
           compression-level: 0
           retention-days: 14
+
+      # Public download (no GitHub login needed): a GitHub Release. Release assets are limited
+      # to 2 GiB each, so a bigger ISO is split into parts that are joined after download.
+      - name: Publish the ISO as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd saida
+          VERSION="$(cat ../VERSAO)"
+          TAG="iso-$VERSION-$GITHUB_RUN_NUMBER"
+          ISO="$(ls *.iso | head -1)"
+          FILES=("$ISO" SHA256SUMS.txt)
+          if [ "$(stat -c %s "$ISO")" -gt 2000000000 ]; then
+            split -b 1900M -d -a 1 "$ISO" "$ISO.part"
+            FILES=("$ISO".part* SHA256SUMS.txt)
+          fi
+          gh release create "$TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --prerelease \
+            --title "Alba OS $VERSION (ISO)" \
+            --notes "Alba OS $VERSION installation image. If the ISO is split into parts, join them before use: Windows: copy /b \"$ISO.part0\" + \"$ISO.part1\" \"$ISO\" — Linux/macOS: cat $ISO.part* > $ISO"
