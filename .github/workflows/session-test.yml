@@ -3,7 +3,7 @@ name: Graphical session test
 # Runs Alba's session in a compositor without a screen (headless) and takes screenshots.
 on:
   push:
-    branches: [compositor]
+    branches: [compositor, english]
   workflow_dispatch:
     inputs:
       script:
