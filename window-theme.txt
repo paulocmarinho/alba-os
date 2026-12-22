@@ -1,0 +1,29 @@
+/root/.config/labwc:
+total 24
+drwxr-xr-x 2 root root 4096 Dec 22 22:56 .
+drwxr-xr-x 6 root root 4096 Dec 22 22:58 ..
+-rw-r--r-- 1 root root  228 Dec 22 22:56 autostart
+-rw-r--r-- 1 root root  659 Dec 22 22:59 menu.xml
+-rw-r--r-- 1 root root 4757 Dec 22 22:56 rc.xml
+
+/root/.local/share/themes/Alba/labwc:
+total 76
+drwxr-xr-x 2 root root 4096 Dec 22 22:56 .
+drwxr-xr-x 3 root root 4096 Dec 22 22:56 ..
+-rw-r--r-- 1 root root  153 Dec 22 22:59 close-active.svg
+-rw-r--r-- 1 root root  153 Dec 22 22:59 close-inactive.svg
+-rw-r--r-- 1 root root  248 Dec 22 22:56 close_hover-active.svg
+-rw-r--r-- 1 root root  248 Dec 22 22:56 close_hover-inactive.svg
+-rw-r--r-- 1 root root  153 Dec 22 22:59 iconify-active.svg
+-rw-r--r-- 1 root root  153 Dec 22 22:59 iconify-inactive.svg
+-rw-r--r-- 1 root root  224 Dec 22 22:56 iconify_hover-active.svg
+-rw-r--r-- 1 root root  224 Dec 22 22:56 iconify_hover-inactive.svg
+-rw-r--r-- 1 root root  153 Dec 22 22:59 max-active.svg
+-rw-r--r-- 1 root root  153 Dec 22 22:59 max-inactive.svg
+-rw-r--r-- 1 root root  274 Dec 22 22:56 max_hover-active.svg
+-rw-r--r-- 1 root root  274 Dec 22 22:56 max_hover-inactive.svg
+-rw-r--r-- 1 root root  153 Dec 22 22:59 max_toggled-active.svg
+-rw-r--r-- 1 root root  153 Dec 22 22:59 max_toggled-inactive.svg
+-rw-r--r-- 1 root root  305 Dec 22 22:56 max_toggled_hover-active.svg
+-rw-r--r-- 1 root root  305 Dec 22 22:56 max_toggled_hover-inactive.svg
+-rw-r--r-- 1 root root 1616 Dec 22 22:59 themerc

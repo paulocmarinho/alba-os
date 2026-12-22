@@ -1,0 +1,25 @@
++ /usr/lib/alba/alba-admin remove-package firefox
+ERROR package_protected firefox
++ echo 'exit 1'
+exit 1
++ pacman -S --noconfirm --needed cowsay
++ /usr/lib/alba/alba-admin remove-package cowsay
+checking dependencies...
+
+Package (1)  Old Version  Net Change
+
+cowsay       3.8.4-1       -0.04 MiB
+
+Total Removed Size:  0.04 MiB
+
+:: Do you want to remove these packages? [Y/n] 
+:: Processing package changes...
+removing cowsay...
+:: Running post-transaction hooks...
+(1/1) Arming ConditionNeedsUpdate...
++ echo 'exit 0'
+exit 0
++ pacman -Qq cowsay
+error: package 'cowsay' was not found
++ echo 'still installed? 1'
+still installed? 1

@@ -1,0 +1,102 @@
++ echo '== create maria'
+== create maria
++ printf 'secret12\nmariaPass\n'
++ SUDO_USER=paulo
++ bash /usr/lib/alba/alba-admin account create maria 'Maria Souza' 0
++ echo exit=0
+exit=0
++ echo '== wrong password'
+== wrong password
++ printf 'wrong\nx\n'
++ SUDO_USER=paulo
++ bash /usr/lib/alba/alba-admin account create joao João 0
+ERROR wrong_password 
++ echo exit=1
+exit=1
++ echo '== invalid login'
+== invalid login
++ printf 'secret12\nx\n'
++ SUDO_USER=paulo
++ bash /usr/lib/alba/alba-admin account create 'Joao Silva' João 0
+ERROR invalid_username 
++ echo exit=1
+exit=1
++ echo '== maria becomes admin'
+== maria becomes admin
++ printf 'secret12\n\n'
++ SUDO_USER=paulo
++ bash /usr/lib/alba/alba-admin account admin maria 1
++ echo exit=0
+exit=0
++ id maria
+uid=1001(maria) gid=1001(maria) groups=1001(maria),998(wheel),995(audio),992(input),983(video)
++ echo '== remove admin from the only other one'
+== remove admin from the only other one
++ printf 'secret12\n\n'
++ SUDO_USER=paulo
++ bash /usr/lib/alba/alba-admin account admin maria 0
++ echo exit=0
+exit=0
++ id maria
+uid=1001(maria) gid=1001(maria) groups=1001(maria),995(audio),992(input),983(video)
++ echo '== remove yourself'
+== remove yourself
++ printf 'secret12\n\n'
++ SUDO_USER=paulo
++ bash /usr/lib/alba/alba-admin account remove paulo 1
+ERROR cannot_remove_self 
++ echo exit=1
+exit=1
++ echo '== maria'\''s password works?'
+== maria's password works?
++ printf mariaPass
++ PYTHONPATH=/usr/share/alba/server
++ python3 -m alba_server.pam maria
++ echo exit=0
+exit=0
++ echo '== automatic login'
+== automatic login
++ printf 'secret12\n\n'
++ SUDO_USER=paulo
++ bash /usr/lib/alba/alba-admin account autologin maria
++ echo exit=0
+exit=0
++ cat /etc/greetd/config.toml
+# Written by Alba OS (Settings › Accounts).
+[terminal]
+vt = 1
+[default_session]
+command = "/usr/lib/alba/alba-greeter"
+user = "greeter"
+[initial_session]
+command = "/bin/bash -l -c /usr/bin/alba-session"
+user = "maria"
++ echo '== login screen off'
+== login screen off
++ SUDO_USER=paulo
++ bash /usr/lib/alba/alba-admin login-screen off
++ echo exit=0
+exit=0
++ cat /etc/systemd/system/getty@tty1.service.d/autologin.conf
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty -o '-p -f -- \\u' --noclear --noissue --nohostname --autologin paulo %I $TERM
++ ls /var/lib/alba
+autologin
++ echo '== login screen on'
+== login screen on
++ bash /usr/lib/alba/alba-admin login-screen on
++ echo exit=0
+exit=0
++ ls /var/lib/alba
+autologin
+greeter-requested
++ cat /etc/systemd/system/greetd.service.d/alba.conf
+cat: /etc/systemd/system/greetd.service.d/alba.conf: No such file or directory
++ echo '== diagnostics'
+== diagnostics
++ alba-diagnose 5
+== Alba OS 0.10.0 · Tue Dec 22 23:00:55 UTC 2026
+== login screen (greetd): not-found
+off / 
+-- No entries --

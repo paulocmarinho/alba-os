@@ -1,0 +1,714 @@
+
+(process:1802): Gdk-WARNING **: 22:56:05.336: Cannot get portal org.freedesktop.portal.Settings version: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Settings”
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:05.363: Cannot get portal org.freedesktop.portal.Inhibit version: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Inhibit”
+alba-shell: renderer: GLRenderer
+alba-shell: renderer: GLRenderer
+alba-shell: renderer: GLRenderer
+alba-shell: renderer: GLRenderer
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:05.626: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:05.626: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:05.663: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:05.677: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:05.909: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:05.922: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:05.930: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:05.942: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+http://127.0.0.1:7070/main.js:13:65973: CONSOLE LOG [alba wallpaper] starting 1024x576
+http://127.0.0.1:7070/main.js:13:66203: CONSOLE LOG [alba wallpaper] system loaded
+http://127.0.0.1:7070/main.js:13:65973: CONSOLE LOG [alba bar] starting 1024x36
+http://127.0.0.1:7070/main.js:13:66203: CONSOLE LOG [alba bar] system loaded
+http://127.0.0.1:7070/main.js:13:65973: CONSOLE LOG [alba dock] starting 1024x124
+http://127.0.0.1:7070/main.js:13:66203: CONSOLE LOG [alba dock] system loaded
+http://127.0.0.1:7070/main.js:13:65973: CONSOLE LOG [alba overlay] starting 1024x576
+http://127.0.0.1:7070/main.js:13:66203: CONSOLE LOG [alba overlay] system loaded
+[shell] overlay → {'type': 'dialog', 'open': False}
+[shell] wallpaper → {'type': 'ready'}
+[shell] overlay → {'type': 'toast_region', 'region': None}
+[shell] overlay → {'type': 'ready'}
+[shell] dock → {'type': 'dock_region', 'x': 434.8000183105469, 'width': 154.60000610351562, 'y': 26, 'height': 88}
+[shell] dock → {'type': 'ready'}
+[shell] dock → {'y': 26, 'width': 154.60000610351562, 'height': 88, 'x': 434.8000183105469, 'type': 'dock_region'}
+[shell] bar → {'type': 'ready'}
+[shell] dock → {'x': 224.8000030517578, 'y': 26, 'height': 88, 'type': 'dock_region', 'width': 574.6000366210938}
+[shell] dock → {'y': 26, 'type': 'dock_region', 'x': 224.8000030517578, 'height': 88, 'width': 574.6000366210938}
+[shell] dock → {'x': 224.8000030517578, 'y': 26, 'width': 574.6000366210938, 'type': 'dock_region', 'height': 88}
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:08.922: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:08.922: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:08.924: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:08.924: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'x': 480.8000183105469, 'type': 'dock_region', 'y': 26}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar → {'type': 'unlock_test'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:46.116: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:56:46.116: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'y': 26, 'x': 480.8000183105469, 'type': 'dock_region', 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'width': 574.6000366210938, 'x': 480.8000183105469, 'type': 'dock_region', 'y': 26, 'height': 88}
+[shell] dock → {'y': 26, 'height': 88, 'type': 'dock_region', 'x': 480.8000183105469, 'width': 574.6000366210938}
+[shell] dock → {'x': 480.8000183105469, 'width': 574.6000366210938, 'height': 88, 'type': 'dock_region', 'y': 26}
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26, 'height': 88}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'type': 'dock_region', 'height': 88, 'y': 26, 'x': 480.8000183105469, 'width': 574.6000366210938}
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'height': 88}
+[shell] bar → {'desktop': 'firefox.desktop', 'type': 'launch'}
+alba-shell: starting firefox.desktop
+[2168] Sandbox: CanCreateUserNamespace() clone() failure: EPERM
+[shell] dock → {'y': 26, 'type': 'dock_region', 'x': 480.8000183105469, 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'y': 26, 'height': 88, 'width': 574.6000366210938, 'x': 480.8000183105469, 'type': 'dock_region'}
+[shell] dock → {'type': 'dock_region', 'y': 26, 'x': 480.8000183105469, 'height': 88, 'width': 574.6000366210938}
+[shell] dock → {'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'height': 88, 'y': 26}
+WARNING: Glycin running without sandbox. Bubblewrap (bwrap) doesn't work in the environment.
+[shell] dock → {'x': 480.8000183105469, 'width': 574.6000366210938, 'type': 'dock_region', 'height': 88, 'y': 26}
+[shell] dock → {'x': 480.8000183105469, 'type': 'dock_region', 'height': 88, 'y': 26, 'width': 574.6000366210938}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'x': 480.8000183105469, 'type': 'dock_region', 'y': 26, 'height': 88, 'width': 574.6000366210938}
+[shell] dock → {'x': 480.8000183105469, 'type': 'dock_region', 'height': 88, 'width': 574.6000366210938, 'y': 26}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'y': 26, 'type': 'dock_region', 'x': 480.8000183105469}
+[shell] dock → {'width': 574.6000366210938, 'x': 480.8000183105469, 'type': 'dock_region', 'y': 26, 'height': 88}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar → {'type': 'panel', 'which': 'calendar'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:25.773: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:25.773: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'x': 480.8000183105469, 'height': 88, 'y': 26, 'type': 'dock_region', 'width': 574.6000366210938}
+[shell] dock → {'x': 480.8000183105469, 'width': 574.6000366210938, 'y': 26, 'type': 'dock_region', 'height': 88}
+[shell] bar → {'which': 'calendar', 'type': 'panel'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:28.903: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:28.903: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] bar → {'which': 'control_center', 'type': 'panel'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:28.934: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:28.963: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'type': 'dock_region', 'height': 88, 'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938}
+[shell] dock → {'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'height': 88, 'y': 26}
+[shell] bar → {'which': 'control_center', 'type': 'panel'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:32.051: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:32.051: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'height': 88, 'y': 26, 'width': 574.6000366210938, 'x': 480.8000183105469, 'type': 'dock_region'}
+[shell] dock → {'y': 26, 'type': 'dock_region', 'width': 574.6000366210938, 'height': 88, 'x': 480.8000183105469}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'type': 'dock_region', 'y': 26, 'x': 480.8000183105469}
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'x': 480.8000183105469, 'height': 88, 'type': 'dock_region', 'width': 574.6000366210938, 'y': 26}
+[shell] dock → {'width': 574.6000366210938, 'height': 88, 'x': 480.8000183105469, 'y': 26, 'type': 'dock_region'}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'type': 'dock_region', 'height': 88, 'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938}
+[shell] dock → {'x': 480.8000183105469, 'height': 88, 'y': 26, 'type': 'dock_region', 'width': 574.6000366210938}
+[shell] dock → {'height': 88, 'type': 'dock_region', 'y': 26, 'x': 480.8000183105469, 'width': 574.6000366210938}
+[shell] bar → {'type': 'launchpad'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:42.198: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:42.198: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'width': 574.6000366210938, 'x': 480.8000183105469, 'height': 88, 'type': 'dock_region', 'y': 26}
+[shell] dock → {'width': 574.6000366210938, 'height': 88, 'type': 'dock_region', 'y': 26, 'x': 480.8000183105469}
+[shell] dock → {'y': 26, 'x': 480.8000183105469, 'type': 'dock_region', 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'width': 574.6000366210938, 'height': 88, 'type': 'dock_region', 'y': 26, 'x': 480.8000183105469}
+[shell] dock → {'height': 88, 'y': 26, 'x': 480.8000183105469, 'type': 'dock_region', 'width': 574.6000366210938}
+[shell] overlay → {'type': 'close_overlay'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:48.713: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:48.713: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] overlay → {'type': 'toast_region', 'region': {'x': 1182, 'height': 74.67500305175781, 'y': 48, 'width': 340}}
+[shell] dock → {'y': 26, 'type': 'dock_region', 'x': 480.8000183105469, 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'x': 480.8000183105469, 'type': 'dock_region', 'y': 26, 'height': 88, 'width': 574.6000366210938}
+[shell] dock → {'height': 88, 'y': 26, 'type': 'dock_region', 'width': 574.6000366210938, 'x': 480.8000183105469}
+[shell] dock → {'width': 574.6000366210938, 'type': 'dock_region', 'y': 26, 'x': 480.8000183105469, 'height': 88}
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938, 'type': 'dock_region', 'height': 88}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'y': 26, 'type': 'dock_region', 'x': 480.8000183105469}
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'height': 88}
+[shell] dock → {'x': 480.8000183105469, 'type': 'dock_region', 'height': 88, 'width': 574.6000366210938, 'y': 26}
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'x': 480.8000183105469, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'width': 574.6000366210938, 'height': 88, 'y': 26, 'x': 480.8000183105469, 'type': 'dock_region'}
+[shell] dock → {'width': 574.6000366210938, 'x': 480.8000183105469, 'y': 26, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'width': 574.6000366210938, 'type': 'dock_region', 'height': 88, 'x': 480.8000183105469, 'y': 26}
+[shell] overlay → {'type': 'toast_region', 'region': None}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'x': 480.8000183105469, 'type': 'dock_region', 'height': 88}
+[shell] dock → {'height': 88, 'y': 26, 'type': 'dock_region', 'width': 574.6000366210938, 'x': 480.8000183105469}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'x': 480.8000183105469, 'y': 26, 'type': 'dock_region'}
+[shell] bar → {'which': 'network', 'type': 'panel'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:59.872: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:57:59.872: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'type': 'dock_region', 'height': 88, 'y': 26, 'width': 574.6000366210938, 'x': 480.8000183105469}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'y': 26, 'x': 480.8000183105469, 'type': 'dock_region'}
+[shell] dock → {'y': 26, 'type': 'dock_region', 'x': 480.8000183105469, 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'height': 88, 'type': 'dock_region', 'width': 574.6000366210938, 'x': 480.8000183105469, 'y': 26}
+[shell] bar → {'type': 'close_overlay'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:03.019: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:03.019: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] bar → {'type': 'panel', 'which': 'calendar'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:04.038: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:04.038: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'y': 26, 'type': 'dock_region', 'width': 574.6000366210938, 'x': 480.8000183105469, 'height': 88}
+[shell] dock → {'height': 88, 'type': 'dock_region', 'y': 26, 'width': 574.6000366210938, 'x': 480.8000183105469}
+[shell] dock → {'height': 88, 'type': 'dock_region', 'x': 480.8000183105469, 'width': 574.6000366210938, 'y': 26}
+[shell] bar → {'type': 'close_overlay'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:07.169: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:07.169: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] bar → {'type': 'switcher', 'hold': True, 'direction': 1}
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:08.182: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:08.183: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'y': 26, 'height': 88, 'width': 574.6000366210938}
+[shell] dock → {'height': 88, 'y': 26, 'type': 'dock_region', 'width': 574.6000366210938, 'x': 480.8000183105469}
+[shell] dock → {'x': 480.8000183105469, 'width': 574.6000366210938, 'y': 26, 'height': 88, 'type': 'dock_region'}
+[shell] overlay → {'type': 'close_overlay'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:11.372: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:11.372: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] bar → {'type': 'search'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:12.356: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:12.356: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'width': 574.6000366210938, 'type': 'dock_region', 'y': 26, 'x': 480.8000183105469, 'height': 88}
+[shell] dock → {'width': 574.6000366210938, 'x': 480.8000183105469, 'height': 88, 'type': 'dock_region', 'y': 26}
+[shell] dock → {'width': 574.6000366210938, 'height': 88, 'x': 480.8000183105469, 'y': 26, 'type': 'dock_region'}
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'y': 26, 'height': 88, 'width': 574.6000366210938}
+[shell] overlay → {'type': 'close_overlay'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:18.549: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:18.549: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] bar → {'type': 'search'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:19.557: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:19.557: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'height': 88, 'y': 26, 'x': 480.8000183105469, 'width': 574.6000366210938, 'type': 'dock_region'}
+[shell] dock → {'height': 88, 'y': 26, 'x': 480.8000183105469, 'width': 574.6000366210938, 'type': 'dock_region'}
+[shell] dock → {'x': 480.8000183105469, 'width': 574.6000366210938, 'type': 'dock_region', 'y': 26, 'height': 88}
+[shell] dock → {'width': 574.6000366210938, 'x': 480.8000183105469, 'height': 88, 'type': 'dock_region', 'y': 26}
+[shell] overlay → {'type': 'close_overlay'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:23.771: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:58:23.771: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938, 'type': 'dock_region', 'height': 88}
+[shell] dock → {'width': 574.6000366210938, 'height': 88, 'type': 'dock_region', 'y': 26, 'x': 480.8000183105469}
+[shell] dock → {'type': 'dock_region', 'y': 26, 'x': 480.8000183105469, 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'height': 88, 'y': 26, 'type': 'dock_region', 'width': 574.6000366210938, 'x': 480.8000183105469}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26}
+[shell] dock → {'y': 26, 'x': 480.8000183105469, 'width': 574.6000366210938, 'type': 'dock_region', 'height': 88}
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'height': 88, 'width': 574.6000366210938, 'y': 26}
+[shell] dock → {'y': 26, 'height': 88, 'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'width': 574.6000366210938, 'height': 88, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26}
+[shell] dock → {'type': 'dock_region', 'height': 88, 'y': 26, 'width': 574.6000366210938, 'x': 480.8000183105469}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'y': 26, 'type': 'dock_region', 'x': 480.8000183105469}
+[shell] dock → {'height': 88, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938}
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'height': 88, 'width': 574.6000366210938, 'type': 'dock_region'}
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'height': 88, 'y': 26, 'width': 574.6000366210938}
+[shell] dock → {'y': 26, 'x': 480.8000183105469, 'width': 574.6000366210938, 'type': 'dock_region', 'height': 88}
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'x': 480.8000183105469, 'type': 'dock_region', 'height': 88}
+[shell] bar → {'type': 'activate_app', 'app': 'org.alba.store'}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'width': 574.6000366210938, 'y': 26, 'height': 88}
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'height': 88, 'type': 'dock_region', 'width': 574.6000366210938}
+[shell] dock → {'width': 574.6000366210938, 'height': 88, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26}
+[shell] dock → {'height': 88, 'type': 'dock_region', 'width': 574.6000366210938, 'x': 480.8000183105469, 'y': 26}
+[shell] dock → {'y': 26, 'height': 88, 'type': 'dock_region', 'width': 574.6000366210938, 'x': 480.8000183105469}
+[shell] dock → {'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26, 'height': 88}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'x': 480.8000183105469, 'y': 26, 'type': 'dock_region'}
+[shell] bar → {'app': 'org.alba.settings', 'type': 'activate_app'}
+[shell] dock → {'x': 480.8000183105469, 'type': 'dock_region', 'width': 574.6000366210938, 'height': 88, 'y': 26}
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'type': 'dock_region', 'height': 88, 'width': 574.6000366210938}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'type': 'dock_region', 'y': 26, 'width': 574.6000366210938, 'x': 480.8000183105469, 'height': 88}
+[shell] dock → {'y': 26, 'type': 'dock_region', 'height': 88, 'x': 480.8000183105469, 'width': 574.6000366210938}
+[shell] dock → {'width': 574.6000366210938, 'height': 88, 'y': 26, 'type': 'dock_region', 'x': 480.8000183105469}
+[shell] dock → {'width': 574.6000366210938, 'x': 480.8000183105469, 'height': 88, 'y': 26, 'type': 'dock_region'}
+[shell] dock → {'x': 480.8000183105469, 'type': 'dock_region', 'y': 26, 'height': 88, 'width': 574.6000366210938}
+[shell] dock → {'x': 480.8000183105469, 'height': 88, 'y': 26, 'width': 574.6000366210938, 'type': 'dock_region'}
+[shell] bar → {'app': 'org.alba.settings', 'type': 'activate_app'}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'y': 26, 'type': 'dock_region', 'height': 88, 'x': 480.8000183105469, 'width': 574.6000366210938}
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'type': 'dock_region', 'height': 88, 'x': 480.8000183105469}
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938, 'type': 'dock_region', 'height': 88}
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'type': 'dock_region', 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'y': 26, 'height': 88, 'width': 574.6000366210938, 'x': 480.8000183105469, 'type': 'dock_region'}
+[shell] dock → {'y': 26, 'x': 480.8000183105469, 'height': 88, 'type': 'dock_region', 'width': 574.6000366210938}
+[shell] bar → {'app': 'org.alba.settings', 'type': 'activate_app'}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'height': 88, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938}
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'width': 574.6000366210938, 'y': 26, 'height': 88}
+[shell] dock → {'y': 26, 'type': 'dock_region', 'height': 88, 'width': 574.6000366210938, 'x': 480.8000183105469}
+[shell] dock → {'x': 480.8000183105469, 'type': 'dock_region', 'y': 26, 'height': 88, 'width': 574.6000366210938}
+[shell] dock → {'type': 'dock_region', 'y': 26, 'width': 574.6000366210938, 'height': 88, 'x': 480.8000183105469}
+[shell] dock → {'width': 574.6000366210938, 'height': 88, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26}
+[shell] dock → {'y': 26, 'height': 88, 'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469}
+[shell] bar → {'app': 'org.alba.settings', 'type': 'activate_app'}
+[shell] dock → {'y': 26, 'x': 480.8000183105469, 'width': 574.6000366210938, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'type': 'dock_region', 'width': 574.6000366210938, 'height': 88, 'y': 26, 'x': 480.8000183105469}
+[shell] dock → {'x': 480.8000183105469, 'height': 88, 'y': 26, 'width': 574.6000366210938, 'type': 'dock_region'}
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'height': 88}
+[shell] bar → {'type': 'scale'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:23.481: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:23.494: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938, 'type': 'dock_region', 'height': 88}
+[shell] dock → {'type': 'dock_region', 'height': 88, 'width': 574.6000366210938, 'x': 480.8000183105469, 'y': 26}
+[shell] dock → {'type': 'dock_region', 'width': 574.6000366210938, 'x': 480.8000183105469, 'y': 26, 'height': 88}
+[shell] dock → {'type': 'dock_region', 'width': 574.6000366210938, 'x': 480.8000183105469, 'y': 26, 'height': 88}
+[shell] bar → {'app': 'org.alba.settings', 'type': 'activate_app'}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'x': 480.8000183105469, 'width': 574.6000366210938, 'y': 26, 'type': 'dock_region', 'height': 88}
+[shell] dock → {'y': 26, 'type': 'dock_region', 'x': 480.8000183105469, 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'height': 88, 'x': 480.8000183105469, 'y': 26, 'type': 'dock_region', 'width': 574.6000366210938}
+[shell] dock → {'type': 'dock_region', 'width': 574.6000366210938, 'x': 480.8000183105469, 'y': 26, 'height': 88}
+[shell] bar → {'type': 'scale'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:31.701: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:31.710: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'height': 88, 'x': 480.8000183105469, 'type': 'dock_region'}
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938, 'height': 88}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar → {'type': 'scale'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:35.712: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:35.712: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'y': 26, 'x': 444, 'width': 647.6000366210938, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'x': 444, 'y': 26, 'height': 88, 'width': 647.6000366210938, 'type': 'dock_region'}
+[shell] dock → {'type': 'dock_region', 'x': 444, 'y': 26, 'width': 647.6000366210938, 'height': 88}
+[shell] dock → {'type': 'dock_region', 'width': 647.6000366210938, 'y': 26, 'x': 444, 'height': 88}
+[shell] dock → {'type': 'dock_region', 'height': 88, 'x': 444, 'width': 647.6000366210938, 'y': 26}
+[shell] dock → {'width': 647.6000366210938, 'x': 444, 'height': 88, 'y': 26, 'type': 'dock_region'}
+[shell] dock → {'width': 647.6000366210938, 'x': 444, 'height': 88, 'type': 'dock_region', 'y': 26}
+[shell] dock → {'x': 444, 'type': 'dock_region', 'width': 647.6000366210938, 'height': 88, 'y': 26}
+[shell] dock → {'height': 88, 'x': 444, 'y': 26, 'width': 647.6000366210938, 'type': 'dock_region'}
+[shell] bar → {'item': {'app': 'monitor', 'kind': 'alba', 'key': 'monitor', 'pin': 'monitor', 'windows': [], 'name': 'Activity Monitor', 'active': False, 'pinned': True}, 'type': 'dock_menu', 'x': 820}
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:39.937: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:39.937: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'type': 'dock_region', 'x': 444, 'y': 26, 'width': 647.6000366210938, 'height': 88}
+[shell] dock → {'width': 647.6000366210938, 'y': 26, 'height': 88, 'type': 'dock_region', 'x': 444}
+[shell] dock → {'width': 647.6000366210938, 'type': 'dock_region', 'height': 88, 'x': 444, 'y': 26}
+[shell] dock → {'y': 26, 'x': 444, 'width': 647.6000366210938, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'height': 88, 'x': 444, 'type': 'dock_region', 'y': 26, 'width': 647.6000366210938}
+[shell] dock → {'y': 26, 'height': 88, 'width': 647.6000366210938, 'x': 444, 'type': 'dock_region'}
+[shell] bar → {'type': 'close_overlay'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:43.162: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:43.162: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] bar → {'type': 'scale'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:44.200: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:44.205: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] bar → {'type': 'launchpad'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:44.257: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:44.279: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'type': 'dock_region', 'y': 26, 'height': 88, 'x': 444, 'width': 647.6000366210938}
+[shell] dock → {'x': 444, 'width': 647.6000366210938, 'type': 'dock_region', 'y': 26, 'height': 88}
+[shell] dock → {'y': 26, 'type': 'dock_region', 'height': 88, 'x': 444, 'width': 647.6000366210938}
+[shell] dock → {'height': 88, 'x': 444, 'width': 647.6000366210938, 'type': 'dock_region', 'y': 26}
+[shell] dock → {'width': 647.6000366210938, 'height': 88, 'y': 26, 'x': 444, 'type': 'dock_region'}
+[shell] dock → {'x': 444, 'width': 647.6000366210938, 'height': 88, 'type': 'dock_region', 'y': 26}
+[shell] dock → {'x': 444, 'y': 26, 'width': 647.6000366210938, 'type': 'dock_region', 'height': 88}
+[shell] overlay → {'type': 'close_overlay'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:48.437: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:48.437: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] bar → {'type': 'scale'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:49.623: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:49.625: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'x': 480.8000183105469, 'type': 'dock_region', 'y': 26, 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'y': 26, 'x': 480.8000183105469, 'type': 'dock_region'}
+[shell] dock → {'type': 'dock_region', 'height': 88, 'width': 574.6000366210938, 'y': 26, 'x': 480.8000183105469}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar → {'type': 'scale'}
+[shell] dock → {'height': 88, 'type': 'dock_region', 'width': 574.6000366210938, 'x': 480.8000183105469, 'y': 26}
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:51.566: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:51.566: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'width': 574.6000366210938, 'height': 88, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26}
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'type': 'dock_region', 'height': 88, 'width': 574.6000366210938}
+[shell] dock → {'x': 480.8000183105469, 'width': 574.6000366210938, 'type': 'dock_region', 'height': 88, 'y': 26}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'x': 480.8000183105469, 'y': 26, 'type': 'dock_region'}
+[shell] dock → {'width': 574.6000366210938, 'type': 'dock_region', 'height': 88, 'y': 26, 'x': 480.8000183105469}
+[shell] dock → {'type': 'dock_region', 'width': 574.6000366210938, 'y': 26, 'height': 88, 'x': 480.8000183105469}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'type': 'dock_region', 'y': 26, 'x': 480.8000183105469}
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'y': 26, 'x': 480.8000183105469, 'type': 'dock_region', 'width': 574.6000366210938, 'height': 88}
+[shell] bar → {'type': 'activate_app', 'app': 'org.alba.settings'}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'width': 574.6000366210938, 'x': 480.8000183105469, 'height': 88, 'y': 26, 'type': 'dock_region'}
+[shell] dock → {'x': 480.8000183105469, 'height': 88, 'y': 26, 'width': 574.6000366210938, 'type': 'dock_region'}
+[shell] dock → {'type': 'dock_region', 'y': 26, 'width': 574.6000366210938, 'x': 480.8000183105469, 'height': 88}
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'height': 88, 'x': 480.8000183105469, 'type': 'dock_region'}
+[shell] bar → {'type': 'scale'}
+[shell] dock → {'height': 88, 'y': 26, 'width': 574.6000366210938, 'x': 480.8000183105469, 'type': 'dock_region'}
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:59.718: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:1802): Gdk-WARNING **: 22:59:59.718: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'x': 480.8000183105469, 'width': 574.6000366210938, 'type': 'dock_region', 'y': 26, 'height': 88}
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'x': 480.8000183105469, 'height': 88, 'type': 'dock_region', 'width': 574.6000366210938, 'y': 26}
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'type': 'dock_region', 'width': 574.6000366210938, 'y': 26, 'height': 88, 'x': 480.8000183105469}
+[shell] dock → {'type': 'dock_region', 'height': 88, 'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938}
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'y': 26, 'height': 88, 'width': 574.6000366210938}
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'height': 88, 'type': 'dock_region', 'x': 480.8000183105469}
+[shell] dock → {'width': 574.6000366210938, 'y': 26, 'type': 'dock_region', 'height': 88, 'x': 480.8000183105469}
+[shell] dock → {'type': 'dock_region', 'y': 26, 'width': 574.6000366210938, 'x': 480.8000183105469, 'height': 88}
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'width': 574.6000366210938, 'height': 88, 'y': 26}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'x': 480.8000183105469, 'y': 26, 'type': 'dock_region'}
+[shell] dock → {'width': 647.6000366210938, 'x': 444, 'height': 88, 'type': 'dock_region', 'y': 26}
+[shell] dock → {'type': 'dock_region', 'x': 444, 'height': 88, 'y': 26, 'width': 647.6000366210938}
+[shell] dock → {'y': 26, 'width': 647.6000366210938, 'type': 'dock_region', 'height': 88, 'x': 444}
+[shell] dock → {'width': 647.6000366210938, 'type': 'dock_region', 'x': 444, 'height': 88, 'y': 26}
+[shell] dock → {'width': 647.6000366210938, 'height': 88, 'y': 26, 'x': 444, 'type': 'dock_region'}
+[shell] dock → {'width': 647.6000366210938, 'x': 444, 'y': 26, 'type': 'dock_region', 'height': 88}
+[shell] dock → {'type': 'dock_region', 'x': 444, 'y': 26, 'width': 647.6000366210938, 'height': 88}
+[shell] dock → {'width': 647.6000366210938, 'x': 444, 'type': 'dock_region', 'y': 26, 'height': 88}
+[shell] dock → {'x': 444, 'type': 'dock_region', 'height': 88, 'width': 647.6000366210938, 'y': 26}
+[shell] dock → {'x': 444, 'type': 'dock_region', 'y': 26, 'width': 647.6000366210938, 'height': 88}
+[shell] dock → {'x': 444, 'y': 26, 'width': 647.6000366210938, 'type': 'dock_region', 'height': 88}
+[shell] dock → {'y': 26, 'width': 647.6000366210938, 'x': 444, 'type': 'dock_region', 'height': 88}
+[shell] dock → {'height': 88, 'y': 26, 'width': 647.6000366210938, 'x': 444, 'type': 'dock_region'}
+[shell] dock → {'y': 26, 'width': 647.6000366210938, 'type': 'dock_region', 'x': 444, 'height': 88}
+[shell] dock → {'y': 26, 'type': 'dock_region', 'height': 88, 'x': 444, 'width': 647.6000366210938}
+[shell] dock → {'width': 647.6000366210938, 'y': 26, 'type': 'dock_region', 'height': 88, 'x': 444}
+[shell] dock → {'x': 444, 'width': 647.6000366210938, 'y': 26, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'x': 444, 'width': 647.6000366210938, 'type': 'dock_region', 'y': 26, 'height': 88}
+[shell] dock → {'type': 'dock_region', 'width': 647.6000366210938, 'y': 26, 'x': 444, 'height': 88}
+[shell] dock → {'type': 'dock_region', 'width': 647.6000366210938, 'height': 88, 'x': 444, 'y': 26}
+[shell] dock → {'type': 'dock_region', 'x': 444, 'y': 26, 'height': 88, 'width': 647.6000366210938}
+[shell] dock → {'y': 26, 'x': 444, 'width': 647.6000366210938, 'height': 88, 'type': 'dock_region'}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'x': 444, 'width': 647.6000366210938, 'y': 26, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'width': 647.6000366210938, 'type': 'dock_region', 'y': 26, 'x': 444, 'height': 88}
+[shell] dock → {'type': 'dock_region', 'x': 444, 'height': 88, 'width': 647.6000366210938, 'y': 26}
+[shell] dock → {'y': 26, 'height': 88, 'x': 444, 'type': 'dock_region', 'width': 647.6000366210938}
+[shell] dock → {'x': 444, 'y': 26, 'type': 'dock_region', 'width': 647.6000366210938, 'height': 88}
+[shell] dock → {'height': 88, 'y': 26, 'x': 444, 'type': 'dock_region', 'width': 647.6000366210938}
+[shell] dock → {'x': 444, 'width': 647.6000366210938, 'height': 88, 'type': 'dock_region', 'y': 26}
+[shell] dock → {'width': 647.6000366210938, 'type': 'dock_region', 'y': 26, 'x': 444, 'height': 88}
+[shell] dock → {'x': 444, 'width': 647.6000366210938, 'height': 88, 'y': 26, 'type': 'dock_region'}
+[shell] dock → {'width': 647.6000366210938, 'type': 'dock_region', 'x': 444, 'height': 88, 'y': 26}
+[shell] dock → {'x': 444, 'height': 88, 'type': 'dock_region', 'y': 26, 'width': 647.6000366210938}
+[shell] dock → {'x': 444, 'height': 88, 'width': 647.6000366210938, 'type': 'dock_region', 'y': 26}
+[shell] dock → {'x': 444, 'height': 88, 'y': 26, 'width': 647.6000366210938, 'type': 'dock_region'}
+[shell] dock → {'width': 647.6000366210938, 'type': 'dock_region', 'height': 88, 'x': 444, 'y': 26}
+[shell] bar → {'app': 'org.alba.monitor', 'type': 'activate_app'}
+[shell] dock → {'width': 647.6000366210938, 'y': 26, 'type': 'dock_region', 'x': 444, 'height': 88}
+[shell] dock → {'x': 444, 'y': 26, 'height': 88, 'width': 647.6000366210938, 'type': 'dock_region'}
+[shell] dock → {'type': 'dock_region', 'x': 444, 'y': 26, 'height': 88, 'width': 647.6000366210938}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'x': 444, 'width': 647.6000366210938, 'height': 88, 'y': 26, 'type': 'dock_region'}
+[shell] dock → {'height': 88, 'x': 444, 'width': 647.6000366210938, 'type': 'dock_region', 'y': 26}
+[shell] dock → {'width': 647.6000366210938, 'height': 88, 'y': 26, 'type': 'dock_region', 'x': 444}
+[shell] dock → {'height': 88, 'type': 'dock_region', 'x': 444, 'width': 647.6000366210938, 'y': 26}
+[shell] dock → {'height': 88, 'x': 444, 'type': 'dock_region', 'y': 26, 'width': 647.6000366210938}
+[shell] dock → {'x': 444, 'y': 26, 'width': 647.6000366210938, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'x': 444, 'width': 647.6000366210938, 'y': 26, 'type': 'dock_region', 'height': 88}
+[shell] dock → {'y': 26, 'type': 'dock_region', 'x': 444, 'height': 88, 'width': 647.6000366210938}
+Terminated                 python3 -m alba_shell "$@"
+alba-shell: the shell exited (code 143).
+
+(process:3980): Gdk-WARNING **: 23:00:20.281: Cannot get portal org.freedesktop.portal.Settings version: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Settings”
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:20.311: Cannot get portal org.freedesktop.portal.Inhibit version: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Inhibit”
+alba-shell: renderer: GLRenderer
+alba-shell: renderer: GLRenderer
+alba-shell: renderer: GLRenderer
+alba-shell: renderer: GLRenderer
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:20.584: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:20.584: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:20.627: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:20.636: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:20.869: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:20.920: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:20.923: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:20.935: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:20.936: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+http://127.0.0.1:7070/main.js:13:65973: CONSOLE LOG [alba bar] starting 1536x36
+http://127.0.0.1:7070/main.js:13:66203: CONSOLE LOG [alba bar] system loaded
+http://127.0.0.1:7070/main.js:13:65973: CONSOLE LOG [alba wallpaper] starting 1536x864
+http://127.0.0.1:7070/main.js:13:66203: CONSOLE LOG [alba wallpaper] system loaded
+http://127.0.0.1:7070/main.js:13:65973: CONSOLE LOG [alba overlay] starting 1536x864
+http://127.0.0.1:7070/main.js:13:66203: CONSOLE LOG [alba overlay] system loaded
+[shell] wallpaper → {'type': 'ready'}
+[shell] overlay → {'type': 'dialog', 'open': False}
+[shell] overlay → {'type': 'toast_region', 'region': None}
+http://127.0.0.1:7070/main.js:13:65973: CONSOLE LOG [alba dock] starting 1536x124
+[shell] bar → {'type': 'ready'}
+http://127.0.0.1:7070/main.js:13:66203: CONSOLE LOG [alba dock] system loaded
+[shell] overlay → {'type': 'ready'}
+[shell] dock → {'type': 'dock_region', 'x': 690.7999877929688, 'width': 154.60000610351562, 'y': 26, 'height': 88}
+[shell] dock → {'type': 'ready'}
+[shell] dock → {'y': 26, 'width': 154.60000610351562, 'height': 88, 'x': 690.7999877929688, 'type': 'dock_region'}
+[shell] dock → {'x': 480.8000183105469, 'y': 26, 'height': 88, 'type': 'dock_region', 'width': 574.6000366210938}
+[shell] dock → {'width': 574.6000366210938, 'height': 88, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26}
+[shell] dock → {'x': 444, 'type': 'dock_region', 'width': 647.6000366210938, 'y': 26, 'height': 88}
+[shell] dock → {'x': 444, 'height': 88, 'width': 647.6000366210938, 'y': 26, 'type': 'dock_region'}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'type': 'dock_region', 'width': 647.6000366210938, 'y': 26, 'x': 444, 'height': 88}
+[shell] dock → {'type': 'dock_region', 'height': 88, 'x': 444, 'y': 26, 'width': 647.6000366210938}
+[shell] dock → {'y': 26, 'height': 88, 'type': 'dock_region', 'x': 444, 'width': 647.6000366210938}
+[shell] dock → {'width': 647.6000366210938, 'x': 444, 'y': 26, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'y': 26, 'type': 'dock_region', 'x': 444, 'height': 88, 'width': 647.6000366210938}
+[shell] dock → {'width': 647.6000366210938, 'x': 444, 'height': 88, 'type': 'dock_region', 'y': 26}
+[shell] dock → {'x': 444, 'width': 647.6000366210938, 'height': 88, 'y': 26, 'type': 'dock_region'}
+[shell] bar → {'type': 'search'}
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:29.218: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:29.218: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] overlay → {'type': 'close_overlay'}
+[shell] overlay → {'type': 'dialog', 'open': True}
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:33.288: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:33.288: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'x': 444, 'type': 'dock_region', 'width': 647.6000366210938, 'height': 88, 'y': 26}
+[shell] dock → {'type': 'dock_region', 'x': 444, 'y': 26, 'width': 647.6000366210938, 'height': 88}
+[shell] dock → {'type': 'dock_region', 'y': 26, 'x': 444, 'height': 88, 'width': 647.6000366210938}
+[shell] dock → {'height': 88, 'type': 'dock_region', 'width': 647.6000366210938, 'y': 26, 'x': 444}
+[shell] dock → {'type': 'dock_region', 'y': 26, 'width': 647.6000366210938, 'height': 88, 'x': 444}
+[shell] dock → {'type': 'dock_region', 'height': 88, 'width': 647.6000366210938, 'x': 444, 'y': 26}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar → {'type': 'close_overlay'}
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:37.443: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:37.443: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'x': 480.8000183105469, 'type': 'dock_region', 'y': 26, 'height': 88, 'width': 574.6000366210938}
+Exiting due to channel error.
+[shell] dock → {'y': 26, 'x': 480.8000183105469, 'height': 88, 'width': 574.6000366210938, 'type': 'dock_region'}
+Exiting due to channel error.
+Exiting due to channel error.
+[shell] dock → {'type': 'dock_region', 'height': 88, 'y': 26, 'x': 480.8000183105469, 'width': 574.6000366210938}
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+[shell] dock → {'x': 480.8000183105469, 'type': 'dock_region', 'y': 26, 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'height': 88, 'y': 26, 'width': 574.6000366210938, 'x': 480.8000183105469, 'type': 'dock_region'}
+[shell] dock → {'y': 26, 'height': 88, 'x': 480.8000183105469, 'type': 'dock_region', 'width': 574.6000366210938}
+[shell] dock → {'type': 'dock_region', 'y': 26, 'height': 88, 'width': 574.6000366210938, 'x': 480.8000183105469}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar → {'type': 'scale'}
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:44.943: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:44.946: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'type': 'dock_region', 'width': 574.6000366210938, 'y': 26, 'height': 88, 'x': 480.8000183105469}
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'x': 480.8000183105469, 'type': 'dock_region', 'height': 88}
+[shell] bar → {'type': 'scale'}
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:48.246: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+
+(alba-shell:3980): Gdk-WARNING **: 23:00:48.249: (../gtk/gdk/wayland/gdktoplevel-wayland.c:486):gdk_wayland_toplevel_compute_size: runtime check failed: (size.width > 0)
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'height': 88}
+[shell] dock → {'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26, 'height': 88}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'width': 574.6000366210938, 'y': 26, 'height': 88, 'x': 480.8000183105469, 'type': 'dock_region'}
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'y': 26, 'width': 574.6000366210938, 'height': 88}
+[shell] dock → {'type': 'dock_region', 'width': 574.6000366210938, 'height': 88, 'y': 26, 'x': 480.8000183105469}
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'height': 88}
+[shell] dock → {'height': 88, 'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'y': 26}
+[shell] dock → {'x': 480.8000183105469, 'height': 88, 'y': 26, 'type': 'dock_region', 'width': 574.6000366210938}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'width': 574.6000366210938, 'type': 'dock_region', 'height': 88, 'x': 480.8000183105469, 'y': 26}
+[shell] dock → {'height': 88, 'y': 26, 'x': 480.8000183105469, 'type': 'dock_region', 'width': 574.6000366210938}
+[shell] dock → {'y': 26, 'width': 574.6000366210938, 'type': 'dock_region', 'x': 480.8000183105469, 'height': 88}
+[shell] dock → {'type': 'dock_region', 'x': 480.8000183105469, 'height': 88, 'width': 574.6000366210938, 'y': 26}
+[shell] dock → {'height': 88, 'x': 444, 'width': 647.6000366210938, 'y': 26, 'type': 'dock_region'}
+[shell] dock → {'width': 647.6000366210938, 'y': 26, 'x': 444, 'type': 'dock_region', 'height': 88}
+[shell] dock → {'type': 'dock_region', 'height': 88, 'width': 647.6000366210938, 'y': 26, 'x': 444}
+[shell] wallpaper: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] bar: visible=True 1920x45 view=1920x45 ready=True
+[shell] dock: visible=True 1920x155 view=1920x155 ready=True
+[shell] overlay: visible=True 1920x1080 view=1920x1080 ready=True
+[shell] dock → {'width': 647.6000366210938, 'y': 26, 'x': 444, 'height': 88, 'type': 'dock_region'}
+[shell] dock → {'width': 647.6000366210938, 'type': 'dock_region', 'height': 88, 'y': 26, 'x': 444}
+[shell] dock → {'height': 88, 'type': 'dock_region', 'width': 647.6000366210938, 'y': 26, 'x': 444}
+[shell] dock → {'type': 'dock_region', 'width': 647.6000366210938, 'height': 88, 'x': 444, 'y': 26}
+[shell] dock → {'width': 647.6000366210938, 'height': 88, 'y': 26, 'x': 444, 'type': 'dock_region'}
+[shell] dock → {'height': 88, 'type': 'dock_region', 'x': 444, 'y': 26, 'width': 647.6000366210938}
+[shell] dock → {'type': 'dock_region', 'y': 26, 'x': 444, 'height': 88, 'width': 647.6000366210938}
+CONSOLE NETWORK ERROR WebSocket connection to 'ws://127.0.0.1:7070/ws/events' failed: WebSocket network error: Network process crashed.
+CONSOLE NETWORK ERROR WebSocket connection to 'ws://127.0.0.1:7070/ws/events' failed: WebSocket network error: Network process crashed.
+CONSOLE NETWORK ERROR WebSocket connection to 'ws://127.0.0.1:7070/ws/events' failed: WebSocket network error: Network process crashed.
+CONSOLE NETWORK ERROR WebSocket connection to 'ws://127.0.0.1:7070/ws/events' failed: WebSocket network error: Network process crashed.
+Terminated                 python3 -m alba_shell "$@"
+alba-shell: the shell exited (code 143).

@@ -1,0 +1,1 @@
+{"accounts": [{"login": "maria", "name": "Maria Souza", "admin": false, "me": false, "autologin": true}, {"login": "paulo", "name": "Paulo Test", "admin": true, "me": false, "autologin": false}], "is_admin": false, "greeter_enabled": false, "greeter_requested": true}

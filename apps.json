@@ -1,0 +1,1 @@
+{"apps": [{"id": "firefox", "desktop": "firefox.desktop", "name": "Firefox", "icon": "firefox", "source": "system", "package": "firefox", "version": "162.0.2-1", "size": 323108208, "protected": true, "protected_reason": "part_of_alba"}], "tasks": {}}
