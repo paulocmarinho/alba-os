@@ -240,7 +240,7 @@ export function Desktop() {
       if (it.alba_app) return <AppArtwork id={it.alba_app as ArtId} />;
       return it.icon ? <img src={it.icon} alt="" draggable={false} /> : <Icon name="globe" size={40} />;
     }
-    if (it.type === "folder") return <FolderArt name={it.name} />;
+    if (it.type === "folder") return <FolderArt name={it.name} path={it.path} />;
     return <FileArt item={it as FileItem} />;
   };
 
