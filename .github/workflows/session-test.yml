@@ -1,0 +1,51 @@
+name: Graphical session test
+
+# Runs Alba's session in a compositor without a screen (headless) and takes screenshots.
+on:
+  push:
+    branches: [compositor]
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Test script"
+        default: "tests/system/session.sh"
+      env:
+        description: "Extra variables (e.g. GSK_RENDERER=cairo ALBA_LANGUAGE=en)"
+        default: ""
+      branch:
+        description: "Branch for the screenshots"
+        default: "test-screenshots"
+
+permissions:
+  contents: write
+
+jobs:
+  session:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Packages
+        run: |
+          pacman -Syu --noconfirm --needed git nodejs npm labwc gtk4-layer-shell webkitgtk-6.0 python-gobject python-pywayland wlr-protocols grim wlr-randr foot ttf-dejavu noto-fonts inter-font mesa python-cairo xorg-xwayland firefox python-mutagen playerctl libcap adwaita-icon-theme adwaita-cursors wtype dbus curl firefox-i18n-pt-br flatpak pacman-contrib fakeroot xdg-user-dirs
+          setcap -r /usr/bin/labwc || true
+      - uses: actions/checkout@v4
+      - name: Interface
+        run: |
+          git clone --depth 1 https://github.com/paulocmarinho/sleeve web/sleeve-src
+          cd web && npm install --no-audit --no-fund && npm run build
+      - name: Run
+        env:
+          ALBA_TEST_ENV: ${{ inputs.env }}
+        run: bash "${{ inputs.script || 'tests/system/session.sh' }}" || true
+      - name: Publish screenshots to a branch
+        if: always()
+        run: |
+          git config --global --add safe.directory "$PWD"
+          git config user.name "alba-tests"; git config user.email "alba-tests@users.noreply.github.com"
+          rm -rf /tmp/shots && cp -r out /tmp/shots
+          git checkout --orphan "${{ inputs.branch || 'test-screenshots' }}"
+          git rm -rfq . >/dev/null
+          rm -rf ./* && cp -r /tmp/shots/. .
+          git add -A && git commit -qm "Screenshots $GITHUB_SHA" && git push -f origin "${{ inputs.branch || 'test-screenshots' }}"

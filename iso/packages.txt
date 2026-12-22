@@ -1,23 +1,23 @@
-# Pacotes do Alba OS, somados à base "releng" do archiso.
-# Não há área de trabalho tradicional: a interface é toda do Alba.
+# Alba OS packages, added to archiso's "releng" base.
+# No traditional desktop environment: the whole interface is Alba's own.
 
-# Sessão gráfica: compositor mínimo + motor de navegador em modo quiosque
+# Graphical session: minimal compositor + browser engine for the fallback (kiosk) mode
 cage
 greetd
 chromium
 mesa
 vulkan-swrast
 
-# Servidor do sistema
+# System server
 python
 
-# Fontes
+# Fonts
 noto-fonts
 noto-fonts-emoji
 ttf-jetbrains-mono
 inter-font
 
-# Rede, som e energia
+# Network, sound and power
 networkmanager
 pipewire
 pipewire-pulse
@@ -27,7 +27,7 @@ polkit
 sudo
 hyperv
 
-# Instalador
+# Installer
 squashfs-tools
 arch-install-scripts
 gptfdisk
@@ -40,7 +40,7 @@ python-mutagen
 ffmpeg
 playerctl
 curl
-# Compositor de janelas e casca do Alba (0.4)
+# Window compositor and Alba's shell
 labwc
 gtk4-layer-shell
 webkitgtk-6.0
@@ -53,7 +53,7 @@ adwaita-icon-theme
 adwaita-cursors
 xdg-desktop-portal-wlr
 xdg-desktop-portal-gtk
-# Navegador padrão
+# Default browser
 firefox
 firefox-i18n-pt-br
 grim

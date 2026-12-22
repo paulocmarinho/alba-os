@@ -1,0 +1,39 @@
+name: CI
+
+# Fast checks on every push and pull request: server tests, shell modules, shell scripts and
+# the update package layout.
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Server tests
+        run: |
+          python -m pip install --quiet pytest
+          python -m pytest -q tests/server
+
+      - name: Shell modules compile
+        run: python -m py_compile shell/alba_shell/*.py
+
+      - name: Shell scripts
+        run: |
+          scripts=(system/bin/* system/libexec/* system/install.sh system/stage-files.sh system/grub/41_alba-safe-mode iso/build-iso.sh tests/system/*.sh)
+          for f in "${scripts[@]}"; do bash -n "$f"; done
+          shellcheck --severity=error "${scripts[@]}"
+
+      - name: Update package layout
+        run: |
+          mkdir -p web/dist && echo '<!doctype html>' > web/dist/index.html
+          PACKAGE_DIR="$(mktemp -d)"
+          bash system/stage-files.sh "$PACKAGE_DIR"
+          bash tests/system/validate-package.sh "$PACKAGE_DIR"

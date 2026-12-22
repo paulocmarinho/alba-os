@@ -1,4 +1,4 @@
-name: Construir ISO do Alba
+name: Build Alba ISO
 
 on:
   workflow_dispatch:
@@ -14,44 +14,45 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - name: Liberar espaço no runner
+      - name: Free disk space on the runner
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
           sudo docker image prune --all --force
           df -h /
 
-      - name: Baixar o projeto
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Preparar o Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Baixar o Sleeve (player de música)
+      - name: Fetch Sleeve (music player)
         run: git clone --depth 1 https://github.com/paulocmarinho/sleeve web/sleeve-src
 
-      - name: Montar a interface
+      - name: Build the interface
         working-directory: web
         run: |
           mkdir -p public/fonts
           curl -fsSL --retry 3 -o public/fonts/DMSans.ttf \
-            "https://github.com/google/fonts/raw/main/ofl/dmsans/DMSans%5Bopsz%2Cwght%5D.ttf" || echo "Sem DM Sans; a interface usa a fonte padrão."
+            "https://github.com/google/fonts/raw/main/ofl/dmsans/DMSans%5Bopsz%2Cwght%5D.ttf" || echo "No DM Sans; the interface uses the default font."
           npm install --no-audit --no-fund
           npm run build
           test -f dist/apps/sleeve/index.html
-          ls -la dist dist/fonts || true
 
-      - name: Testar o servidor do sistema
-        run: python3 -m py_compile servidor/alba_servidor.py servidor/pam.py servidor/musica.py servidor/loja.py servidor/rede.py servidor/notificacoes.py servidor/busca.py servidor/monitor.py servidor/apps.py
+      - name: Test
+        run: |
+          python3 -m pip install --quiet pytest
+          python3 -m pytest -q tests/server
+          python3 -m py_compile shell/alba_shell/*.py
 
-      - name: Identificar a compilação
+      - name: Build identity
         run: |
           SV="$(grep -oP '(?<=<Version>)[^<]+' web/sleeve-src/src/windows/Sleeve.csproj || echo '')"
-          printf '{"versao": "%s", "commit": "%s", "data": %s, "numero": 0, "sleeve": {"versao": "%s", "commit": "%s"}}\n' "$(cat VERSAO)" "$GITHUB_SHA" "$(git log -1 --format=%ct)" "$SV" "$(git -C web/sleeve-src rev-parse HEAD)" > compilacao.json
-          cat compilacao.json
+          printf '{"version": "%s", "commit": "%s", "date": %s, "build": 0, "sleeve": {"version": "%s", "commit": "%s"}}\n' \
+            "$(cat VERSION)" "$GITHUB_SHA" "$(git log -1 --format=%ct)" "$SV" "$(git -C web/sleeve-src rev-parse HEAD)" > build-info.json
+          cat build-info.json
 
-      - name: Montar a ISO num contêiner Arch Linux
+      - name: Build the ISO in an Arch Linux container
         run: |
           docker run --rm --privileged \
             -v "$PWD:/alba" -w /alba \
@@ -59,23 +60,13 @@ jobs:
             bash -c '
               set -e
               pacman -Syu --noconfirm --needed archiso
-              bash ./iso/construir-iso.sh /alba/saida
-              chown -R '"$(id -u):$(id -g)"' /alba/saida
+              bash ./iso/build-iso.sh /alba/out
+              chown -R '"$(id -u):$(id -g)"' /alba/out
             '
-          ls -lh saida
+          ls -lh out
 
-      - name: Gerar soma SHA-256
-        run: cd saida && sha256sum *.iso > SHA256SUMS.txt && cat SHA256SUMS.txt
-
-      - name: Disponibilizar a ISO para download
-        uses: actions/upload-artifact@v4
-        with:
-          name: alba-os-iso
-          path: |
-            saida/*.iso
-            saida/SHA256SUMS.txt
-          compression-level: 0
-          retention-days: 14
+      - name: SHA-256 checksum
+        run: cd out && sha256sum *.iso > SHA256SUMS.txt && cat SHA256SUMS.txt
 
       # Public download (no GitHub login needed): a GitHub Release. Release assets are limited
       # to 2 GiB each, so a bigger ISO is split into parts that are joined after download.
@@ -83,8 +74,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd saida
-          VERSION="$(cat ../VERSAO)"
+          cd out
+          VERSION="$(cat ../VERSION)"
           TAG="iso-$VERSION-$GITHUB_RUN_NUMBER"
           ISO="$(ls *.iso | head -1)"
           FILES=("$ISO" SHA256SUMS.txt)

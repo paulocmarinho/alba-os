@@ -1,7 +1,8 @@
 web/node_modules
 web/dist/
 web/public/fonts/
-saida/
-__pycache__/
 web/sleeve-src/
-compilacao.json
+out/
+__pycache__/
+.pytest_cache/
+build-info.json

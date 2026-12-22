@@ -1,0 +1,110 @@
+name: Publish Alba update
+
+# On every change to main, build a small package with Alba's interface, server, shell and system
+# files and publish it as a GitHub release. Installed systems download it from Settings › About.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "docs/**"
+      - "tests/**"
+  workflow_dispatch:
+  # Sleeve lives in another repository: every 3 hours, if it changed, a new package goes out.
+  schedule:
+    - cron: "17 */3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-update
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Fetch Sleeve (music player)
+        run: git clone --depth 1 https://github.com/paulocmarinho/sleeve web/sleeve-src
+
+      - name: Decide whether to publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SLEEVE_COMMIT="$(git -C web/sleeve-src rev-parse HEAD)"
+          SLEEVE_VERSION="$(grep -oP '(?<=<Version>)[^<]+' web/sleeve-src/src/windows/Sleeve.csproj || echo '')"
+          echo "SLEEVE_COMMIT=$SLEEVE_COMMIT" >> "$GITHUB_ENV"
+          echo "SLEEVE_VERSION=$SLEEVE_VERSION" >> "$GITHUB_ENV"
+          PUBLISH=1
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            PUBLISHED="$(gh release download -R "$GITHUB_REPOSITORY" -p build-info.json -O - 2>/dev/null | python3 -c 'import json,sys; print((json.load(sys.stdin).get("sleeve") or {}).get("commit",""))' || true)"
+            [ "$PUBLISHED" = "$SLEEVE_COMMIT" ] && PUBLISH=0
+            echo "Sleeve published: $PUBLISHED; current: $SLEEVE_COMMIT; publish: $PUBLISH"
+          fi
+          echo "PUBLISH=$PUBLISH" >> "$GITHUB_ENV"
+
+      - name: Build the interface
+        if: env.PUBLISH == '1'
+        working-directory: web
+        run: |
+          mkdir -p public/fonts
+          curl -fsSL --retry 3 -o public/fonts/DMSans.ttf \
+            "https://github.com/google/fonts/raw/main/ofl/dmsans/DMSans%5Bopsz%2Cwght%5D.ttf" || echo "No DM Sans; the interface uses the default font."
+          npm install --no-audit --no-fund
+          npm run build
+          test -f dist/apps/sleeve/index.html
+
+      - name: Test
+        if: env.PUBLISH == '1'
+        run: |
+          python -m pip install --quiet pytest
+          python -m pytest -q tests/server
+          python -m py_compile shell/alba_shell/*.py
+          for f in system/bin/* system/libexec/* system/install.sh system/stage-files.sh iso/build-iso.sh; do bash -n "$f"; done
+
+      - name: Build identity
+        if: env.PUBLISH == '1'
+        run: |
+          VERSION="$(cat VERSION)"
+          DATE="$(git log -1 --format=%ct)"
+          [ "${{ github.event_name }}" = "schedule" ] && DATE="$(date +%s)"  # new package only because of Sleeve
+          printf '{"version": "%s", "commit": "%s", "date": %s, "build": %s, "sleeve": {"version": "%s", "commit": "%s"}}\n' \
+            "$VERSION" "$GITHUB_SHA-$GITHUB_RUN_NUMBER" "$DATE" "$GITHUB_RUN_NUMBER" "$SLEEVE_VERSION" "$SLEEVE_COMMIT" > build-info.json
+          cat build-info.json
+          echo "TAG=alba-$VERSION-$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+
+      - name: Build the package
+        if: env.PUBLISH == '1'
+        run: |
+          PACKAGE_DIR="$(mktemp -d)"
+          bash system/stage-files.sh "$PACKAGE_DIR"
+          # alba-admin refuses the whole package if a file is somewhere it does not know.
+          bash tests/system/validate-package.sh "$PACKAGE_DIR"
+          mkdir -p out
+          tar --owner=0 --group=0 --numeric-owner -czf out/alba-update.tar.gz -C "$PACKAGE_DIR" usr etc
+          cp build-info.json out/
+          (cd out && sha256sum alba-update.tar.gz > alba-update.tar.gz.sha256)
+          ls -lh out
+          tar -tzf out/alba-update.tar.gz | head -40
+
+      - name: Publish
+        if: env.PUBLISH == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" out/* \
+            --title "Alba OS $(cat VERSION) (build $GITHUB_RUN_NUMBER)" \
+            --notes "$(git log -1 --format=%B)" \
+            --latest

@@ -29,8 +29,10 @@ fail() {  # fail <code> [detail]
   exit 1
 }
 
-[[ $EUID -eq 0 ]] || fail needs_root
-install -d "$STATE"
+if [[ "${ALBA_ADMIN_LIBRARY:-}" != 1 ]]; then
+  [[ $EUID -eq 0 ]] || fail needs_root
+  install -d "$STATE"
+fi
 
 # ---------------------------------------------------------------------------- login screen (greetd)
 greetd_service_tweaks() {
@@ -109,6 +111,11 @@ apply_system_settings() {
     install -d -m 750 /etc/polkit-1/rules.d
     chown root:polkitd /etc/polkit-1/rules.d 2>/dev/null || true
     install -m 644 "$SYSTEM_FILES/50-alba.rules" /etc/polkit-1/rules.d/50-alba.rules
+  fi
+  # PAM service used to check passwords in the interface, and the browser's default settings.
+  [[ -f "$SYSTEM_FILES/pam/alba" ]] && install -Dm644 "$SYSTEM_FILES/pam/alba" /etc/pam.d/alba
+  if [[ -f "$SYSTEM_FILES/firefox/policies.json" && -d /usr/lib/firefox ]]; then
+    install -Dm644 "$SYSTEM_FILES/firefox/policies.json" /usr/lib/firefox/distribution/policies.json
   fi
   # Boot menu visible for 3 s with "Alba OS (safe mode)": on Hyper-V a text terminal
   # (Ctrl+Alt+F2) is out of reach, so the way out lives in the boot menu.
@@ -224,6 +231,22 @@ cmd_account() {
   esac
 }
 
+check_package_paths() {  # check_package_paths <unpacked package>: only paths that belong to Alba
+  local root="$1" item rel
+  while IFS= read -r -d '' item; do
+    rel="${item#"$root/"}"
+    case "$rel" in
+      usr | usr/share | usr/share/alba | usr/share/alba/* | usr/bin | usr/bin/alba-* | usr/lib | usr/lib/alba | usr/lib/alba/*) ;;
+      usr/share/themes | usr/share/themes/Alba | usr/share/themes/Alba/*) ;;
+      etc | etc/xdg | etc/xdg/labwc | etc/xdg/labwc/* | etc/xdg/mimeapps.list) ;;
+      etc/pacman.d | etc/pacman.d/hooks | etc/pacman.d/hooks/alba-* | etc/profile.d | etc/profile.d/alba.sh) ;;
+      etc/chromium | etc/chromium/policies | etc/chromium/policies/managed | etc/chromium/policies/managed/alba.json) ;;
+      etc/sudoers.d | etc/sudoers.d/20-alba-admin) ;;
+      *) fail unexpected_file "$rel" ;;
+    esac
+  done < <(find -L "$root" -mindepth 1 -print0)
+}
+
 cmd_update() {
   [[ ! -d /run/archiso ]] || fail live_session_not_updated
   local tmp
@@ -243,19 +266,7 @@ cmd_update() {
 
   mkdir "$tmp/x"
   tar -xzf "$tmp/$PACKAGE" -C "$tmp/x" --no-same-owner --no-same-permissions --delay-directory-restore
-  # Only paths that belong to Alba are accepted.
-  while IFS= read -r -d '' item; do
-    local rel="${item#"$tmp/x/"}"
-    case "$rel" in
-      usr | usr/share | usr/share/alba | usr/share/alba/* | usr/bin | usr/bin/alba-* | usr/lib | usr/lib/alba | usr/lib/alba/*) ;;
-      usr/share/themes | usr/share/themes/Alba | usr/share/themes/Alba/*) ;;
-      etc | etc/xdg | etc/xdg/labwc | etc/xdg/labwc/* | etc/xdg/mimeapps.list) ;;
-      etc/pacman.d | etc/pacman.d/hooks | etc/pacman.d/hooks/alba-* | etc/profile.d | etc/profile.d/alba.sh) ;;
-      etc/chromium | etc/chromium/policies | etc/chromium/policies/managed | etc/chromium/policies/managed/alba.json) ;;
-      etc/sudoers.d | etc/sudoers.d/20-alba-admin) ;;
-      *) fail unexpected_file "$rel" ;;
-    esac
-  done < <(find "$tmp/x" -mindepth 1 -print0)
+  check_package_paths "$tmp/x"
   [[ -f "$tmp/x/usr/share/alba/web/index.html" && -f "$tmp/x/usr/lib/alba/alba-admin" ]] || fail package_incomplete
   if [[ -f "$tmp/x/etc/sudoers.d/20-alba-admin" ]]; then
     visudo -cqf "$tmp/x/etc/sudoers.d/20-alba-admin" || fail invalid_sudoers
@@ -287,6 +298,9 @@ cmd_update() {
   apply_system_settings
   echo "STEP done"
 }
+
+# Tests source this file to reuse its checks without running a command.
+[[ "${ALBA_ADMIN_LIBRARY:-}" == 1 ]] && return 0
 
 case "${1:-}" in
   update) cmd_update ;;

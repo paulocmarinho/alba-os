@@ -1,2 +1,2 @@
-# Sessão ao vivo: o usuário alba usa sudo sem senha (o instalador precisa).
+# Live session: the alba user runs sudo without a password (the installer needs it).
 %wheel ALL=(ALL:ALL) NOPASSWD: ALL
