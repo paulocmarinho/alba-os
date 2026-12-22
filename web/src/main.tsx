@@ -1,15 +1,15 @@
 import { createRoot } from "react-dom/client";
 import { Alba } from "./Alba";
-import { AlbaCasca } from "./Casca";
-import { naCasca } from "./ponte";
-import { TelaEntrada } from "./componentes/TelaEntrada";
-import { blindar } from "./blindagem";
-import "./estilos.css";
+import { ShellApp } from "./Shell";
+import { inShell } from "./bridge";
+import { Greeter } from "./components/Greeter";
+import { hardenBrowser } from "./hardening";
+import "./styles.css";
 import "./alba-base.css";
 import "./alba.css";
 
-blindar();
-if (naCasca) document.documentElement.classList.add("na-casca");
-const entrada = new URLSearchParams(location.search).get("entrada") === "1";
-if (entrada) document.documentElement.classList.add("na-entrada");
-createRoot(document.getElementById("raiz")!).render(entrada ? <TelaEntrada /> : naCasca ? <AlbaCasca /> : <Alba />);
+hardenBrowser();
+if (inShell) document.documentElement.classList.add("in-shell");
+const greeter = new URLSearchParams(location.search).get("greeter") === "1";
+if (greeter) document.documentElement.classList.add("in-greeter");
+createRoot(document.getElementById("root")!).render(greeter ? <Greeter /> : inShell ? <ShellApp /> : <Alba />);

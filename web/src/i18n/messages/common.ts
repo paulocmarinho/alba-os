@@ -61,6 +61,7 @@ export default defineMessages(
     "keyboard.pt": "Português (Portugal)",
     "keyboard.es": "Espanhol",
     "keyboard.gb": "Inglês (Reino Unido)",
+    "power.logoutHint": "Os apps abertos serão fechados e a tela de entrada vai aparecer.",
   },
   {
     "common.ok": "OK",
@@ -122,5 +123,6 @@ export default defineMessages(
     "keyboard.pt": "Portuguese (Portugal)",
     "keyboard.es": "Spanish",
     "keyboard.gb": "English (UK)",
+    "power.logoutHint": "Open apps will be closed and the login screen will appear.",
   },
 );
