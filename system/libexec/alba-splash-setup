@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# Alba OS boot splash (Plymouth): the rising sun instead of the boot's text messages.
+#   alba-splash-setup               install the theme and rebuild the boot files (initramfs and GRUB)
+#   alba-splash-setup --theme-only  only install the theme and adjust the files (the installer rebuilds)
+# Runs as root. If rebuilding the boot files fails, everything is put back as it was.
+set -uo pipefail
+
+THEME=/usr/share/alba/system/plymouth/alba
+MARKER=/var/lib/alba/splash-installed
+LOG=/var/log/alba-splash.log
+THEME_ONLY=0
+[[ "${1:-}" == "--theme-only" ]] && THEME_ONLY=1
+
+[[ $EUID -eq 0 ]] || { echo "must run as root" >&2; exit 1; }
+[[ -d /run/archiso ]] && exit 0                                # the live image has its own splash
+command -v plymouth-set-default-theme >/dev/null || exit 0     # Plymouth not installed yet
+[[ -f "$THEME/alba.script" ]] || exit 0
+
+# 1. Theme (safe to repeat)
+install -d /usr/share/plymouth/themes/alba
+install -m 644 "$THEME"/* /usr/share/plymouth/themes/alba/
+install -d /etc/plymouth
+cat >/etc/plymouth/plymouthd.conf <<'CONF'
+[Daemon]
+Theme=alba
+ShowDelay=0
+DeviceTimeout=8
+CONF
+
+# The rest (boot files) only once per version of the splash.
+[[ -f "$MARKER" && $THEME_ONLY == 0 ]] && exit 0
+
+# 2. Plymouth inside the initramfs, right after systemd/udev
+MKINITCPIO=/etc/mkinitcpio.conf
+cp -a "$MKINITCPIO" "$MKINITCPIO.before-splash" 2>/dev/null
+if [[ -f "$MKINITCPIO" ]] && ! grep -Eq '^HOOKS=\(.*\bplymouth\b' "$MKINITCPIO"; then
+  if grep -Eq '^HOOKS=\(.*\bsystemd\b' "$MKINITCPIO"; then
+    sed -i -E '/^HOOKS=\(/ s/\bsystemd\b/systemd plymouth/' "$MKINITCPIO"
+  elif grep -Eq '^HOOKS=\(.*\budev\b' "$MKINITCPIO"; then
+    sed -i -E '/^HOOKS=\(/ s/\budev\b/udev plymouth/' "$MKINITCPIO"
+  fi
+fi
+
+# 3. Quiet boot: no kernel messages, no blinking cursor; the boot menu stays visible (safe mode)
+GRUB=/etc/default/grub
+cp -a "$GRUB" "$GRUB.before-splash" 2>/dev/null
+if [[ -f "$GRUB" ]]; then
+  current="$(sed -n -E 's/^GRUB_CMDLINE_LINUX_DEFAULT="(.*)"/\1/p' "$GRUB" | head -1)"
+  wanted="$current"
+  for p in quiet splash loglevel=3 rd.udev.log_level=3 systemd.show_status=auto vt.global_cursor_default=0; do
+    [[ " $wanted " == *" $p "* ]] || wanted="$wanted $p"
+  done
+  wanted="$(echo "$wanted" | xargs)"
+  sed -i -E "s|^GRUB_CMDLINE_LINUX_DEFAULT=.*|GRUB_CMDLINE_LINUX_DEFAULT=\"$wanted\"|" "$GRUB"
+  grep -q '^GRUB_TIMEOUT_STYLE=' "$GRUB" && sed -i 's/^GRUB_TIMEOUT_STYLE=.*/GRUB_TIMEOUT_STYLE=menu/' "$GRUB" \
+    || echo 'GRUB_TIMEOUT_STYLE=menu' >>"$GRUB"
+fi
+
+# 4. Between the splash and the desktop: no text from the automatic login
+AUTOLOGIN=/etc/systemd/system/getty@tty1.service.d/autologin.conf
+if [[ -f "$AUTOLOGIN" ]] && ! grep -q -- '--noissue' "$AUTOLOGIN"; then
+  sed -i 's/--noclear/--noclear --noissue --nohostname/' "$AUTOLOGIN"
+fi
+install -d /etc/systemd/system/plymouth-quit.service.d
+cat >/etc/systemd/system/plymouth-quit.service.d/alba.conf <<'CONF'
+[Service]
+# The sun stays on screen until Alba's desktop appears.
+ExecStart=
+ExecStart=-/usr/bin/plymouth quit --retain-splash
+CONF
+systemctl daemon-reload 2>/dev/null || true
+
+if [[ $THEME_ONLY == 1 ]]; then
+  install -d /var/lib/alba && touch "$MARKER"
+  exit 0
+fi
+
+# 5. Rebuild the boot files; if that fails, undo everything
+if mkinitcpio -P >"$LOG" 2>&1 && { [[ ! -f /boot/grub/grub.cfg ]] || grub-mkconfig -o /boot/grub/grub.cfg >>"$LOG" 2>&1; }; then
+  install -d /var/lib/alba && touch "$MARKER"
+  rm -f "$MKINITCPIO.before-splash" "$GRUB.before-splash"
+  echo "Boot splash installed."
+else
+  echo "Could not set up the boot splash; restoring the previous files (see $LOG)." >&2
+  [[ -f "$MKINITCPIO.before-splash" ]] && mv -f "$MKINITCPIO.before-splash" "$MKINITCPIO"
+  [[ -f "$GRUB.before-splash" ]] && mv -f "$GRUB.before-splash" "$GRUB"
+  mkinitcpio -P >>"$LOG" 2>&1
+  [[ -f /boot/grub/grub.cfg ]] && grub-mkconfig -o /boot/grub/grub.cfg >>"$LOG" 2>&1
+  exit 0
+fi

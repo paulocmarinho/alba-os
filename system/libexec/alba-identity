@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Nome e logo do sistema (chamado por um gancho do pacman sempre que o pacote filesystem muda).
+# System name and logo (run by a pacman hook whenever the filesystem package changes).
 if ! grep -q '^NAME="Alba OS"' /etc/os-release 2>/dev/null; then
   rm -f /etc/os-release
   cat >/etc/os-release <<'OS'
@@ -7,9 +7,9 @@ NAME="Alba OS"
 PRETTY_NAME="Alba OS"
 ID=alba
 ID_LIKE=arch
-VERSION_ID="0.1"
 BUILD_ID=rolling
-ANSI_COLOR="38;2;47;140;128"
+ANSI_COLOR="38;2;224;102;47"
+HOME_URL="https://github.com/paulocmarinho/alba-os"
 LOGO=alba
 OS
 fi

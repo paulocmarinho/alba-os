@@ -1,17 +1,17 @@
-// Alba OS: quem administra o computador (grupo wheel) muda a rede (Wi-Fi) e usa pendrives
-// sem digitar a senha de novo, como no macOS.
+// Alba OS: administrators (group wheel) change the network (Wi-Fi) and use USB drives without
+// typing the password again, like on macOS.
 polkit.addRule(function (action, subject) {
   if (!subject.isInGroup("wheel")) return;
   if (action.id.indexOf("org.freedesktop.NetworkManager.") === 0) return polkit.Result.YES;
-  var pendrive = [
+  var removableDrives = [
     "org.freedesktop.udisks2.filesystem-mount",
     "org.freedesktop.udisks2.filesystem-mount-other-seat",
     "org.freedesktop.udisks2.filesystem-unmount-others",
     "org.freedesktop.udisks2.eject-media",
     "org.freedesktop.udisks2.power-off-drive",
   ];
-  if (pendrive.indexOf(action.id) >= 0) return polkit.Result.YES;
-  // Reiniciar e desligar pelo menu do Alba, mesmo com outra sessão aberta (ex.: um terminal no tty2).
+  if (removableDrives.indexOf(action.id) >= 0) return polkit.Result.YES;
+  // Restart and shut down from Alba's menu, even with another session open (e.g. a terminal on tty2).
   if (action.id.indexOf("org.freedesktop.login1.reboot") === 0 || action.id.indexOf("org.freedesktop.login1.power-off") === 0)
     return polkit.Result.YES;
 });

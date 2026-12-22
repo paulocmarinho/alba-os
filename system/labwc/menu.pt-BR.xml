@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Menus do gerenciador de janelas, em português. -->
+<!-- Window menu (right click on a title bar), Portuguese (Brazil). alba-session copies the one for the session's language. -->
 <openbox_menu>
   <menu id="client-menu">
     <item label="Minimizar"><action name="Iconify" /></item>

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Screenshots.
+#   alba-screenshot          whole screen         (Print Screen)
+#   alba-screenshot area     pick a region        (Shift+Print Screen or Super+Shift+S)
+# Saves to the Pictures folder, copies to the clipboard and shows a notification.
+set -u
+
+notify() {  # notify <i18n key> [file]
+  command -v alba-send >/dev/null || return 0
+  alba-send "$(python3 -c 'import json, sys
+event = {"type": "notify", "app": "screenshot", "key": sys.argv[1]}
+if len(sys.argv) > 2:
+    event["open"] = {"app": "viewer", "props": {"path": sys.argv[2]}}
+print(json.dumps(event))' "$@")"
+}
+
+folder="$(xdg-user-dir PICTURES 2>/dev/null || true)"
+[[ -n "$folder" && "$folder" != "$HOME" ]] || folder="$HOME/Pictures"
+mkdir -p "$folder"
+case "$(cat "$HOME/.config/alba/language" 2>/dev/null)" in
+  en) name="Screenshot $(date '+%Y-%m-%d at %H.%M.%S').png" ;;
+  *) name="Captura de tela $(date '+%Y-%m-%d às %H.%M.%S').png" ;;
+esac
+file="$folder/$name"
+
+command -v grim >/dev/null || { notify screenshot.unavailable; exit 1; }
+if [[ "${1:-}" == "area" ]]; then
+  command -v slurp >/dev/null || { notify screenshot.unavailable; exit 1; }
+  region="$(slurp -d -b '#10142a66' -c '#e0662fff' -w 2)" || exit 0   # Esc cancels
+  grim -g "$region" "$file" || { notify screenshot.failed; exit 1; }
+else
+  grim "$file" || { notify screenshot.failed; exit 1; }
+fi
+command -v wl-copy >/dev/null && wl-copy --type image/png <"$file"
+notify screenshot.saved "$file"

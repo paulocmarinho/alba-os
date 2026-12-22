@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Window menu (right click on a title bar), English. alba-session copies the one for the session's language. -->
+<openbox_menu>
+  <menu id="client-menu">
+    <item label="Minimize"><action name="Iconify" /></item>
+    <item label="Maximize"><action name="ToggleMaximize" /></item>
+    <item label="Always on Top"><action name="ToggleAlwaysOnTop" /></item>
+    <item label="Move"><action name="Move" /></item>
+    <item label="Resize"><action name="Resize" /></item>
+    <separator />
+    <item label="Close"><action name="Close" /></item>
+  </menu>
+  <menu id="root-menu" />
+</openbox_menu>

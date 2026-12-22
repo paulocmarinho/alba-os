@@ -1,6 +1,6 @@
-# Tema de janelas do Alba OS para o labwc.
-# Botões: três pontos à esquerda (fechar, minimizar, maximizar) que ganham cor no hover.
-# A barra de título muda de tom com a hora do dia (sistema/casca/tema_janelas.py).
+# Alba OS window theme for labwc.
+# Buttons: three dots on the left (close, minimize, maximize) that take colour on hover.
+# The title bar is tinted by the time of day (shell/alba_shell/window_theme.py).
 border.width: 1
 padding.height: 7
 padding.width: 8

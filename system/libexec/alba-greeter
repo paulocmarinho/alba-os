@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Alba OS login screen (runs as greetd's "greeter" user, before any session).
+# A single-window compositor (cage) shows the account picker and the password field.
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-/tmp/alba-greeter-$(id -u)}"
+mkdir -p "$XDG_CACHE_HOME"
+export XDG_DATA_HOME="$XDG_CACHE_HOME/data" XDG_CONFIG_HOME="$XDG_CACHE_HOME/config"
+case "$(cat /etc/alba/language 2>/dev/null)" in
+  en) export LANG=en_US.UTF-8 ALBA_LANGUAGE=en ;;
+  *) export LANG=pt_BR.UTF-8 ALBA_LANGUAGE=pt-BR ;;
+esac
+keyboard="$(cat /etc/alba/keyboard 2>/dev/null || echo br)"
+case "$keyboard" in
+  br) export XKB_DEFAULT_LAYOUT=br XKB_DEFAULT_MODEL=abnt2 ;;
+  us-intl) export XKB_DEFAULT_LAYOUT=us XKB_DEFAULT_VARIANT=intl ;;
+  *) export XKB_DEFAULT_LAYOUT="$keyboard" ;;
+esac
+export XCURSOR_THEME=Adwaita XCURSOR_SIZE=24 WLR_NO_HARDWARE_CURSORS=1 GDK_BACKEND=wayland
+if ! compgen -G "/dev/dri/renderD*" >/dev/null; then
+  export WLR_RENDERER=pixman WEBKIT_DISABLE_DMABUF_RENDERER=1 LIBGL_ALWAYS_SOFTWARE=1
+  export WLR_SCENE_DEBUG_DAMAGE=rerender GSK_RENDERER=ngl
+fi
+# Safety net: if the graphical screen does not open (two quick failures in a row), greetd shows
+# its text login (agreety), which always works: type the user name and the password.
+FAILURES="$XDG_CACHE_HOME/failures"
+if [[ "$(cat "$FAILURES" 2>/dev/null || echo 0)" -ge 2 ]]; then
+  rm -f "$FAILURES"
+  printf '\033c'
+  echo "Alba OS: the login screen did not open. Log in with your user name and password."
+  exec agreety --cmd "/bin/bash -l -c /usr/bin/alba-session"
+fi
+# Wait for the graphics device (during boot it may appear a few seconds later).
+for _ in $(seq 1 30); do compgen -G "/dev/dri/card*" >/dev/null && break; sleep 0.5; done
+started=$(date +%s)
+PYTHONPATH=/usr/share/alba/shell dbus-run-session -- cage -s -- python3 -m alba_shell.greeter \
+  >"$XDG_CACHE_HOME/greeter.log" 2>&1
+code=$?
+if (( code != 0 && $(date +%s) - started < 8 )); then
+  echo $(( $(cat "$FAILURES" 2>/dev/null || echo 0) + 1 )) >"$FAILURES"
+  sleep 2
+else
+  rm -f "$FAILURES"
+fi
+exit "$code"

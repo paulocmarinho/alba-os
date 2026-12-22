@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Open one of Alba's apps in its own window: alba-app <files|terminal|notes|settings|music|...> [props-json]
+export PYTHONPATH="/usr/share/alba/shell${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m alba_shell.app "$@"

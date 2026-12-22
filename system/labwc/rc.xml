@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Gerenciador de janelas do Alba OS (labwc). -->
+<!-- Alba OS window manager (labwc). -->
 <labwc_config>
   <core>
     <decoration>server</decoration>
@@ -50,33 +50,33 @@
 
   <keyboard>
     <default />
-    <!-- Alt+Tab do Alba (ícones grandes, como no Mac); soltar o Alt escolhe -->
-    <keybind key="A-Tab"><action name="Execute" command="alba-enviar '{&quot;tipo&quot;: &quot;alternar&quot;, &quot;direcao&quot;: 1}'" /></keybind>
-    <keybind key="A-S-Tab"><action name="Execute" command="alba-enviar '{&quot;tipo&quot;: &quot;alternar&quot;, &quot;direcao&quot;: -1}'" /></keybind>
-    <keybind key="W-Tab"><action name="Execute" command="alba-enviar '{&quot;tipo&quot;: &quot;alternar&quot;, &quot;direcao&quot;: 1}'" /></keybind>
-    <keybind key="W-l"><action name="Execute" command="alba-enviar bloquear" /></keybind>
-    <keybind key="C-A-l"><action name="Execute" command="alba-enviar bloquear" /></keybind>
+    <!-- Alba's Alt+Tab (large icons, like on the Mac); releasing Alt chooses -->
+    <keybind key="A-Tab"><action name="Execute" command="alba-send '{&quot;type&quot;: &quot;switcher&quot;, &quot;direction&quot;: 1}'" /></keybind>
+    <keybind key="A-S-Tab"><action name="Execute" command="alba-send '{&quot;type&quot;: &quot;switcher&quot;, &quot;direction&quot;: -1}'" /></keybind>
+    <keybind key="W-Tab"><action name="Execute" command="alba-send '{&quot;type&quot;: &quot;switcher&quot;, &quot;direction&quot;: 1}'" /></keybind>
+    <keybind key="W-l"><action name="Execute" command="alba-send lock" /></keybind>
+    <keybind key="C-A-l"><action name="Execute" command="alba-send lock" /></keybind>
     <keybind key="C-A-t"><action name="Execute" command="alba-app terminal" /></keybind>
-    <keybind key="W-e"><action name="Execute" command="alba-app arquivos" /></keybind>
+    <keybind key="W-e"><action name="Execute" command="alba-app files" /></keybind>
     <keybind key="W-Up"><action name="ToggleMaximize" /></keybind>
     <keybind key="W-Down"><action name="Iconify" /></keybind>
     <keybind key="W-Left"><action name="SnapToEdge" direction="left" /></keybind>
     <keybind key="W-Right"><action name="SnapToEdge" direction="right" /></keybind>
     <keybind key="W-d"><action name="ToggleShowDesktop" /></keybind>
-    <!-- Launchpad: tecla Super sozinha ou F4; busca: Super+Espaço ou Alt+Espaço (como no Mac) -->
-    <keybind key="Super_L" onRelease="yes"><action name="Execute" command="alba-enviar launchpad" /></keybind>
-    <keybind key="W-space"><action name="Execute" command="alba-enviar busca" /></keybind>
-    <keybind key="A-space"><action name="Execute" command="alba-enviar busca" /></keybind>
-    <keybind key="XF86LaunchA"><action name="Execute" command="alba-enviar launchpad" /></keybind>
-    <!-- Captura de tela -->
-    <keybind key="Print"><action name="Execute" command="alba-captura" /></keybind>
-    <keybind key="S-Print"><action name="Execute" command="alba-captura area" /></keybind>
-    <keybind key="W-S-s"><action name="Execute" command="alba-captura area" /></keybind>
-    <keybind key="W-S-3"><action name="Execute" command="alba-captura" /></keybind>
-    <keybind key="W-S-4"><action name="Execute" command="alba-captura area" /></keybind>
-    <!-- Fechar janela como no Mac, além do Alt+F4 -->
+    <!-- Launchpad: the Super key alone; search: Super+Space or Alt+Space (like on the Mac) -->
+    <keybind key="Super_L" onRelease="yes"><action name="Execute" command="alba-send launchpad" /></keybind>
+    <keybind key="W-space"><action name="Execute" command="alba-send search" /></keybind>
+    <keybind key="A-space"><action name="Execute" command="alba-send search" /></keybind>
+    <keybind key="XF86LaunchA"><action name="Execute" command="alba-send launchpad" /></keybind>
+    <!-- Screenshots -->
+    <keybind key="Print"><action name="Execute" command="alba-screenshot" /></keybind>
+    <keybind key="S-Print"><action name="Execute" command="alba-screenshot area" /></keybind>
+    <keybind key="W-S-s"><action name="Execute" command="alba-screenshot area" /></keybind>
+    <keybind key="W-S-3"><action name="Execute" command="alba-screenshot" /></keybind>
+    <keybind key="W-S-4"><action name="Execute" command="alba-screenshot area" /></keybind>
+    <!-- Close a window like on the Mac, besides Alt+F4 -->
     <keybind key="W-q"><action name="Close" /></keybind>
-    <!-- Monitor de Atividade (gerenciador de tarefas) -->
+    <!-- Activity Monitor (task manager) -->
     <keybind key="C-S-Escape"><action name="Execute" command="alba-app monitor" /></keybind>
     <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+" /></keybind>
     <keybind key="XF86AudioLowerVolume"><action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-" /></keybind>
@@ -85,7 +85,7 @@
 
   <mouse>
     <default />
-    <!-- Clique com o botão direito na área de trabalho não abre menu de outro sistema. -->
+    <!-- Right-clicking the desktop does not open labwc's own menu (Alba's desktop has its own). -->
     <context name="Root">
       <mousebind button="Left" action="Press" />
       <mousebind button="Right" action="Press" />

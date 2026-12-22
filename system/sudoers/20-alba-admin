@@ -1,0 +1,3 @@
+# Administrators (group wheel) may run Alba's privileged helper from the interface without a
+# password. The helper itself asks for the password before changing accounts.
+%wheel ALL=(root) NOPASSWD: /usr/lib/alba/alba-admin

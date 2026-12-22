@@ -1,0 +1,2 @@
+# Let the user's services (portals, sound) know which display is Alba's.
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE ALBA_URL ALBA_TOKEN ALBA_LANGUAGE LANG >/dev/null 2>&1 &

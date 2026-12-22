@@ -1,0 +1,304 @@
+#!/usr/bin/env bash
+# Alba OS privileged helper. Runs as root through sudo (administrators only, see
+# /etc/sudoers.d/20-alba-admin); the interface never runs anything else as root.
+#
+#   alba-admin update                     install the latest Alba update published on GitHub
+#   alba-admin upgrade-system             update the Arch Linux packages underneath (pacman -Syu)
+#   alba-admin remove-package PACKAGE     uninstall a system program (not one Alba needs)
+#   alba-admin account ACTION LOGIN …     user accounts (passwords on standard input, see below)
+#   alba-admin login-screen on|off        the login screen with all accounts (from the next boot)
+#   alba-admin apply-system-settings      put Alba's system files in place (idempotent)
+#
+# Output: "STEP <id>" lines for progress, "REBOOT" when a restart is needed, and on failure a
+# last line "ERROR <code> <detail>". The interface turns codes into text in the user's language.
+set -euo pipefail
+
+REPOSITORY="paulocmarinho/alba-os"
+DOWNLOAD="https://github.com/$REPOSITORY/releases/latest/download"
+PACKAGE="alba-update.tar.gz"
+SHARE=/usr/share/alba
+SYSTEM_FILES=/usr/share/alba/system
+STATE=/var/lib/alba
+GETTY_AUTOLOGIN=/etc/systemd/system/getty@tty1.service.d/autologin.conf
+# Packages the interface can never remove (plus everything listed in packages.txt).
+PROTECTED_PACKAGES="base linux linux-firmware linux-lts systemd pacman sudo bash glibc grub efibootmgr mkinitcpio
+networkmanager polkit dbus pipewire wireplumber python python-gobject flatpak plymouth"
+
+fail() {  # fail <code> [detail]
+  echo "ERROR $1 ${2:-}"
+  exit 1
+}
+
+[[ $EUID -eq 0 ]] || fail needs_root
+install -d "$STATE"
+
+# ---------------------------------------------------------------------------- login screen (greetd)
+greetd_service_tweaks() {
+  # greetd starts only after the splash is gone and the graphics device is ready; restarts if it dies.
+  install -d /etc/systemd/system/greetd.service.d
+  cat >/etc/systemd/system/greetd.service.d/alba.conf <<'UNIT'
+[Unit]
+After=plymouth-quit-wait.service systemd-logind.service
+Wants=plymouth-quit-wait.service
+
+[Service]
+ExecStartPre=-/usr/bin/plymouth quit
+Restart=always
+RestartSec=2
+UNIT
+  systemctl daemon-reload >/dev/null 2>&1 || true
+}
+
+write_greetd_config() {  # write_greetd_config <user who logs in automatically, or "">
+  local auto="$1"
+  install -d /etc/greetd
+  {
+    echo "# Written by Alba OS (Settings › Accounts)."
+    echo "[terminal]"
+    echo "vt = 1"
+    echo "[default_session]"
+    echo 'command = "/usr/lib/alba/alba-greeter"'
+    echo 'user = "greeter"'
+    if [[ -n "$auto" ]]; then
+      echo "[initial_session]"
+      echo 'command = "/bin/bash -l -c /usr/bin/alba-session"'
+      echo "user = \"$auto\""
+    fi
+  } >/etc/greetd/config.toml.new
+  mv /etc/greetd/config.toml.new /etc/greetd/config.toml
+  echo "$auto" >"$STATE/autologin"
+}
+
+autologin_on_tty1() {  # the original way: automatic login on tty1, no login screen
+  local user="$1"
+  install -d "$(dirname "$GETTY_AUTOLOGIN")"
+  cat >"$GETTY_AUTOLOGIN" <<UNIT
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty -o '-p -f -- \\\\u' --noclear --noissue --nohostname --autologin $user %I \$TERM
+UNIT
+}
+
+login_screen_off() {
+  local user="${1:-$(cat "$STATE/autologin" 2>/dev/null || true)}"
+  [[ -n "$user" ]] && autologin_on_tty1 "$user"
+  systemctl disable greetd.service >/dev/null 2>&1 || true
+  systemctl enable getty@tty1.service >/dev/null 2>&1 || true
+  rm -f "$STATE/greeter-enabled" "$STATE/greeter-requested"
+}
+
+login_screen_on_if_requested() {
+  [[ -e "$STATE/greeter-requested" && ! -e "$STATE/greeter-enabled" ]] || return 0
+  [[ -x /usr/bin/greetd && -x /usr/lib/alba/alba-greeter && -x /usr/bin/cage ]] || return 0
+  getent passwd greeter >/dev/null || return 0
+  local auto=""
+  auto="$(sed -n 's/.*--autologin \([^ ]*\).*/\1/p' "$GETTY_AUTOLOGIN" 2>/dev/null | head -1)"
+  greetd_service_tweaks
+  write_greetd_config "$auto"
+  usermod -a -G video,input greeter 2>/dev/null || true
+  rm -f "$GETTY_AUTOLOGIN"
+  systemctl disable getty@tty1.service >/dev/null 2>&1 || true
+  systemctl enable greetd.service >/dev/null 2>&1 || true
+  touch "$STATE/greeter-enabled"
+}
+
+# ---------------------------------------------------------------------------- system settings
+apply_system_settings() {
+  # polkit: administrators manage Wi-Fi, USB drives and power without typing the password again
+  if [[ -f "$SYSTEM_FILES/50-alba.rules" && -d /etc/polkit-1 ]]; then
+    install -d -m 750 /etc/polkit-1/rules.d
+    chown root:polkitd /etc/polkit-1/rules.d 2>/dev/null || true
+    install -m 644 "$SYSTEM_FILES/50-alba.rules" /etc/polkit-1/rules.d/50-alba.rules
+  fi
+  # Boot menu visible for 3 s with "Alba OS (safe mode)": on Hyper-V a text terminal
+  # (Ctrl+Alt+F2) is out of reach, so the way out lives in the boot menu.
+  if [[ -f /etc/default/grub && -x /usr/bin/grub-mkconfig && ! -e "$STATE/safe-mode-entry" ]]; then
+    install -m 755 "$SYSTEM_FILES/41_alba-safe-mode" /etc/grub.d/41_alba-safe-mode
+    sed -i -e 's/^GRUB_TIMEOUT_STYLE=.*/GRUB_TIMEOUT_STYLE=menu/' -e 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=3/' /etc/default/grub
+    grub-mkconfig -o /boot/grub/grub.cfg >/var/log/alba-boot-menu.log 2>&1 && touch "$STATE/safe-mode-entry"
+  fi
+  [[ -x /usr/lib/alba/alba-splash-setup ]] && /usr/lib/alba/alba-splash-setup || true
+  [[ -e "$STATE/greeter-enabled" && -x /usr/bin/greetd ]] && greetd_service_tweaks
+  login_screen_on_if_requested
+}
+
+is_protected() {
+  [[ " $(echo $PROTECTED_PACKAGES) " == *" $1 "* ]] && return 0
+  grep -qxF "$1" "$SHARE/packages.txt" 2>/dev/null
+}
+
+# ---------------------------------------------------------------------------- commands
+cmd_upgrade_system() {
+  if [[ -e /var/lib/pacman/db.lck ]] && pgrep -x pacman >/dev/null; then fail package_manager_busy; fi
+  rm -f /var/lib/pacman/db.lck
+  echo "STEP keyring"
+  pacman -Sy --needed --noconfirm --noprogressbar archlinux-keyring || fail mirrors_unreachable
+  echo "STEP upgrade"
+  pacman -Su --noconfirm --noprogressbar || fail system_upgrade_failed
+  paccache -rk2 >/dev/null 2>&1 || true   # keep only the last 2 downloaded versions (saves disk)
+  apply_system_settings
+  [[ -d "/usr/lib/modules/$(uname -r)" ]] || echo "REBOOT"
+  echo "STEP done"
+}
+
+cmd_remove_package() {
+  local package="${1:-}"
+  [[ "$package" =~ ^[a-z0-9@._+-]+$ ]] || fail invalid_package
+  pacman -Qq "$package" >/dev/null 2>&1 || fail package_not_installed "$package"
+  is_protected "$package" && fail package_protected "$package"
+  local needed_by
+  needed_by="$(pacman -Qi "$package" | sed -n 's/^Required By *: *//p')"
+  [[ -z "$needed_by" || "$needed_by" == "None" ]] || fail package_required "$needed_by"
+  pacman -Rns --noconfirm --noprogressbar "$package" || fail remove_failed "$package"
+}
+
+# account ACTION LOGIN [ARGS]: the first line of standard input is the password of the person
+# asking (checked here, as root: no program can change accounts just because sudo lets it run
+# this helper). The second line, when needed, is the new password.
+cmd_account() {
+  local action="${1:-}" target="${2:-}" caller="${SUDO_USER:-}"
+  shift 2 || true
+  [[ -n "$caller" ]] || fail unknown_caller
+  local caller_password="" new_password=""
+  IFS= read -r caller_password || true
+  IFS= read -r new_password || true
+  PYTHONPATH="$SHARE/server" python3 -m alba_server.pam "$caller" <<<"$caller_password" || fail wrong_password
+
+  valid_login() { [[ "$1" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]]; }
+  is_person() { local uid; uid="$(id -u "$1" 2>/dev/null)" || return 1; (( uid >= 1000 && uid < 60000 )); }
+  admins() { getent group wheel | cut -d: -f4 | tr ',' '\n' | grep -v '^$' || true; }
+  valid_full_name() { [[ -n "$1" && "$1" != *:* && "$1" != *,* ]]; }
+
+  case "$action" in
+    create)
+      local full_name="${1:-}" admin="${2:-0}" groups="audio,video,input"
+      valid_login "$target" || fail invalid_username
+      id "$target" >/dev/null 2>&1 && fail username_taken
+      [[ -n "$new_password" ]] || fail password_required
+      valid_full_name "${full_name:-$target}" || fail invalid_full_name
+      [[ "$admin" == 1 ]] && groups="wheel,$groups"
+      useradd -m -G "$groups" -s /bin/bash -c "${full_name:-$target}" "$target" || fail account_create_failed
+      printf '%s:%s\n' "$target" "$new_password" | chpasswd || { userdel -r "$target" 2>/dev/null; fail password_set_failed; }
+      # Same keyboard and language as the person who created it, so the new account opens right.
+      install -d -o "$target" -g "$target" "/home/$target/.config/alba"
+      for f in keyboard language; do
+        if [[ -f "/home/$caller/.config/alba/$f" ]]; then
+          install -o "$target" -g "$target" -m 644 "/home/$caller/.config/alba/$f" "/home/$target/.config/alba/$f"
+        fi
+      done ;;
+    password)
+      is_person "$target" || fail invalid_account
+      [[ -n "$new_password" ]] || fail password_required
+      printf '%s:%s\n' "$target" "$new_password" | chpasswd || fail password_set_failed ;;
+    name)
+      is_person "$target" || fail invalid_account
+      valid_full_name "${1:-}" || fail invalid_full_name
+      usermod -c "$1" "$target" || fail name_change_failed ;;
+    admin)
+      is_person "$target" || fail invalid_account
+      if [[ "${1:-}" == 1 ]]; then
+        gpasswd -a "$target" wheel >/dev/null
+      else
+        [[ "$(admins | grep -vx "$target" | wc -l)" -ge 1 ]] || fail last_admin
+        gpasswd -d "$target" wheel >/dev/null
+      fi ;;
+    remove)
+      is_person "$target" || fail invalid_account
+      [[ "$target" != "$caller" ]] || fail cannot_remove_self
+      pgrep -u "$target" >/dev/null && fail account_in_use
+      if [[ "${1:-0}" == 1 ]]; then userdel -r "$target" 2>/dev/null || userdel "$target"; else userdel "$target"; fi
+      if [[ "$(cat "$STATE/autologin" 2>/dev/null)" == "$target" ]]; then write_greetd_config ""; fi ;;
+    autologin)
+      # empty target = always ask for the password at boot
+      [[ -z "$target" ]] || is_person "$target" || fail invalid_account
+      write_greetd_config "$target" ;;
+    greeter)
+      if [[ "${1:-0}" == 1 ]]; then
+        rm -f "$STATE/greeter-disabled"
+        touch "$STATE/greeter-requested"
+        apply_system_settings
+      else
+        login_screen_off "$caller"
+      fi ;;
+    *) fail unknown_action "$action" ;;
+  esac
+}
+
+cmd_update() {
+  [[ ! -d /run/archiso ]] || fail live_session_not_updated
+  local tmp
+  tmp="$(mktemp -d /var/tmp/alba-update.XXXXXX)"
+  # shellcheck disable=SC2064 # expand now: $tmp is local
+  trap "rm -rf -- '${tmp:?}'" EXIT
+
+  echo "STEP download"
+  curl -fsSL --retry 3 --connect-timeout 15 -o "$tmp/$PACKAGE" "$DOWNLOAD/$PACKAGE" || fail download_failed
+  curl -fsSL --retry 3 --connect-timeout 15 -o "$tmp/$PACKAGE.sha256" "$DOWNLOAD/$PACKAGE.sha256" || fail download_failed
+
+  echo "STEP verify"
+  local expected
+  expected="$(cut -d' ' -f1 "$tmp/$PACKAGE.sha256")"
+  [[ "$expected" =~ ^[0-9a-f]{64}$ ]] || fail invalid_checksum
+  echo "$expected  $tmp/$PACKAGE" | sha256sum -c --quiet - || fail package_corrupted
+
+  mkdir "$tmp/x"
+  tar -xzf "$tmp/$PACKAGE" -C "$tmp/x" --no-same-owner --no-same-permissions --delay-directory-restore
+  # Only paths that belong to Alba are accepted.
+  while IFS= read -r -d '' item; do
+    local rel="${item#"$tmp/x/"}"
+    case "$rel" in
+      usr | usr/share | usr/share/alba | usr/share/alba/* | usr/bin | usr/bin/alba-* | usr/lib | usr/lib/alba | usr/lib/alba/*) ;;
+      usr/share/themes | usr/share/themes/Alba | usr/share/themes/Alba/*) ;;
+      etc | etc/xdg | etc/xdg/labwc | etc/xdg/labwc/* | etc/xdg/mimeapps.list) ;;
+      etc/pacman.d | etc/pacman.d/hooks | etc/pacman.d/hooks/alba-* | etc/profile.d | etc/profile.d/alba.sh) ;;
+      etc/chromium | etc/chromium/policies | etc/chromium/policies/managed | etc/chromium/policies/managed/alba.json) ;;
+      etc/sudoers.d | etc/sudoers.d/20-alba-admin) ;;
+      *) fail unexpected_file "$rel" ;;
+    esac
+  done < <(find "$tmp/x" -mindepth 1 -print0)
+  [[ -f "$tmp/x/usr/share/alba/web/index.html" && -f "$tmp/x/usr/lib/alba/alba-admin" ]] || fail package_incomplete
+  if [[ -f "$tmp/x/etc/sudoers.d/20-alba-admin" ]]; then
+    visudo -cqf "$tmp/x/etc/sudoers.d/20-alba-admin" || fail invalid_sudoers
+  fi
+
+  # New programs this version needs (e.g. a new font)
+  if [[ -f "$tmp/x/usr/share/alba/packages.txt" ]]; then
+    local missing=()
+    mapfile -t missing < <(grep -vE '^\s*(#|$)' "$tmp/x/usr/share/alba/packages.txt" | while read -r p; do pacman -Qq "$p" >/dev/null 2>&1 || echo "$p"; done)
+    if (( ${#missing[@]} )); then
+      echo "STEP packages"
+      pacman -Syu --needed --noconfirm --noprogressbar "${missing[@]}" || fail packages_install_failed "${missing[*]}"
+    fi
+  fi
+
+  echo "STEP install"
+  local part
+  for part in web server shell; do
+    rm -rf -- "/usr/share/alba/${part:?}.old"
+    if [[ -d "/usr/share/alba/$part" ]]; then mv "/usr/share/alba/$part" "/usr/share/alba/$part.old"; fi
+  done
+  # File by file: system folders (/usr, /etc…) keep their owner and permissions.
+  (cd "$tmp/x" && find . -type f -print0) | while IFS= read -r -d '' f; do
+    install -D -o root -g root -m 644 "$tmp/x/$f" "/${f#./}"
+  done
+  chmod 755 /usr/bin/alba-* /usr/lib/alba/* "$SYSTEM_FILES/install.sh" "$SYSTEM_FILES/41_alba-safe-mode"
+  [[ -f /etc/sudoers.d/20-alba-admin ]] && chmod 440 /etc/sudoers.d/20-alba-admin
+  rm -rf -- /usr/share/alba/web.old /usr/share/alba/server.old /usr/share/alba/shell.old
+  apply_system_settings
+  echo "STEP done"
+}
+
+case "${1:-}" in
+  update) cmd_update ;;
+  upgrade-system) cmd_upgrade_system ;;
+  remove-package) cmd_remove_package "${2:-}" ;;
+  account) shift; cmd_account "$@" ;;
+  login-screen)
+    case "${2:-}" in
+      on) rm -f "$STATE/greeter-disabled"; touch "$STATE/greeter-requested"; apply_system_settings ;;
+      off) login_screen_off "${3:-${SUDO_USER:-}}" ;;
+      *) fail usage "login-screen on|off" ;;
+    esac ;;
+  apply-system-settings) apply_system_settings ;;
+  *) fail usage "update | upgrade-system | remove-package PKG | account … | login-screen on|off | apply-system-settings" ;;
+esac

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Live session: create the "alba" user (no password) before the automatic login.
+set -u
+ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
+if ! id alba >/dev/null 2>&1; then
+  useradd -m -G wheel,audio,video,input -s /bin/bash -c "Alba" alba
+  passwd -d alba >/dev/null
+fi
+mkdir -p /home/alba/.config/alba
+[[ -f /home/alba/.config/alba/keyboard ]] || cp /etc/alba/keyboard /home/alba/.config/alba/keyboard 2>/dev/null || echo br >/home/alba/.config/alba/keyboard
+[[ -f /home/alba/.config/alba/language ]] || cp /etc/alba/language /home/alba/.config/alba/language 2>/dev/null || echo pt-BR >/home/alba/.config/alba/language
+chown -R alba:alba /home/alba/.config
+exit 0

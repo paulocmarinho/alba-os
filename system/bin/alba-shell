@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Alba's shell (wallpaper, menu bar, dock and panels) inside the compositor.
+# If the shell crashes it comes back. If it crashes three times in a row right after starting,
+# Alba gives up on the compositor and the session switches to fallback mode (instead of
+# leaving the screen black).
+export LD_PRELOAD="/usr/lib/libgtk4-layer-shell.so${LD_PRELOAD:+:$LD_PRELOAD}"
+export PYTHONPATH="/usr/share/alba/shell${PYTHONPATH:+:$PYTHONPATH}"
+CACHE="$HOME/.cache/alba"
+mkdir -p "$CACHE"
+rm -f "$CACHE/shell-failed"
+failures=0
+while true; do
+  # The shell belongs to this compositor. If it is gone (session restarted after an update), do
+  # not start again: an old shell holding the old session token would attach to the new
+  # compositor ("invalid session" over the screen).
+  if [[ -n "${LABWC_PID:-}" ]] && ! kill -0 "$LABWC_PID" 2>/dev/null; then
+    exit 0
+  fi
+  started=$(date +%s)
+  python3 -m alba_shell "$@"
+  code=$?
+  echo "alba-shell: the shell exited (code $code)." >&2
+  if (( $(date +%s) - started < 15 )); then
+    failures=$((failures + 1))
+  else
+    failures=0
+  fi
+  if (( failures >= 3 )); then
+    echo "alba-shell: the shell cannot start; switching to fallback mode." >&2
+    touch "$CACHE/shell-failed"
+    [[ -n "${LABWC_PID:-}" ]] && kill "$LABWC_PID"
+    exit 1
+  fi
+  sleep 1
+done

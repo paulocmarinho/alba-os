@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Send an event to Alba's interface (used by keyboard shortcuts).
+#   alba-send lock
+#   alba-send '{"type": "panel", "panel": "calendar"}'
+[[ -n "${ALBA_URL:-}" && -n "${ALBA_TOKEN:-}" ]] || exit 1
+body="${1:-}"
+[[ "$body" == "{"* ]] || body="{\"type\": \"$body\"}"
+exec curl -fsS -m 3 -X POST -H "X-Alba-Token: $ALBA_TOKEN" -H "Content-Type: application/json" \
+  -d "$body" "$ALBA_URL/api/event" >/dev/null

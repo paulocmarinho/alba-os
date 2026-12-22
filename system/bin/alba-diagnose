@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Show what happened in the login screen and in the session, to report a problem.
+#   alba-diagnose              the last lines on screen
+#   alba-diagnose 50 > ~/diagnostics.txt
+lines="${1:-15}"
+version="$(python3 -c 'import json; print(json.load(open("/usr/share/alba/build-info.json")).get("version", "?"))' 2>/dev/null)"
+echo "== Alba OS ${version:-?} · $(date)"
+echo "== login screen (greetd): $(systemctl is-enabled greetd 2>/dev/null || echo off) / $(systemctl is-active greetd 2>/dev/null)"
+journalctl -b -u greetd -n "$lines" --no-pager 2>/dev/null
+for f in /tmp/alba-greeter-*/greeter.log; do [[ -f "$f" ]] && { echo "== $f"; tail -n "$lines" "$f"; }; done
+for f in ~/.cache/alba/session.log ~/.cache/alba/server.log ~/.cache/alba/compositor.log; do
+  [[ -f "$f" ]] && { echo "== $f"; tail -n "$lines" "$f"; }
+done

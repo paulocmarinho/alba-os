@@ -1,0 +1,9 @@
+#!/bin/sh
+# Alba OS: "Alba OS (safe mode)" entry in the boot menu. Boots without the splash and without the
+# login screen, with the text login on tty1 (which then starts Alba normally). For when something
+# leaves the screen black.
+export GRUB_DISABLE_SUBMENU=y GRUB_DISABLE_RECOVERY=true
+export GRUB_DISTRIBUTOR="Alba OS (safe mode)"
+export GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 plymouth.enable=0 systemd.mask=greetd.service systemd.wants=getty@tty1.service"
+/etc/grub.d/10_linux | awk '/^menuentry /{if(done)exit; inside=1} inside{print} inside&&/^}/{done=1; inside=0}' \
+  | sed "s/gnulinux-simple-/alba-safe-mode-/"

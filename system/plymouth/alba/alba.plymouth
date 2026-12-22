@@ -1,6 +1,6 @@
 [Plymouth Theme]
 Name=Alba OS
-Description=O sol nascendo: tela de abertura do Alba OS
+Description=Sunrise: the Alba OS boot splash
 ModuleName=script
 
 [script]

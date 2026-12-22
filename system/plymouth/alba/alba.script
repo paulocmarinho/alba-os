@@ -1,0 +1,90 @@
+# Alba OS boot splash: the sun rises behind the horizon.
+Window.SetBackgroundTopColor(0.059, 0.075, 0.149);
+Window.SetBackgroundBottomColor(0.059, 0.075, 0.149);
+
+width = Window.GetWidth();
+height = Window.GetHeight();
+scale = height / 800;
+if (scale < 0.6) scale = 0.6;
+
+fun load(name) {
+  img = Image(name);
+  return img.Scale(img.GetWidth() * scale, img.GetHeight() * scale);
+}
+
+sun_img = load("sun.png");
+rays_img = load("rays.png");
+lines_img = load("lines.png");
+wordmark_img = load("wordmark.png");
+mask_img = load("mask.png");
+dot_img = load("dot.png");
+
+cx = Window.GetX() + width / 2;
+horizon = Window.GetY() + height / 2 + 10 * scale;
+
+sun = Sprite(sun_img);
+sun.SetX(cx - sun_img.GetWidth() / 2);
+sun.SetZ(1);
+
+rays = Sprite(rays_img);
+rays.SetX(cx - rays_img.GetWidth() / 2);
+rays.SetY(horizon - rays_img.GetHeight());
+rays.SetZ(1);
+rays.SetOpacity(0);
+
+mask = Sprite(mask_img);
+mask.SetX(cx - mask_img.GetWidth() / 2);
+mask.SetY(horizon + 1);
+mask.SetZ(2);
+
+lines = Sprite(lines_img);
+lines.SetX(cx - lines_img.GetWidth() / 2);
+lines.SetY(horizon - 14 * scale);
+lines.SetZ(3);
+
+wordmark = Sprite(wordmark_img);
+wordmark.SetX(cx - wordmark_img.GetWidth() / 2);
+wordmark.SetY(horizon + 110 * scale);
+wordmark.SetZ(3);
+wordmark.SetOpacity(0);
+
+for (i = 0; i < 3; i++) {
+  dots[i] = Sprite(dot_img);
+  dots[i].SetX(cx + (i - 1) * 22 * scale - dot_img.GetWidth() / 2);
+  dots[i].SetY(horizon + 250 * scale);
+  dots[i].SetZ(3);
+  dots[i].SetOpacity(0);
+}
+
+frame = 0;
+rise = 120 * scale;
+
+fun smooth(t) {
+  if (t < 0) return 0;
+  if (t > 1) return 1;
+  return t * t * (3 - 2 * t);
+}
+
+fun refresh() {
+  frame++;
+  # 50 frames per second: the sun rises in ~1.2 s, then the rays and the name fade in.
+  t = smooth(frame / 60);
+  sun.SetY(horizon - sun_img.GetHeight() + rise * (1 - t));
+  rays.SetOpacity(smooth((frame - 50) / 25));
+  wordmark.SetOpacity(smooth((frame - 65) / 25));
+  if (frame > 90) {
+    for (i = 0; i < 3; i++) {
+      n = frame - 90 + 48 - i * 8;
+      phase = (n - Math.Int(n / 48) * 48) / 48;
+      if (phase < 0.5) glow = phase * 2; else glow = (1 - phase) * 2;
+      dots[i].SetOpacity(0.25 + 0.6 * glow);
+    }
+  }
+}
+Plymouth.SetRefreshFunction(refresh);
+
+# Shutting down or restarting: show everything at once, without the rising animation.
+if (Plymouth.GetMode() == "shutdown" || Plymouth.GetMode() == "reboot") frame = 90;
+
+fun message(text) { }
+Plymouth.SetMessageFunction(message);
