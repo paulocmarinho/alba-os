@@ -5,7 +5,7 @@ import { api, type Notification, type Settings, type SystemInfo } from "./api";
 import { daylightColors, phaseOfDay } from "./daylight";
 import { AlbaCtx, type AlbaContext, type AppId, type PowerAction, APPS, appName, dockItems, isAppId, useAlba } from "./context";
 import { fromShell, initialProps, onEvent, publishEvent, standaloneApp, surface, toShell } from "./bridge";
-import { errorText, setLanguage, tMaybe, useT } from "./i18n";
+import { errorText, language, setLanguage, tMaybe, useT } from "./i18n";
 import { Settings as SettingsApp } from "./apps/Settings";
 import { Files } from "./apps/Files";
 import { Installer } from "./apps/Installer";
@@ -641,12 +641,18 @@ export function windowClass(app: AppId) {
 function StandaloneApp({ app }: { app: string }) {
   const t = useT();
   const [props, setProps] = useState<Record<string, any>>(initialProps);
+  const lang = language();
   useEffect(() => {
+    // The window title follows the interface language (apps that name their window set it again).
     if (isAppId(app)) document.title = appName(app);
-    return fromShell((m) => {
-      if (m.type === "props") setProps((p) => ({ ...p, ...m.props, nonce: Date.now() }));
-    });
-  }, [app]);
+  }, [app, lang]);
+  useEffect(
+    () =>
+      fromShell((m) => {
+        if (m.type === "props") setProps((p) => ({ ...p, ...m.props, nonce: Date.now() }));
+      }),
+    [app],
+  );
   if (!isAppId(app)) return <p className="shell-error">{t("shell.unknownApp", { app })}</p>;
   let content: React.ReactNode = null;
   switch (app) {
