@@ -36,6 +36,7 @@ jobs:
           curl -fsSL --retry 3 -o public/fonts/DMSans.ttf \
             "https://github.com/google/fonts/raw/main/ofl/dmsans/DMSans%5Bopsz%2Cwght%5D.ttf" || echo "No DM Sans; the interface uses the default font."
           npm install --no-audit --no-fund
+          npm run typecheck
           npm run build
           test -f dist/apps/sleeve/index.html
 

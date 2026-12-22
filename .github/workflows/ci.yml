@@ -1,7 +1,7 @@
 name: CI
 
-# Fast checks on every push and pull request: server tests, shell modules, shell scripts and
-# the update package layout.
+# Fast checks on every push and pull request: server tests, shell modules, shell scripts, the
+# interface (type-check and build) and the update package layout.
 on:
   push:
   pull_request:
@@ -31,9 +31,19 @@ jobs:
           for f in "${scripts[@]}"; do bash -n "$f"; done
           shellcheck --severity=error "${scripts[@]}"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Interface type-check and build
+        working-directory: web
+        run: |
+          npm install --no-audit --no-fund
+          npm run typecheck
+          npm run build
+
       - name: Update package layout
         run: |
-          mkdir -p web/dist && echo '<!doctype html>' > web/dist/index.html
           PACKAGE_DIR="$(mktemp -d)"
           bash system/stage-files.sh "$PACKAGE_DIR"
           bash tests/system/validate-package.sh "$PACKAGE_DIR"

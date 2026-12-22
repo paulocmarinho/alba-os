@@ -31,7 +31,8 @@ if (existsSync(`${sleeve}/src/web/app.js`)) {
   cpSync(`${sleeve}/src/web`, "dist/apps/sleeve", { recursive: true });
   cpSync("sleeve/bridge.js", "dist/apps/sleeve/bridge.js");
   rmSync("dist/apps/sleeve/demo.js", { force: true });
-  cpSync(`${sleeve}/assets/marca/sleeve-icone.svg`, "dist/apps/sleeve/icon.svg");
+  // Sleeve's own page refers to its icon by this name (Sleeve is a separate project).
+  cpSync(`${sleeve}/assets/marca/sleeve-icone.svg`, "dist/apps/sleeve/icone.svg");
   console.log("Sleeve included in dist/apps/sleeve");
 } else {
   console.warn(`Warning: Sleeve not found in ${sleeve} (set SLEEVE_DIR). The music app will be unavailable.`);

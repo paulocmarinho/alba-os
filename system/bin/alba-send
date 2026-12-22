@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Send an event to Alba's interface (used by keyboard shortcuts).
 #   alba-send lock
-#   alba-send '{"type": "panel", "panel": "calendar"}'
+#   alba-send '{"type": "panel", "which": "calendar"}'
 [[ -n "${ALBA_URL:-}" && -n "${ALBA_TOKEN:-}" ]] || exit 1
 body="${1:-}"
 [[ "$body" == "{"* ]] || body="{\"type\": \"$body\"}"

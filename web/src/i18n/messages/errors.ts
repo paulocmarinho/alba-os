@@ -109,6 +109,8 @@ export default defineMessages(
     "error.session_failed": "Não foi possível abrir a sessão.",
     "error.greeter_unreachable": "Não foi possível falar com o sistema de entrada.",
     "error.login_failed": "Não foi possível entrar.",
+    "error.update_failed": "A atualização falhou.",
+    "error.admin_failed": "O ajudante do sistema não conseguiu concluir.",
   },
   {
     "error.generic": "Something went wrong. Please try again.",
@@ -217,5 +219,7 @@ export default defineMessages(
     "error.session_failed": "Couldn't start the session.",
     "error.greeter_unreachable": "Couldn't reach the login system.",
     "error.login_failed": "Couldn't log in.",
+    "error.update_failed": "The update failed.",
+    "error.admin_failed": "The system helper couldn't finish.",
   },
 );

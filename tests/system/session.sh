@@ -153,7 +153,7 @@ sleep 2
 
 # ---- English: the whole interface follows the language setting
 curl -s "${H[@]}" "${JSON[@]}" -X POST -d '{"language": "en"}' "$ALBA_URL/api/settings" > out/settings-english.json
-alba-app settings '{"section": "general"}' &
+alba-app settings '{"section": "language"}' &
 sleep 8
 grim out/39-english.png
 curl -s "${H[@]}" "${JSON[@]}" -X POST -d "{\"language\": \"$ALBA_LANGUAGE\"}" "$ALBA_URL/api/settings" > /dev/null

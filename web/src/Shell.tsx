@@ -214,7 +214,7 @@ export function ShellApp() {
         <p>{t("shell.cannotReachSystem", { error })}</p>
       </main>
     );
-  if (!ctx || !settings) return <main className="desktop shell" />;
+  if (!ctx || !settings || !system) return <main className="desktop shell" />;
 
   return (
     <AlbaCtx.Provider value={ctx}>

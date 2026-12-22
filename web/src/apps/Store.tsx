@@ -222,7 +222,7 @@ function Home({ actions }: { actions: Actions }) {
   const f = front.featured;
   return (
     <div className="store-home">
-      <section className="store-featured" style={{ ["--color" as string]: FEATURED_COLOR }} onClick={() => actions.show(f.id)}>
+      <section className="store-featured" style={{ "--color": FEATURED_COLOR } as React.CSSProperties} onClick={() => actions.show(f.id)}>
         <div>
           <small>{t("store.featured")}</small>
           <h1>{f.name}</h1>
