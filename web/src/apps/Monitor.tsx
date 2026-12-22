@@ -1,53 +1,59 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { IconeAlba } from "../componentes/ArteApps";
-import { type AmostraMonitor, type AppMonitor, monitor, tamanhoLegivel } from "../api";
-import { Icone } from "../componentes/Icone";
-import { APPS, type IdApp, useAlba } from "../contexto";
+import { AppIcon } from "../components/AppArt";
+import { type MonitorApp, type MonitorSample, monitor } from "../api";
+import { Icon } from "../components/Icon";
+import { appName, isAppId, useAlba } from "../context";
+import { compareText, errorText, formatNumber, formatSize, tMaybe, useT } from "../i18n";
 
-const HISTORICO = 60; // pontos nos gráficos (1,5 s cada: um minuto e meio)
-const INTERVALO = 1500;
+const HISTORY = 60; // points in the charts (1.5 s each: a minute and a half)
+const INTERVAL = 1500;
 
-type Ordem = "nome" | "cpu" | "memoria";
+type SortBy = "name" | "cpu" | "memory";
+export type MonitorTab = "apps" | "performance";
 
-const velocidade = (b: number) => (b < 1024 ? `${Math.round(b)} B/s` : `${tamanhoLegivel(b)}/s`);
-const pct = (v: number) => `${v.toLocaleString("pt-BR", { maximumFractionDigits: v < 10 ? 1 : 0 })}%`;
+const speed = (b: number) => (b < 1024 ? `${Math.round(b)} B/s` : `${formatSize(b)}/s`);
+const pct = (v: number) => `${formatNumber(v, { maximumFractionDigits: v < 10 ? 1 : 0 })}%`;
 
-function IconeProcesso({ app }: { app: AppMonitor }) {
-  const [falhou, setFalhou] = useState(false);
-  const alba = app.alba as IdApp | null;
-  if (alba && APPS[alba])
-    return (
-      <IconeAlba id={alba} className="mon-icone" />
-    );
-  if (app.icone && !falhou)
-    return <img className="mon-icone" src={monitor.urlIcone(app.icone)} alt="" onError={() => setFalhou(true)} draggable={false} />;
+/** Display name of a monitor entry: Alba's apps and system parts are named in the interface's language. */
+export function monitorName(a: MonitorApp) {
+  if (a.alba_app) return appName(a.alba_app);
+  if (a.component) return tMaybe(`monitor.component.${a.component}`) || a.component;
+  return a.name || String(a.pid);
+}
+
+const entryKey = (a: MonitorApp) => a.alba_app || a.component || a.name || String(a.pid);
+
+function ProcessIcon({ app }: { app: MonitorApp }) {
+  const [failed, setFailed] = useState(false);
+  if (isAppId(app.alba_app)) return <AppIcon id={app.alba_app} className="mon-icon" />;
+  if (app.icon && !failed) return <img className="mon-icon" src={monitor.iconUrl(app.icon)} alt="" onError={() => setFailed(true)} draggable={false} />;
   return (
-    <span className={`mon-icone vazio ${app.protegido ? "sistema" : ""}`}>
-      {app.protegido ? <Icone name="settings" size={13} /> : app.nome.slice(0, 1).toUpperCase()}
+    <span className={`mon-icon empty ${app.protected ? "system" : ""}`}>
+      {app.protected ? <Icon name="settings" size={13} /> : monitorName(app).slice(0, 1).toUpperCase()}
     </span>
   );
 }
 
-/** Gráfico de área (uma ou duas séries) que vai andando para a esquerda. */
-function Grafico({ series, max, cores }: { series: number[][]; max?: number; cores: string[] }) {
-  const teto = max ?? Math.max(1, ...series.flat()) * 1.15;
-  const caminho = (s: number[]) => {
-    const pts = s.map((v, i) => `${((i + HISTORICO - s.length) / (HISTORICO - 1)) * 100},${40 - (Math.min(v, teto) / teto) * 38}`);
-    return pts.length ? `M${pts.join(" L")}` : "";
+/** Area chart (one or two series) that scrolls to the left. */
+function Chart({ series, max, colors }: { series: number[][]; max?: number; colors: string[] }) {
+  const top = max ?? Math.max(1, ...series.flat()) * 1.15;
+  const path = (s: number[]) => {
+    const points = s.map((v, i) => `${((i + HISTORY - s.length) / (HISTORY - 1)) * 100},${40 - (Math.min(v, top) / top) * 38}`);
+    return points.length ? `M${points.join(" L")}` : "";
   };
   return (
-    <svg className="mon-grafico" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+    <svg className="mon-chart" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
       {[10, 20, 30].map((y) => (
-        <line key={y} x1="0" x2="100" y1={y} y2={y} className="grade" />
+        <line key={y} x1="0" x2="100" y1={y} y2={y} className="grid" />
       ))}
       {series.map((s, i) => {
-        const d = caminho(s);
+        const d = path(s);
         if (!d) return null;
-        const inicio = ((HISTORICO - s.length) / (HISTORICO - 1)) * 100;
+        const start = ((HISTORY - s.length) / (HISTORY - 1)) * 100;
         return (
-          <g key={i} style={{ color: cores[i] }}>
-            {i === 0 && <path d={`${d} L100,40 L${inicio},40 Z`} className="area" />}
-            <path d={d} className={`linha ${i > 0 ? "segunda" : ""}`} vectorEffect="non-scaling-stroke" />
+          <g key={i} style={{ color: colors[i] }}>
+            {i === 0 && <path d={`${d} L100,40 L${start},40 Z`} className="area" />}
+            <path d={d} className={`line ${i > 0 ? "second" : ""}`} vectorEffect="non-scaling-stroke" />
           </g>
         );
       })}
@@ -55,231 +61,221 @@ function Grafico({ series, max, cores }: { series: number[][]; max?: number; cor
   );
 }
 
-/** Monitor de Atividade: o que está usando o processador, a memória, o disco e a rede. */
-export function Monitor({ abaInicial }: { abaInicial?: "apps" | "desempenho" } = {}) {
-  const { confirmar, aviso } = useAlba();
-  const [aba, setAba] = useState<"apps" | "desempenho">(abaInicial || "apps");
-  const [dados, setDados] = useState<AmostraMonitor | null>(null);
-  const [hist, setHist] = useState({ cpu: [] as number[], mem: [] as number[], leitura: [] as number[], escrita: [] as number[], rx: [] as number[], tx: [] as number[] });
-  const [ordem, setOrdem] = useState<{ por: Ordem; desc: boolean }>({ por: "cpu", desc: true });
-  const [sel, setSel] = useState<string | null>(null);
-  const [busca, setBusca] = useState("");
-  const [verSistema, setVerSistema] = useState(false);
-  const vivo = useRef(true);
+/** Activity Monitor: what is using the processor, memory, disk and network. */
+export function Monitor({ initialTab }: { initialTab?: MonitorTab } = {}) {
+  const t = useT();
+  const { confirm, toast } = useAlba();
+  const [tab, setTab] = useState<MonitorTab>(initialTab || "apps");
+  const [sample, setSample] = useState<MonitorSample | null>(null);
+  const [history, setHistory] = useState({ cpu: [] as number[], memory: [] as number[], read: [] as number[], write: [] as number[], rx: [] as number[], tx: [] as number[] });
+  const [sort, setSort] = useState<{ by: SortBy; desc: boolean }>({ by: "cpu", desc: true });
+  const [selected, setSelected] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [showSystem, setShowSystem] = useState(false);
+  const alive = useRef(true);
 
   useEffect(() => {
-    vivo.current = true;
-    const ler = () =>
+    alive.current = true;
+    const read = () =>
       monitor
-        .amostra()
-        .then((a) => {
-          if (!vivo.current) return;
-          setDados(a);
-          const mais = (lista: number[], v: number) => [...lista, v].slice(-HISTORICO);
-          setHist((h) => ({
-            cpu: mais(h.cpu, a.cpu.total),
-            mem: mais(h.mem, (a.memoria.usada / Math.max(1, a.memoria.total)) * 100),
-            leitura: mais(h.leitura, a.disco.leitura),
-            escrita: mais(h.escrita, a.disco.escrita),
-            rx: mais(h.rx, a.rede.recebendo),
-            tx: mais(h.tx, a.rede.enviando),
+        .sample()
+        .then((s) => {
+          if (!alive.current) return;
+          setSample(s);
+          const push = (list: number[], v: number) => [...list, v].slice(-HISTORY);
+          setHistory((h) => ({
+            cpu: push(h.cpu, s.cpu.total),
+            memory: push(h.memory, (s.memory.used / Math.max(1, s.memory.total)) * 100),
+            read: push(h.read, s.disk.read),
+            write: push(h.write, s.disk.write),
+            rx: push(h.rx, s.network.received),
+            tx: push(h.tx, s.network.sent),
           }));
         })
         .catch(() => {});
-    ler();
-    const t = window.setInterval(ler, INTERVALO);
+    read();
+    const timer = window.setInterval(read, INTERVAL);
     return () => {
-      vivo.current = false;
-      window.clearInterval(t);
+      alive.current = false;
+      window.clearInterval(timer);
     };
   }, []);
 
-  const ordenar = (lista: AppMonitor[]) =>
-    [...lista]
-      .filter((a) => !busca || a.nome.toLowerCase().includes(busca.toLowerCase()))
+  const sorted = (list: MonitorApp[]) =>
+    [...list]
+      .filter((a) => !query || monitorName(a).toLowerCase().includes(query.toLowerCase()))
       .sort((a, b) => {
-        const v = ordem.por === "nome" ? a.nome.localeCompare(b.nome, "pt-BR") : (a[ordem.por] as number) - (b[ordem.por] as number);
-        return ordem.desc ? -v : v;
+        const v = sort.by === "name" ? compareText(monitorName(a), monitorName(b)) : a[sort.by] - b[sort.by];
+        return sort.desc ? -v : v;
       });
-  const apps = useMemo(() => (dados ? ordenar(dados.apps) : []), [dados, ordem, busca]);
-  const sistema = useMemo(() => (dados ? ordenar(dados.sistema) : []), [dados, ordem, busca]);
-  const escolhido = dados?.apps.find((a) => a.nome === sel) || null;
+  const apps = useMemo(() => (sample ? sorted(sample.apps) : []), [sample, sort, query]);
+  const system = useMemo(() => (sample ? sorted(sample.system) : []), [sample, sort, query]);
+  const chosen = sample?.apps.find((a) => entryKey(a) === selected) || null;
 
-  const encerrar = async () => {
-    if (!escolhido) return;
-    const ok = await confirmar({
-      titulo: `Encerrar “${escolhido.nome}”?`,
-      texto: "O que não foi salvo nesse app pode se perder.",
-      ok: "Encerrar",
-      perigo: true,
-    });
+  const end = async () => {
+    if (!chosen) return;
+    const name = monitorName(chosen);
+    const ok = await confirm({ title: t("monitor.endTitle", { name }), text: t("monitor.endText"), ok: t("monitor.end"), danger: true });
     if (!ok) return;
-    const pids = escolhido.pids?.length ? escolhido.pids : [escolhido.pid];
-    await monitor.encerrar(pids).catch((e) => aviso(e.message));
-    // Se ainda estiver aberto depois de alguns segundos, oferece forçar.
+    const pids = chosen.pids?.length ? chosen.pids : [chosen.pid];
+    await monitor.end(pids).catch((e) => toast(errorText(e)));
+    // If it's still open after a few seconds, offer to force it.
     window.setTimeout(async () => {
-      const a = await monitor.amostra().catch(() => null);
-      const ainda = a?.apps.find((x) => pids.includes(x.pid));
-      if (!ainda) return;
-      const forcar = await confirmar({
-        titulo: `“${escolhido.nome}” não respondeu`,
-        texto: "Forçar o encerramento fecha o app na hora.",
-        ok: "Forçar encerramento",
-        perigo: true,
-      });
-      if (forcar) monitor.encerrar(pids, true).catch((e) => aviso(e.message));
+      const s = await monitor.sample().catch(() => null);
+      const still = s?.apps.find((x) => pids.includes(x.pid));
+      if (!still) return;
+      const force = await confirm({ title: t("monitor.notResponding", { name }), text: t("monitor.forceText"), ok: t("monitor.forceQuit"), danger: true });
+      if (force) monitor.end(pids, true).catch((e) => toast(errorText(e)));
     }, 3000);
   };
 
-  const cabecalho = (por: Ordem, rotulo: string, classe = "") => (
-    <button
-      className={`mon-col ${classe} ${ordem.por === por ? "ativa" : ""}`}
-      onClick={() => setOrdem((o) => ({ por, desc: o.por === por ? !o.desc : por !== "nome" }))}
-    >
-      {rotulo}
-      {ordem.por === por && <span className="mon-seta">{ordem.desc ? "▾" : "▴"}</span>}
+  const header = (by: SortBy, label: string, className = "") => (
+    <button className={`mon-col ${className} ${sort.by === by ? "activated" : ""}`} onClick={() => setSort((s) => ({ by, desc: s.by === by ? !s.desc : by !== "name" }))}>
+      {label}
+      {sort.by === by && <span className="mon-arrow">{sort.desc ? "▾" : "▴"}</span>}
     </button>
   );
 
-  const linha = (a: AppMonitor) => (
+  const row = (a: MonitorApp) => (
     <div
-      key={a.nome}
-      className={`mon-linha ${sel === a.nome ? "selecionada" : ""} ${a.protegido ? "protegida" : ""}`}
-      onClick={() => !a.protegido && setSel(a.nome)}
+      key={entryKey(a)}
+      className={`mon-row ${selected === entryKey(a) ? "is-selected" : ""} ${a.protected ? "protected" : ""}`}
+      onClick={() => !a.protected && setSelected(entryKey(a))}
       role="row"
     >
-      <span className="mon-nome">
-        <IconeProcesso app={a} />
+      <span className="mon-name">
+        <ProcessIcon app={a} />
         <span>
-          {a.nome}
-          {a.processos > 1 && <small>{a.processos} processos</small>}
+          {monitorName(a)}
+          {a.processes > 1 && <small>{t("monitor.processes", { count: a.processes })}</small>}
         </span>
       </span>
-      <span className={`mon-num ${a.cpu >= 50 ? "alto" : ""}`}>{pct(a.cpu)}</span>
-      <span className="mon-num">{tamanhoLegivel(a.memoria)}</span>
+      <span className={`mon-num ${a.cpu >= 50 ? "high" : ""}`}>{pct(a.cpu)}</span>
+      <span className="mon-num">{formatSize(a.memory)}</span>
     </div>
   );
 
-  const mem = dados?.memoria;
+  const memory = sample?.memory;
   return (
     <div className="monitor">
-      <header className="mon-topo">
-        <div className="mon-abas" role="tablist">
-          <button role="tab" aria-selected={aba === "apps"} className={aba === "apps" ? "ativa" : ""} onClick={() => setAba("apps")}>
-            Apps
+      <header className="mon-top">
+        <div className="mon-tabs" role="tablist">
+          <button role="tab" aria-selected={tab === "apps"} className={tab === "apps" ? "activated" : ""} onClick={() => setTab("apps")}>
+            {t("monitor.apps")}
           </button>
-          <button role="tab" aria-selected={aba === "desempenho"} className={aba === "desempenho" ? "ativa" : ""} onClick={() => setAba("desempenho")}>
-            Desempenho
+          <button role="tab" aria-selected={tab === "performance"} className={tab === "performance" ? "activated" : ""} onClick={() => setTab("performance")}>
+            {t("monitor.performance")}
           </button>
         </div>
-        {aba === "apps" && (
+        {tab === "apps" && (
           <>
-            <label className="mon-busca">
-              <Icone name="search" size={14} />
-              <input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar" aria-label="Buscar app" />
+            <label className="mon-search">
+              <Icon name="search" size={14} />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("common.search")} aria-label={t("monitor.searchApp")} />
             </label>
-            <button className="mon-encerrar" disabled={!escolhido} onClick={encerrar} title="Encerrar o app selecionado">
-              <Icone name="close" size={14} /> Encerrar
+            <button className="mon-end" disabled={!chosen} onClick={end} title={t("monitor.endSelected")}>
+              <Icon name="close" size={14} /> {t("monitor.end")}
             </button>
           </>
         )}
       </header>
 
-      {!dados && <p className="mon-carregando">Medindo…</p>}
+      {!sample && <p className="mon-loading">{t("monitor.measuring")}</p>}
 
-      {dados && aba === "apps" && (
-        <div className="mon-tabela" role="table">
-          <div className="mon-cabecalho" role="row">
-            {cabecalho("nome", "Nome", "mon-nome")}
-            {cabecalho("cpu", "Processador", "mon-num")}
-            {cabecalho("memoria", "Memória", "mon-num")}
+      {sample && tab === "apps" && (
+        <div className="mon-table" role="table">
+          <div className="mon-header" role="row">
+            {header("name", t("common.name"), "mon-name")}
+            {header("cpu", t("monitor.cpu"), "mon-num")}
+            {header("memory", t("monitor.memory"), "mon-num")}
           </div>
-          <div className="mon-corpo">
-            {apps.map(linha)}
-            {apps.length === 0 && <p className="mon-vazio">{busca ? "Nenhum app com esse nome." : "Nenhum app aberto."}</p>}
-            <button className="mon-grupo" onClick={() => setVerSistema((v) => !v)}>
-              <span className={`mon-triangulo ${verSistema ? "aberto" : ""}`}>▸</span> Processos do sistema
+          <div className="mon-body">
+            {apps.map(row)}
+            {apps.length === 0 && <p className="mon-empty">{query ? t("monitor.noMatch") : t("monitor.noApps")}</p>}
+            <button className="mon-group" onClick={() => setShowSystem((v) => !v)}>
+              <span className={`mon-triangle ${showSystem ? "open" : ""}`}>▸</span> {t("monitor.systemProcesses")}
               <small>
-                {sistema.length} · {pct(sistema.reduce((s, a) => s + a.cpu, 0))} · {tamanhoLegivel(sistema.reduce((s, a) => s + a.memoria, 0))}
+                {system.length} · {pct(system.reduce((s, a) => s + a.cpu, 0))} · {formatSize(system.reduce((s, a) => s + a.memory, 0))}
               </small>
             </button>
-            {verSistema && sistema.map(linha)}
+            {showSystem && system.map(row)}
           </div>
         </div>
       )}
 
-      {dados && aba === "desempenho" && mem && (
-        <div className="mon-cartoes">
-          <section className="mon-cartao">
-            <div className="mon-cartao-topo">
-              <span>Processador</span>
-              <strong>{pct(dados.cpu.total)}</strong>
+      {sample && tab === "performance" && memory && (
+        <div className="mon-cards">
+          <section className="mon-card">
+            <div className="mon-card-top">
+              <span>{t("monitor.cpu")}</span>
+              <strong>{pct(sample.cpu.total)}</strong>
             </div>
-            <Grafico series={[hist.cpu]} max={100} cores={["var(--destaque, #e0662f)"]} />
-            <div className="mon-nucleos">
-              {dados.cpu.nucleos.map((n, i) => (
-                <span key={i} title={`Núcleo ${i + 1}: ${pct(n)}`}>
+            <Chart series={[history.cpu]} max={100} colors={["var(--accent, #e0662f)"]} />
+            <div className="mon-cores">
+              {sample.cpu.cores.map((n, i) => (
+                <span key={i} title={t("monitor.core", { n: i + 1, value: pct(n) })}>
                   <i style={{ height: `${Math.max(3, n)}%` }} />
                 </span>
               ))}
             </div>
-            <small>
-              {dados.cpu.nucleos.length} núcleos · carga {dados.cpu.carga[0].toLocaleString("pt-BR")}
-            </small>
+            <small>{t("monitor.coresLoad", { count: sample.cpu.cores.length, load: formatNumber(sample.cpu.load[0]) })}</small>
           </section>
-          <section className="mon-cartao">
-            <div className="mon-cartao-topo">
-              <span>Memória</span>
+          <section className="mon-card">
+            <div className="mon-card-top">
+              <span>{t("monitor.memory")}</span>
               <strong>
-                {tamanhoLegivel(mem.usada)} <em>de {tamanhoLegivel(mem.total)}</em>
+                {formatSize(memory.used)} <em>{t("monitor.ofTotal", { total: formatSize(memory.total) })}</em>
               </strong>
             </div>
-            <Grafico series={[hist.mem]} max={100} cores={["#5c9ff0"]} />
-            <div className="mon-barra">
-              <span className="usada" style={{ width: `${(mem.usada / mem.total) * 100}%` }} />
-              <span className="cache" style={{ width: `${(Math.min(mem.cache, mem.total - mem.usada) / mem.total) * 100}%` }} />
+            <Chart series={[history.memory]} max={100} colors={["#5c9ff0"]} />
+            <div className="mon-bar">
+              <span className="used" style={{ width: `${(memory.used / memory.total) * 100}%` }} />
+              <span className="cache" style={{ width: `${(Math.min(memory.cache, memory.total - memory.used) / memory.total) * 100}%` }} />
             </div>
             <small>
-              {tamanhoLegivel(mem.cache)} em cache (liberada quando precisar)
-              {mem.swap_total > 0 && ` · troca: ${tamanhoLegivel(mem.swap_usada)} de ${tamanhoLegivel(mem.swap_total)}`}
+              {t("monitor.cached", { size: formatSize(memory.cache) })}
+              {memory.swap_total > 0 && ` · ${t("monitor.swap", { used: formatSize(memory.swap_used), total: formatSize(memory.swap_total) })}`}
             </small>
           </section>
-          <section className="mon-cartao">
-            <div className="mon-cartao-topo">
-              <span>Disco</span>
-              <strong>{velocidade(dados.disco.leitura + dados.disco.escrita)}</strong>
+          <section className="mon-card">
+            <div className="mon-card-top">
+              <span>{t("monitor.disk")}</span>
+              <strong>{speed(sample.disk.read + sample.disk.write)}</strong>
             </div>
-            <Grafico series={[hist.leitura, hist.escrita]} cores={["#9b78de", "#e483b6"]} />
-            <small className="mon-legenda">
-              <i style={{ background: "#9b78de" }} /> Lendo {velocidade(dados.disco.leitura)} <i style={{ background: "#e483b6" }} /> Gravando{" "}
-              {velocidade(dados.disco.escrita)}
+            <Chart series={[history.read, history.write]} colors={["#9b78de", "#e483b6"]} />
+            <small className="mon-legend">
+              <i style={{ background: "#9b78de" }} /> {t("monitor.reading", { speed: speed(sample.disk.read) })} <i style={{ background: "#e483b6" }} />{" "}
+              {t("monitor.writing", { speed: speed(sample.disk.write) })}
             </small>
           </section>
-          <section className="mon-cartao">
-            <div className="mon-cartao-topo">
-              <span>Rede</span>
-              <strong>{velocidade(dados.rede.recebendo + dados.rede.enviando)}</strong>
+          <section className="mon-card">
+            <div className="mon-card-top">
+              <span>{t("bar.network")}</span>
+              <strong>{speed(sample.network.received + sample.network.sent)}</strong>
             </div>
-            <Grafico series={[hist.rx, hist.tx]} cores={["#3fb7cb", "#ef9a55"]} />
-            <small className="mon-legenda">
-              <i style={{ background: "#3fb7cb" }} /> Recebendo {velocidade(dados.rede.recebendo)} <i style={{ background: "#ef9a55" }} /> Enviando{" "}
-              {velocidade(dados.rede.enviando)}
+            <Chart series={[history.rx, history.tx]} colors={["#3fb7cb", "#ef9a55"]} />
+            <small className="mon-legend">
+              <i style={{ background: "#3fb7cb" }} /> {t("monitor.receiving", { speed: speed(sample.network.received) })} <i style={{ background: "#ef9a55" }} />{" "}
+              {t("monitor.sending", { speed: speed(sample.network.sent) })}
             </small>
           </section>
         </div>
       )}
 
-      {dados && (
-        <footer className="mon-rodape">
-          <span>Processador {pct(dados.cpu.total)}</span>
+      {sample && (
+        <footer className="mon-footer">
           <span>
-            Memória {tamanhoLegivel(dados.memoria.usada)} de {tamanhoLegivel(dados.memoria.total)}
+            {t("monitor.cpu")} {pct(sample.cpu.total)}
           </span>
           <span>
-            {dados.apps.length} {dados.apps.length === 1 ? "app" : "apps"} · {dados.total_processos} processos
+            {t("monitor.memory")} {formatSize(sample.memory.used)} {t("monitor.ofTotal", { total: formatSize(sample.memory.total) })}
+          </span>
+          <span>
+            {t("monitor.appCount", { count: sample.apps.length })} · {t("monitor.processes", { count: sample.process_count })}
           </span>
         </footer>
       )}
     </div>
   );
 }
+

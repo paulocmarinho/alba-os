@@ -2237,7 +2237,7 @@ button.net-row:hover:not(:disabled) { background: rgba(60, 80, 140, 0.07); }
 .mon-icon.empty.system { background: linear-gradient(145deg, #7f89a6, #4b5470); }
 .mon-num { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
 .dark .mon-num { color: #e2e5f2; }
-.mon-num.tall { color: #c2410c; font-weight: 700; }
+.mon-num.high { color: #c2410c; font-weight: 700; }
 .mon-group { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 12px; padding: 8px; color: inherit; font: inherit; font-size: 12.5px; font-weight: 700; text-align: left; background: transparent; border: 0; border-top: 1px solid rgba(60, 80, 140, 0.1); cursor: pointer; }
 .mon-group small { margin-left: auto; color: var(--muted); font-weight: 500; }
 .mon-triangle { display: inline-block; transition: transform 0.15s; }
@@ -2253,8 +2253,8 @@ button.net-row:hover:not(:disabled) { background: rgba(60, 80, 140, 0.07); }
 .mon-chart { width: 100%; height: 110px; overflow: visible; }
 .mon-chart .grid { stroke: rgba(60, 80, 140, 0.1); stroke-width: 0.3; }
 .mon-chart .area { fill: currentColor; opacity: 0.16; }
-.mon-chart .row { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
-.mon-chart .row.second { stroke-dasharray: 4 3; }
+.mon-chart .line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.mon-chart .line.second { stroke-dasharray: 4 3; }
 .mon-cores { display: flex; gap: 3px; height: 28px; }
 .mon-cores span { position: relative; flex: 1; background: rgba(60, 80, 140, 0.08); border-radius: 3px; }
 .mon-cores i { position: absolute; right: 0; bottom: 0; left: 0; background: var(--accent, #e0662f); border-radius: 3px; transition: height 0.4s; }
