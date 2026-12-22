@@ -1,25 +1,25 @@
-// Emulador de terminal do Alba (subconjunto de VT100/xterm suficiente para bash, ls, nano, htop simples).
+// Alba's terminal emulator (a VT100/xterm subset good enough for bash, ls, nano and simple htop).
 
-export type Estilo = {
+export type Style = {
   fg: string | null;
   bg: string | null;
-  negrito: boolean;
-  inverso: boolean;
-  sublinhado: boolean;
-  fraco: boolean;
+  bold: boolean;
+  inverse: boolean;
+  underline: boolean;
+  faint: boolean;
 };
 
-export type Celula = { c: string; e: Estilo };
+export type Cell = { c: string; e: Style };
 
-const PADRAO: Estilo = { fg: null, bg: null, negrito: false, inverso: false, sublinhado: false, fraco: false };
+const DEFAULT_STYLE: Style = { fg: null, bg: null, bold: false, inverse: false, underline: false, faint: false };
 
-const PALETA = [
+const PALETTE = [
   "#1d2b2e", "#e06c75", "#7fd0a0", "#e9c46a", "#6fa8dc", "#c792ea", "#5fc9bd", "#d8e6e2",
   "#4e6266", "#ff8a92", "#9ff0bf", "#ffd98a", "#93c2f0", "#ddb2ff", "#86e5d8", "#ffffff",
 ];
 
-function cor256(n: number): string {
-  if (n < 16) return PALETA[n];
+function color256(n: number): string {
+  if (n < 16) return PALETTE[n];
   if (n < 232) {
     const i = n - 16;
     const v = [0, 95, 135, 175, 215, 255];
@@ -29,92 +29,92 @@ function cor256(n: number): string {
   return `rgb(${g},${g},${g})`;
 }
 
-const LIMITE_HISTORICO = 2000;
+const SCROLLBACK_LIMIT = 2000;
 
-export class TelaTerminal {
-  colunas: number;
-  linhas: number;
-  tela: Celula[][] = [];
-  historico: Celula[][] = [];
+export class TerminalScreen {
+  cols: number;
+  rows: number;
+  screen: Cell[][] = [];
+  scrollback: Cell[][] = [];
   cx = 0;
   cy = 0;
-  cursorVisivel = true;
-  modoAplicacao = false; // DECCKM: setas mandam ESC O A
-  colagemComColchetes = false;
-  private estilo: Estilo = { ...PADRAO };
-  private quebraPendente = false;
-  private topo = 0;
-  private base = 0;
-  private salvo = { x: 0, y: 0, e: { ...PADRAO } };
-  private principal: { tela: Celula[][]; cx: number; cy: number } | null = null;
-  private estado: "normal" | "esc" | "csi" | "osc" | "conjunto" = "normal";
+  cursorVisible = true;
+  applicationCursor = false; // DECCKM: arrow keys send ESC O A
+  bracketedPaste = false;
+  private style: Style = { ...DEFAULT_STYLE };
+  private wrapPending = false;
+  private scrollTop = 0;
+  private scrollBottom = 0;
+  private saved = { x: 0, y: 0, e: { ...DEFAULT_STYLE } };
+  private mainScreen: { screen: Cell[][]; cx: number; cy: number } | null = null;
+  private state: "normal" | "esc" | "csi" | "osc" | "charset" = "normal";
   private params = "";
   private osc = "";
-  responder: (dados: string) => void = () => {};
+  reply: (data: string) => void = () => {};
 
-  constructor(colunas = 80, linhas = 24) {
-    this.colunas = colunas;
-    this.linhas = linhas;
-    this.tela = Array.from({ length: linhas }, () => this.linhaVazia());
-    this.base = linhas - 1;
+  constructor(cols = 80, rows = 24) {
+    this.cols = cols;
+    this.rows = rows;
+    this.screen = Array.from({ length: rows }, () => this.emptyRow());
+    this.scrollBottom = rows - 1;
   }
 
-  private celulaVazia(): Celula {
-    return { c: " ", e: { ...PADRAO, bg: this.estilo.bg } };
+  private emptyCell(): Cell {
+    return { c: " ", e: { ...DEFAULT_STYLE, bg: this.style.bg } };
   }
 
-  private linhaVazia(): Celula[] {
-    return Array.from({ length: this.colunas }, () => ({ c: " ", e: PADRAO }));
+  private emptyRow(): Cell[] {
+    return Array.from({ length: this.cols }, () => ({ c: " ", e: DEFAULT_STYLE }));
   }
 
-  redimensionar(colunas: number, linhas: number) {
-    colunas = Math.max(10, colunas);
-    linhas = Math.max(4, linhas);
-    if (colunas === this.colunas && linhas === this.linhas) return;
-    const ajustar = (l: Celula[]) =>
-      l.length >= colunas ? l.slice(0, colunas) : l.concat(Array.from({ length: colunas - l.length }, () => ({ c: " ", e: PADRAO })));
-    this.tela = this.tela.map(ajustar);
-    this.historico = this.historico.map(ajustar);
-    while (this.tela.length > linhas) {
+  resize(cols: number, rows: number) {
+    cols = Math.max(10, cols);
+    rows = Math.max(4, rows);
+    if (cols === this.cols && rows === this.rows) return;
+    const fit = (l: Cell[]) =>
+      l.length >= cols ? l.slice(0, cols) : l.concat(Array.from({ length: cols - l.length }, () => ({ c: " ", e: DEFAULT_STYLE })));
+    this.screen = this.screen.map(fit);
+    this.scrollback = this.scrollback.map(fit);
+    while (this.screen.length > rows) {
       if (this.cy > 0) {
-        const l = this.tela.shift()!;
-        if (!this.principal) this.historico.push(l);
+        const l = this.screen.shift()!;
+        if (!this.mainScreen) this.scrollback.push(l);
         this.cy--;
       } else {
-        this.tela.pop();
+        this.screen.pop();
       }
     }
-    while (this.tela.length < linhas) {
-      const vinda = !this.principal ? this.historico.pop() : undefined;
-      if (vinda) {
-        this.tela.unshift(ajustar(vinda));
+    while (this.screen.length < rows) {
+      const restored = !this.mainScreen ? this.scrollback.pop() : undefined;
+      if (restored) {
+        this.screen.unshift(fit(restored));
         this.cy++;
       } else {
-        this.tela.push(Array.from({ length: colunas }, () => ({ c: " ", e: PADRAO })));
+        this.screen.push(Array.from({ length: cols }, () => ({ c: " ", e: DEFAULT_STYLE })));
       }
     }
-    this.colunas = colunas;
-    this.linhas = linhas;
-    this.topo = 0;
-    this.base = linhas - 1;
-    this.cx = Math.min(this.cx, colunas - 1);
-    this.cy = Math.min(this.cy, linhas - 1);
+    this.cols = cols;
+    this.rows = rows;
+    this.scrollTop = 0;
+    this.scrollBottom = rows - 1;
+    this.cx = Math.min(this.cx, cols - 1);
+    this.cy = Math.min(this.cy, rows - 1);
   }
 
-  escrever(dados: string) {
-    for (const ch of dados) this.processar(ch);
+  write(data: string) {
+    for (const ch of data) this.process(ch);
   }
 
-  private processar(ch: string) {
+  private process(ch: string) {
     const code = ch.codePointAt(0)!;
-    switch (this.estado) {
+    switch (this.state) {
       case "normal":
         if (code === 0x1b) {
-          this.estado = "esc";
+          this.state = "esc";
         } else if (code < 0x20 || code === 0x7f) {
-          this.controle(code);
+          this.control(code);
         } else {
-          this.imprimir(ch);
+          this.print(ch);
         }
         return;
       case "esc":
@@ -124,92 +124,92 @@ export class TelaTerminal {
         if ((code >= 0x30 && code <= 0x3f) || code === 0x20) {
           this.params += ch;
         } else if (code >= 0x40 && code <= 0x7e) {
-          this.estado = "normal";
+          this.state = "normal";
           this.csi(ch, this.params);
           this.params = "";
         } else if (code === 0x1b) {
-          this.estado = "esc";
+          this.state = "esc";
           this.params = "";
         }
         return;
       case "osc":
         if (code === 0x07) {
-          this.estado = "normal";
+          this.state = "normal";
           this.osc = "";
         } else if (code === 0x1b) {
-          this.estado = "esc"; // ESC \ termina o OSC
+          this.state = "esc"; // ESC \ ends the OSC
           this.osc = "";
         } else if (this.osc.length < 512) {
           this.osc += ch;
         }
         return;
-      case "conjunto":
-        this.estado = "normal";
+      case "charset":
+        this.state = "normal";
         return;
     }
   }
 
-  private controle(code: number) {
+  private control(code: number) {
     switch (code) {
       case 0x07:
         break;
       case 0x08:
         if (this.cx > 0) this.cx--;
-        this.quebraPendente = false;
+        this.wrapPending = false;
         break;
       case 0x09:
-        this.cx = Math.min(this.colunas - 1, (Math.floor(this.cx / 8) + 1) * 8);
+        this.cx = Math.min(this.cols - 1, (Math.floor(this.cx / 8) + 1) * 8);
         break;
       case 0x0a:
       case 0x0b:
       case 0x0c:
-        this.avancarLinha();
+        this.lineFeed();
         break;
       case 0x0d:
         this.cx = 0;
-        this.quebraPendente = false;
+        this.wrapPending = false;
         break;
     }
   }
 
   private escape(ch: string) {
-    this.estado = "normal";
+    this.state = "normal";
     switch (ch) {
       case "[":
-        this.estado = "csi";
+        this.state = "csi";
         this.params = "";
         break;
       case "]":
-        this.estado = "osc";
+        this.state = "osc";
         this.osc = "";
         break;
       case "(":
       case ")":
       case "*":
       case "+":
-        this.estado = "conjunto";
+        this.state = "charset";
         break;
       case "7":
-        this.salvo = { x: this.cx, y: this.cy, e: { ...this.estilo } };
+        this.saved = { x: this.cx, y: this.cy, e: { ...this.style } };
         break;
       case "8":
-        this.cx = this.salvo.x;
-        this.cy = this.salvo.y;
-        this.estilo = { ...this.salvo.e };
+        this.cx = this.saved.x;
+        this.cy = this.saved.y;
+        this.style = { ...this.saved.e };
         break;
       case "D":
-        this.avancarLinha();
+        this.lineFeed();
         break;
       case "E":
         this.cx = 0;
-        this.avancarLinha();
+        this.lineFeed();
         break;
       case "M":
-        if (this.cy === this.topo) this.rolarAbaixo(1);
+        if (this.cy === this.scrollTop) this.scrollDown(1);
         else if (this.cy > 0) this.cy--;
         break;
       case "c":
-        this.reiniciar();
+        this.reset();
         break;
       case "=":
       case ">":
@@ -218,83 +218,83 @@ export class TelaTerminal {
     }
   }
 
-  private reiniciar() {
-    this.estilo = { ...PADRAO };
-    this.tela = Array.from({ length: this.linhas }, () => this.linhaVazia());
+  private reset() {
+    this.style = { ...DEFAULT_STYLE };
+    this.screen = Array.from({ length: this.rows }, () => this.emptyRow());
     this.cx = 0;
     this.cy = 0;
-    this.topo = 0;
-    this.base = this.linhas - 1;
-    this.cursorVisivel = true;
-    this.modoAplicacao = false;
+    this.scrollTop = 0;
+    this.scrollBottom = this.rows - 1;
+    this.cursorVisible = true;
+    this.applicationCursor = false;
   }
 
-  private imprimir(ch: string) {
-    if (this.quebraPendente) {
+  private print(ch: string) {
+    if (this.wrapPending) {
       this.cx = 0;
-      this.avancarLinha();
-      this.quebraPendente = false;
+      this.lineFeed();
+      this.wrapPending = false;
     }
-    this.tela[this.cy][this.cx] = { c: ch, e: { ...this.estilo } };
-    if (this.cx === this.colunas - 1) {
-      this.quebraPendente = true;
+    this.screen[this.cy][this.cx] = { c: ch, e: { ...this.style } };
+    if (this.cx === this.cols - 1) {
+      this.wrapPending = true;
     } else {
       this.cx++;
     }
   }
 
-  private avancarLinha() {
-    this.quebraPendente = false;
-    if (this.cy === this.base) {
-      this.rolarAcima(1);
-    } else if (this.cy < this.linhas - 1) {
+  private lineFeed() {
+    this.wrapPending = false;
+    if (this.cy === this.scrollBottom) {
+      this.scrollUp(1);
+    } else if (this.cy < this.rows - 1) {
       this.cy++;
     }
   }
 
-  private rolarAcima(n: number) {
+  private scrollUp(n: number) {
     for (let i = 0; i < n; i++) {
-      const saiu = this.tela.splice(this.topo, 1)[0];
-      if (this.topo === 0 && !this.principal) {
-        this.historico.push(saiu);
-        if (this.historico.length > LIMITE_HISTORICO) this.historico.shift();
+      const removed = this.screen.splice(this.scrollTop, 1)[0];
+      if (this.scrollTop === 0 && !this.mainScreen) {
+        this.scrollback.push(removed);
+        if (this.scrollback.length > SCROLLBACK_LIMIT) this.scrollback.shift();
       }
-      this.tela.splice(this.base, 0, Array.from({ length: this.colunas }, () => this.celulaVazia()));
+      this.screen.splice(this.scrollBottom, 0, Array.from({ length: this.cols }, () => this.emptyCell()));
     }
   }
 
-  private rolarAbaixo(n: number) {
+  private scrollDown(n: number) {
     for (let i = 0; i < n; i++) {
-      this.tela.splice(this.base, 1);
-      this.tela.splice(this.topo, 0, Array.from({ length: this.colunas }, () => this.celulaVazia()));
+      this.screen.splice(this.scrollBottom, 1);
+      this.screen.splice(this.scrollTop, 0, Array.from({ length: this.cols }, () => this.emptyCell()));
     }
   }
 
-  private limparLinha(y: number, de: number, ate: number) {
-    for (let x = Math.max(0, de); x <= Math.min(this.colunas - 1, ate); x++) this.tela[y][x] = this.celulaVazia();
+  private clearLine(y: number, from: number, to: number) {
+    for (let x = Math.max(0, from); x <= Math.min(this.cols - 1, to); x++) this.screen[y][x] = this.emptyCell();
   }
 
-  private csi(final: string, bruto: string) {
-    const privado = bruto.startsWith("?");
-    const nums = (privado ? bruto.slice(1) : bruto).replace(/[ >=!]/g, "").split(";").map((p) => (p === "" ? NaN : parseInt(p, 10)));
+  private csi(finalChar: string, raw: string) {
+    const isPrivate = raw.startsWith("?");
+    const nums = (isPrivate ? raw.slice(1) : raw).replace(/[ >=!]/g, "").split(";").map((p) => (p === "" ? NaN : parseInt(p, 10)));
     const n = (i: number, padrao = 1) => (Number.isNaN(nums[i]) || nums[i] === undefined || nums[i] === 0 ? padrao : nums[i]);
-    this.quebraPendente = false;
-    switch (final) {
+    this.wrapPending = false;
+    switch (finalChar) {
       case "A":
-        this.cy = Math.max(this.cy < this.topo ? 0 : this.topo, this.cy - n(0));
+        this.cy = Math.max(this.cy < this.scrollTop ? 0 : this.scrollTop, this.cy - n(0));
         break;
       case "B":
-        this.cy = Math.min(this.cy > this.base ? this.linhas - 1 : this.base, this.cy + n(0));
+        this.cy = Math.min(this.cy > this.scrollBottom ? this.rows - 1 : this.scrollBottom, this.cy + n(0));
         break;
       case "C":
-        this.cx = Math.min(this.colunas - 1, this.cx + n(0));
+        this.cx = Math.min(this.cols - 1, this.cx + n(0));
         break;
       case "D":
         this.cx = Math.max(0, this.cx - n(0));
         break;
       case "E":
         this.cx = 0;
-        this.cy = Math.min(this.linhas - 1, this.cy + n(0));
+        this.cy = Math.min(this.rows - 1, this.cy + n(0));
         break;
       case "F":
         this.cx = 0;
@@ -302,110 +302,110 @@ export class TelaTerminal {
         break;
       case "G":
       case "`":
-        this.cx = Math.min(this.colunas - 1, n(0) - 1);
+        this.cx = Math.min(this.cols - 1, n(0) - 1);
         break;
       case "d":
-        this.cy = Math.min(this.linhas - 1, n(0) - 1);
+        this.cy = Math.min(this.rows - 1, n(0) - 1);
         break;
       case "H":
       case "f":
-        this.cy = Math.min(this.linhas - 1, n(0) - 1);
-        this.cx = Math.min(this.colunas - 1, n(1) - 1);
+        this.cy = Math.min(this.rows - 1, n(0) - 1);
+        this.cx = Math.min(this.cols - 1, n(1) - 1);
         break;
       case "J": {
-        const modo = Number.isNaN(nums[0]) ? 0 : nums[0];
-        if (modo === 0) {
-          this.limparLinha(this.cy, this.cx, this.colunas - 1);
-          for (let y = this.cy + 1; y < this.linhas; y++) this.limparLinha(y, 0, this.colunas - 1);
-        } else if (modo === 1) {
-          this.limparLinha(this.cy, 0, this.cx);
-          for (let y = 0; y < this.cy; y++) this.limparLinha(y, 0, this.colunas - 1);
+        const mode = Number.isNaN(nums[0]) ? 0 : nums[0];
+        if (mode === 0) {
+          this.clearLine(this.cy, this.cx, this.cols - 1);
+          for (let y = this.cy + 1; y < this.rows; y++) this.clearLine(y, 0, this.cols - 1);
+        } else if (mode === 1) {
+          this.clearLine(this.cy, 0, this.cx);
+          for (let y = 0; y < this.cy; y++) this.clearLine(y, 0, this.cols - 1);
         } else {
-          for (let y = 0; y < this.linhas; y++) this.limparLinha(y, 0, this.colunas - 1);
-          if (modo === 3) this.historico = [];
+          for (let y = 0; y < this.rows; y++) this.clearLine(y, 0, this.cols - 1);
+          if (mode === 3) this.scrollback = [];
         }
         break;
       }
       case "K": {
-        const modo = Number.isNaN(nums[0]) ? 0 : nums[0];
-        if (modo === 0) this.limparLinha(this.cy, this.cx, this.colunas - 1);
-        else if (modo === 1) this.limparLinha(this.cy, 0, this.cx);
-        else this.limparLinha(this.cy, 0, this.colunas - 1);
+        const mode = Number.isNaN(nums[0]) ? 0 : nums[0];
+        if (mode === 0) this.clearLine(this.cy, this.cx, this.cols - 1);
+        else if (mode === 1) this.clearLine(this.cy, 0, this.cx);
+        else this.clearLine(this.cy, 0, this.cols - 1);
         break;
       }
       case "X":
-        this.limparLinha(this.cy, this.cx, this.cx + n(0) - 1);
+        this.clearLine(this.cy, this.cx, this.cx + n(0) - 1);
         break;
       case "P": {
-        const linha = this.tela[this.cy];
-        linha.splice(this.cx, Math.min(n(0), this.colunas - this.cx));
-        while (linha.length < this.colunas) linha.push(this.celulaVazia());
+        const row = this.screen[this.cy];
+        row.splice(this.cx, Math.min(n(0), this.cols - this.cx));
+        while (row.length < this.cols) row.push(this.emptyCell());
         break;
       }
       case "@": {
-        const linha = this.tela[this.cy];
-        for (let i = 0; i < n(0); i++) linha.splice(this.cx, 0, this.celulaVazia());
-        linha.length = this.colunas;
+        const row = this.screen[this.cy];
+        for (let i = 0; i < n(0); i++) row.splice(this.cx, 0, this.emptyCell());
+        row.length = this.cols;
         break;
       }
       case "L":
-        if (this.cy >= this.topo && this.cy <= this.base) {
+        if (this.cy >= this.scrollTop && this.cy <= this.scrollBottom) {
           for (let i = 0; i < n(0); i++) {
-            this.tela.splice(this.base, 1);
-            this.tela.splice(this.cy, 0, Array.from({ length: this.colunas }, () => this.celulaVazia()));
+            this.screen.splice(this.scrollBottom, 1);
+            this.screen.splice(this.cy, 0, Array.from({ length: this.cols }, () => this.emptyCell()));
           }
         }
         break;
       case "M":
-        if (this.cy >= this.topo && this.cy <= this.base) {
+        if (this.cy >= this.scrollTop && this.cy <= this.scrollBottom) {
           for (let i = 0; i < n(0); i++) {
-            this.tela.splice(this.cy, 1);
-            this.tela.splice(this.base, 0, Array.from({ length: this.colunas }, () => this.celulaVazia()));
+            this.screen.splice(this.cy, 1);
+            this.screen.splice(this.scrollBottom, 0, Array.from({ length: this.cols }, () => this.emptyCell()));
           }
         }
         break;
       case "S":
-        this.rolarAcima(n(0));
+        this.scrollUp(n(0));
         break;
       case "T":
-        this.rolarAbaixo(n(0));
+        this.scrollDown(n(0));
         break;
       case "r":
-        this.topo = Math.max(0, n(0) - 1);
-        this.base = Math.min(this.linhas - 1, n(1, this.linhas) - 1);
-        if (this.base <= this.topo) {
-          this.topo = 0;
-          this.base = this.linhas - 1;
+        this.scrollTop = Math.max(0, n(0) - 1);
+        this.scrollBottom = Math.min(this.rows - 1, n(1, this.rows) - 1);
+        if (this.scrollBottom <= this.scrollTop) {
+          this.scrollTop = 0;
+          this.scrollBottom = this.rows - 1;
         }
         this.cx = 0;
         this.cy = 0;
         break;
       case "s":
-        this.salvo = { x: this.cx, y: this.cy, e: { ...this.estilo } };
+        this.saved = { x: this.cx, y: this.cy, e: { ...this.style } };
         break;
       case "u":
-        this.cx = this.salvo.x;
-        this.cy = this.salvo.y;
+        this.cx = this.saved.x;
+        this.cy = this.saved.y;
         break;
       case "m":
         this.sgr(nums);
         break;
       case "n":
-        if (nums[0] === 6) this.responder(`\x1b[${this.cy + 1};${this.cx + 1}R`);
-        else if (nums[0] === 5) this.responder("\x1b[0n");
+        if (nums[0] === 6) this.reply(`\x1b[${this.cy + 1};${this.cx + 1}R`);
+        else if (nums[0] === 5) this.reply("\x1b[0n");
         break;
       case "c":
-        if (!privado) this.responder("\x1b[?1;2c");
+        if (!isPrivate) this.reply("\x1b[?1;2c");
         break;
       case "h":
       case "l": {
-        const ligar = final === "h";
-        if (privado) {
+        const enable = finalChar === "h";
+        if (isPrivate) {
           for (const m of nums) {
-            if (m === 1) this.modoAplicacao = ligar;
-            else if (m === 25) this.cursorVisivel = ligar;
-            else if (m === 2004) this.colagemComColchetes = ligar;
-            else if (m === 1049 || m === 47 || m === 1047) this.telaAlternativa(ligar);
+            if (m === 1) this.applicationCursor = enable;
+            else if (m === 25) this.cursorVisible = enable;
+            else if (m === 2004) this.bracketedPaste = enable;
+            else if (m === 1049 || m === 47 || m === 1047) this.alternateScreen(enable);
           }
         }
         break;
@@ -413,66 +413,66 @@ export class TelaTerminal {
     }
   }
 
-  private telaAlternativa(ligar: boolean) {
-    if (ligar && !this.principal) {
-      this.principal = { tela: this.tela, cx: this.cx, cy: this.cy };
-      this.tela = Array.from({ length: this.linhas }, () => this.linhaVazia());
+  private alternateScreen(enable: boolean) {
+    if (enable && !this.mainScreen) {
+      this.mainScreen = { screen: this.screen, cx: this.cx, cy: this.cy };
+      this.screen = Array.from({ length: this.rows }, () => this.emptyRow());
       this.cx = 0;
       this.cy = 0;
-    } else if (!ligar && this.principal) {
-      this.tela = this.principal.tela;
-      this.cx = this.principal.cx;
-      this.cy = this.principal.cy;
-      this.principal = null;
-      this.topo = 0;
-      this.base = this.linhas - 1;
+    } else if (!enable && this.mainScreen) {
+      this.screen = this.mainScreen.screen;
+      this.cx = this.mainScreen.cx;
+      this.cy = this.mainScreen.cy;
+      this.mainScreen = null;
+      this.scrollTop = 0;
+      this.scrollBottom = this.rows - 1;
     }
   }
 
   private sgr(nums: number[]) {
     if (nums.length === 0 || (nums.length === 1 && Number.isNaN(nums[0]))) {
-      this.estilo = { ...PADRAO };
+      this.style = { ...DEFAULT_STYLE };
       return;
     }
     for (let i = 0; i < nums.length; i++) {
       const p = Number.isNaN(nums[i]) ? 0 : nums[i];
-      if (p === 0) this.estilo = { ...PADRAO };
-      else if (p === 1) this.estilo.negrito = true;
-      else if (p === 2) this.estilo.fraco = true;
-      else if (p === 4) this.estilo.sublinhado = true;
-      else if (p === 7) this.estilo.inverso = true;
+      if (p === 0) this.style = { ...DEFAULT_STYLE };
+      else if (p === 1) this.style.bold = true;
+      else if (p === 2) this.style.faint = true;
+      else if (p === 4) this.style.underline = true;
+      else if (p === 7) this.style.inverse = true;
       else if (p === 22) {
-        this.estilo.negrito = false;
-        this.estilo.fraco = false;
-      } else if (p === 24) this.estilo.sublinhado = false;
-      else if (p === 27) this.estilo.inverso = false;
-      else if (p >= 30 && p <= 37) this.estilo.fg = PALETA[p - 30];
-      else if (p === 39) this.estilo.fg = null;
-      else if (p >= 40 && p <= 47) this.estilo.bg = PALETA[p - 40];
-      else if (p === 49) this.estilo.bg = null;
-      else if (p >= 90 && p <= 97) this.estilo.fg = PALETA[p - 90 + 8];
-      else if (p >= 100 && p <= 107) this.estilo.bg = PALETA[p - 100 + 8];
+        this.style.bold = false;
+        this.style.faint = false;
+      } else if (p === 24) this.style.underline = false;
+      else if (p === 27) this.style.inverse = false;
+      else if (p >= 30 && p <= 37) this.style.fg = PALETTE[p - 30];
+      else if (p === 39) this.style.fg = null;
+      else if (p >= 40 && p <= 47) this.style.bg = PALETTE[p - 40];
+      else if (p === 49) this.style.bg = null;
+      else if (p >= 90 && p <= 97) this.style.fg = PALETTE[p - 90 + 8];
+      else if (p >= 100 && p <= 107) this.style.bg = PALETTE[p - 100 + 8];
       else if (p === 38 || p === 48) {
-        let cor: string | null = null;
+        let color: string | null = null;
         if (nums[i + 1] === 5) {
-          cor = cor256(nums[i + 2] ?? 0);
+          color = color256(nums[i + 2] ?? 0);
           i += 2;
         } else if (nums[i + 1] === 2) {
-          cor = `rgb(${nums[i + 2] ?? 0},${nums[i + 3] ?? 0},${nums[i + 4] ?? 0})`;
+          color = `rgb(${nums[i + 2] ?? 0},${nums[i + 3] ?? 0},${nums[i + 4] ?? 0})`;
           i += 4;
         }
-        if (p === 38) this.estilo.fg = cor;
-        else this.estilo.bg = cor;
+        if (p === 38) this.style.fg = color;
+        else this.style.bg = color;
       }
     }
   }
 
-  /** Teclas especiais para o que o terminal espera receber. */
-  tecla(e: { key: string; ctrlKey: boolean; altKey: boolean; shiftKey: boolean }): string | null {
-    const app = this.modoAplicacao;
+  /** Special keys as the terminal program expects to receive them. */
+  keySequence(e: { key: string; ctrlKey: boolean; altKey: boolean; shiftKey: boolean }): string | null {
+    const app = this.applicationCursor;
     const setas: Record<string, string> = { ArrowUp: "A", ArrowDown: "B", ArrowRight: "C", ArrowLeft: "D" };
     if (setas[e.key]) return (app ? "\x1bO" : "\x1b[") + setas[e.key];
-    const mapa: Record<string, string> = {
+    const keyMap: Record<string, string> = {
       Enter: "\r",
       Backspace: "\x7f",
       Tab: "\t",
@@ -497,7 +497,7 @@ export class TelaTerminal {
       F12: "\x1b[24~",
     };
     if (e.key === "Tab" && e.shiftKey) return "\x1b[Z";
-    if (mapa[e.key]) return mapa[e.key];
+    if (keyMap[e.key]) return keyMap[e.key];
     if (e.ctrlKey && !e.altKey && e.key.length === 1) {
       const k = e.key.toLowerCase();
       if (k >= "a" && k <= "z") return String.fromCharCode(k.charCodeAt(0) - 96);

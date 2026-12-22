@@ -591,7 +591,7 @@
   border-radius: 2px;
 }
 
-.greeter-terminal {
+.terminal-input {
   position: absolute;
   left: 0;
   top: 0;

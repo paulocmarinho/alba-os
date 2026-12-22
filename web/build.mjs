@@ -1,4 +1,4 @@
-// Monta a interface do Alba em web/dist (usado pela ISO e pelo servidor).
+// Builds Alba's interface into web/dist (used by the ISO and the update package).
 import { build } from "esbuild";
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 
@@ -14,25 +14,25 @@ await build({
   sourcemap: dev,
   target: ["chrome110"],
   loader: { ".svg": "file", ".png": "file" },
-  external: ["./fonts/*", "./papeis/*"],
+  external: ["./fonts/*", "./wallpapers/*"],
   define: { "process.env.NODE_ENV": dev ? '"development"' : '"production"' },
   logLevel: "info",
 });
 cpSync("public", "dist", { recursive: true });
-// Inter (SIL Open Font License), a fonte da interface do Alba.
+// Inter (SIL Open Font License), the font of Alba's interface.
 mkdirSync("dist/fonts", { recursive: true });
-cpSync("fontes/InterVariable.woff2", "dist/fonts/InterVariable.woff2");
-cpSync("fontes/Inter-LICENSE.txt", "dist/fonts/Inter-LICENSE.txt");
+cpSync("fonts/InterVariable.woff2", "dist/fonts/InterVariable.woff2");
+cpSync("fonts/Inter-LICENSE.txt", "dist/fonts/Inter-LICENSE.txt");
 
-// Sleeve, o player de música do sistema (github.com/paulocmarinho/sleeve).
-// A interface dele vem sem etapa de build: copiamos src/web e trocamos a ponte pela do Alba.
+// Sleeve, the system's music player (github.com/paulocmarinho/sleeve).
+// Its interface has no build step: copy src/web and swap its bridge for Alba's.
 const sleeve = process.env.SLEEVE_DIR || "sleeve-src";
 if (existsSync(`${sleeve}/src/web/app.js`)) {
   cpSync(`${sleeve}/src/web`, "dist/apps/sleeve", { recursive: true });
   cpSync("sleeve/bridge.js", "dist/apps/sleeve/bridge.js");
   rmSync("dist/apps/sleeve/demo.js", { force: true });
-  cpSync(`${sleeve}/assets/marca/sleeve-icone.svg`, "dist/apps/sleeve/icone.svg");
-  console.log("Sleeve incluído em dist/apps/sleeve");
+  cpSync(`${sleeve}/assets/marca/sleeve-icone.svg`, "dist/apps/sleeve/icon.svg");
+  console.log("Sleeve included in dist/apps/sleeve");
 } else {
-  console.warn(`Aviso: Sleeve não encontrado em ${sleeve} (defina SLEEVE_DIR). O app de música ficará indisponível.`);
+  console.warn(`Warning: Sleeve not found in ${sleeve} (set SLEEVE_DIR). The music app will be unavailable.`);
 }
