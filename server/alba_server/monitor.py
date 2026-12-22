@@ -29,21 +29,21 @@ UID = os.getuid()
 
 # Parts of the system itself: listed under "System processes", never as an app, never ended.
 SYSTEM_PROCESSES = {
-    "labwc", "alba-session", "alba-shell", "alba_server", "shell.py", "dbus-daemon", "dbus-broker",
+    "labwc", "alba-session", "alba-shell", "alba_server", "alba_shell", "alba_shell.greeter", "dbus-daemon", "dbus-broker",
     "dbus-run-session", "pipewire", "pipewire-pulse", "wireplumber", "xdg-desktop-portal",
     "xdg-desktop-portal-wlr", "xdg-desktop-portal-gtk", "xdg-document-portal", "xdg-permission-store",
     "flatpak-session-helper", "flatpak-portal", "systemd", "(sd-pam)", "bash", "sh", "agetty", "login",
     "at-spi-bus-launcher", "at-spi2-registryd", "gvfsd", "gvfsd-fuse", "dconf-service", "Xwayland",
     "sudo", "gpg-agent", "ssh-agent", "xdg-dbus-proxy", "bwrap"}
 # Components with a friendly name in the interface (i18n key "monitor.component.<id>").
-COMPONENTS = {"labwc": "window_manager", "alba_server": "alba_services", "shell.py": "alba_interface",
+COMPONENTS = {"labwc": "window_manager", "alba_server": "alba_services", "alba_shell": "alba_interface", "alba_shell.greeter": "alba_interface",
               "pipewire": "sound", "pipewire-pulse": "sound", "wireplumber": "sound_policy",
               "Xwayland": "x11_compat", "dbus-daemon": "app_messaging", "dbus-broker": "app_messaging",
               "WebKit": "alba_interface"}
 # Processes that only pass things on: what they start is shown on its own.
 PASSTHROUGH = {"labwc", "systemd", "alba-session", "dbus-daemon", "dbus-broker", "dbus-run-session", "sh", "bash",
                "dash", "zsh", "fish", "timeout", "sudo", "login"}
-SESSION_PATTERN = re.compile(r"shell/shell\.py|alba-shell|alba_server")
+SESSION_PATTERN = re.compile(r"-m alba_shell$|-m alba_shell |alba-shell|alba_server")
 
 _lock = threading.Lock()
 _previous: dict = {}
@@ -161,14 +161,16 @@ def _identify(proc: dict) -> dict:
     """What a root process is: one of Alba's apps, a desktop app, or part of the system."""
     cmd = proc["cmd"]
     text = " ".join(cmd)
-    match = re.search(r"/shell/app\.py\s+(\w+)", text)
+    match = re.search(r"-m alba_shell\.app\s+(\w+)", text)
     if match:
         return {"name": None, "alba_app": match.group(1), "system": False}
     base = os.path.basename(cmd[0]) if cmd else proc["comm"]
     script = next((os.path.basename(c) for c in cmd[1:4] if c.endswith(".py") or c == "alba_server"), None) \
         if base.startswith("python") else None
-    if base.startswith("python") and "-m" in cmd and "alba_server" in cmd:
-        script = "alba_server"
+    if base.startswith("python") and "-m" in cmd:
+        module = cmd[cmd.index("-m") + 1] if cmd.index("-m") + 1 < len(cmd) else ""
+        if module in ("alba_server", "alba_shell", "alba_shell.greeter"):
+            script = module
     key = script or base
     if key in SYSTEM_PROCESSES or proc["comm"] in SYSTEM_PROCESSES:
         return {"name": None if (COMPONENTS.get(key) or COMPONENTS.get(proc["comm"])) else key,
