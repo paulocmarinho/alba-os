@@ -66,7 +66,9 @@ export function locale(): string {
 
 function subscribe(fn: () => void) {
   listeners.add(fn);
-  return () => listeners.delete(fn);
+  return () => {
+    listeners.delete(fn);
+  };
 }
 
 /** Re-render a component when the language changes; returns the translate function. */

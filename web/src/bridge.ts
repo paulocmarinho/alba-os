@@ -47,7 +47,9 @@ export function toShell(m: { type: string } & Record<string, unknown>) {
 export function fromShell(fn: Listener) {
   shellListeners.add(fn);
   queue.splice(0).forEach(fn);
-  return () => shellListeners.delete(fn);
+  return () => {
+    shellListeners.delete(fn);
+  };
 }
 
 // ---------------------------------------------------------------- events between parts (server)
@@ -97,7 +99,9 @@ function connect() {
 export function onEvent(fn: Listener) {
   if (!socket) connect();
   eventListeners.add(fn);
-  return () => eventListeners.delete(fn);
+  return () => {
+    eventListeners.delete(fn);
+  };
 }
 
 /** Publish an event ({type, ...}) to every other part of Alba (bar, dock, panels, apps). */
