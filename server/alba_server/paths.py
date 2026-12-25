@@ -134,9 +134,18 @@ def desktop_dir() -> Path:
     return folder
 
 
+_folders_localized = False
+
+
 def ensure_standard_folders() -> None:
-    if subprocess.run(["which", "xdg-user-dirs-update"], capture_output=True).returncode == 0:
-        subprocess.run(["xdg-user-dirs-update"], capture_output=True)
+    global _folders_localized
+    # Folder names follow the user's language; never let xdg-user-dirs pick names from whatever
+    # locale this process happens to run with (that created a second, English set of folders).
+    from . import settings, user_folders
+
+    if not _folders_localized:  # once per session: a language change renames them at the next login
+        _folders_localized = True
+        user_folders.localize(settings.load().get("language", "pt-BR"))
     for key in STANDARD_FOLDERS:
         folder = user_dir(key)
         if folder:

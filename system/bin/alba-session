@@ -17,6 +17,23 @@ if [[ "${ALBA_LOGGED_IN_WITH_PASSWORD:-}" == 1 ]]; then
   unset ALBA_LOGGED_IN_WITH_PASSWORD
 fi
 
+# Language and keyboard chosen in Settings (or during installation). Set before anything starts:
+# /etc/profile.d/alba.sh runs before locale.sh, so the login shell has no LANG yet.
+language="$(cat "$HOME/.config/alba/language" 2>/dev/null || cat /etc/alba/language 2>/dev/null || echo pt-BR)"
+case "$language" in
+  en) export LANG=en_US.UTF-8 LANGUAGE=en_US ;;
+  *) export LANG=pt_BR.UTF-8 LANGUAGE=pt_BR ;;
+esac
+export ALBA_LANGUAGE="$language"
+keyboard="$(cat "$HOME/.config/alba/keyboard" 2>/dev/null || cat /etc/alba/keyboard 2>/dev/null || echo br)"
+case "$keyboard" in
+  br) export XKB_DEFAULT_LAYOUT=br XKB_DEFAULT_MODEL=abnt2 ;;
+  us) export XKB_DEFAULT_LAYOUT=us ;;
+  us-intl) export XKB_DEFAULT_LAYOUT=us XKB_DEFAULT_VARIANT=intl ;;
+  pt) export XKB_DEFAULT_LAYOUT=pt ;;
+  es) export XKB_DEFAULT_LAYOUT=es ;;
+  gb) export XKB_DEFAULT_LAYOUT=gb ;;
+esac
 TOKEN="$(head -c 48 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 40)"
 LIVE=()
 [[ -d /run/archiso ]] && LIVE=(--live)
@@ -33,22 +50,6 @@ start_server() {
 start_server
 trap 'kill "$SERVER_PID" 2>/dev/null' EXIT
 
-# Language and keyboard chosen in Settings (or during installation).
-language="$(cat "$HOME/.config/alba/language" 2>/dev/null || cat /etc/alba/language 2>/dev/null || echo pt-BR)"
-case "$language" in
-  en) export LANG=en_US.UTF-8 LANGUAGE=en_US ;;
-  *) export LANG=pt_BR.UTF-8 LANGUAGE=pt_BR ;;
-esac
-export ALBA_LANGUAGE="$language"
-keyboard="$(cat "$HOME/.config/alba/keyboard" 2>/dev/null || cat /etc/alba/keyboard 2>/dev/null || echo br)"
-case "$keyboard" in
-  br) export XKB_DEFAULT_LAYOUT=br XKB_DEFAULT_MODEL=abnt2 ;;
-  us) export XKB_DEFAULT_LAYOUT=us ;;
-  us-intl) export XKB_DEFAULT_LAYOUT=us XKB_DEFAULT_VARIANT=intl ;;
-  pt) export XKB_DEFAULT_LAYOUT=pt ;;
-  es) export XKB_DEFAULT_LAYOUT=es ;;
-  gb) export XKB_DEFAULT_LAYOUT=gb ;;
-esac
 # Window menu (right click on a title bar) in the session's language.
 mkdir -p "$HOME/.config/labwc"
 [[ -f "$SHARE/labwc/menu.$language.xml" ]] && cp "$SHARE/labwc/menu.$language.xml" "$HOME/.config/labwc/menu.xml"
