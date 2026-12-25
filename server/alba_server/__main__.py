@@ -23,6 +23,7 @@ async def serve() -> None:
     ensure_standard_folders()
     server = await asyncio.start_server(serve_connection, "127.0.0.1", RUNTIME.port)
     print(f"alba-server: listening on http://127.0.0.1:{RUNTIME.port}", flush=True)
+    updates.confirm_update_in_background()
     async with server:
         await server.serve_forever()
 

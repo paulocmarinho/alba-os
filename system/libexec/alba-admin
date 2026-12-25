@@ -3,6 +3,9 @@
 # /etc/sudoers.d/20-alba-admin); the interface never runs anything else as root.
 #
 #   alba-admin update                     install the latest Alba update published on GitHub
+#   alba-admin confirm-update             keep an update once its new server started (the server calls it)
+#   alba-admin rollback-update            undo an update whose new server did not start (the session calls it)
+#   alba-admin recover-update             at boot: undo an update that was cut off or never confirmed
 #   alba-admin upgrade-system             update the Arch Linux packages underneath (pacman -Syu)
 #   alba-admin remove-package PACKAGE     uninstall a system program (not one Alba needs)
 #   alba-admin account ACTION LOGIN …     user accounts (passwords on standard input, see below)
@@ -19,6 +22,8 @@ PACKAGE="alba-update.tar.gz"
 SHARE=/usr/share/alba
 SYSTEM_FILES=/usr/share/alba/system
 STATE=/var/lib/alba
+TRANSACTION=$STATE/update-transaction   # see "safe updates" below
+MANIFEST=$STATE/installed-files          # files of the installed version, one path from / per line
 GETTY_AUTOLOGIN=/etc/systemd/system/getty@tty1.service.d/autologin.conf
 # Packages the interface can never remove (plus everything listed in packages.txt).
 PROTECTED_PACKAGES="base linux linux-firmware linux-lts systemd pacman sudo bash glibc grub efibootmgr mkinitcpio
@@ -29,7 +34,16 @@ fail() {  # fail <code> [detail]
   exit 1
 }
 
-if [[ "${ALBA_ADMIN_LIBRARY:-}" != 1 ]]; then
+# Root of the file system the update writes to. Only the tests (which source this file) move it
+# into a scratch folder; sudo never passes these variables to a real run.
+R=""
+OWNER=(-o root -g root)
+TEST_STOP_AFTER=""
+if [[ "${ALBA_ADMIN_LIBRARY:-}" == 1 ]]; then
+  R="${ALBA_TEST_ROOT:-}"
+  [[ -n "$R" ]] && OWNER=()
+  TEST_STOP_AFTER="${ALBA_TEST_STOP_AFTER:-}"
+else
   [[ $EUID -eq 0 ]] || fail needs_root
   install -d "$STATE"
 fi
@@ -123,6 +137,13 @@ apply_system_settings() {
     install -m 755 "$SYSTEM_FILES/41_alba-safe-mode" /etc/grub.d/41_alba-safe-mode
     sed -i -e 's/^GRUB_TIMEOUT_STYLE=.*/GRUB_TIMEOUT_STYLE=menu/' -e 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=3/' /etc/default/grub
     grub-mkconfig -o /boot/grub/grub.cfg >/var/log/alba-boot-menu.log 2>&1 && touch "$STATE/safe-mode-entry"
+  fi
+  # At every boot, undo an Alba update that was cut off or whose new version never started.
+  local unit=alba-update-recover.service
+  if [[ -f "$SYSTEM_FILES/$unit" && -d /etc/systemd/system ]] && ! cmp -s "$SYSTEM_FILES/$unit" "/etc/systemd/system/$unit"; then
+    install -m 644 "$SYSTEM_FILES/$unit" "/etc/systemd/system/$unit"
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    systemctl enable "$unit" >/dev/null 2>&1 || true
   fi
   [[ -x /usr/lib/alba/alba-splash-setup ]] && /usr/lib/alba/alba-splash-setup || true
   [[ -e "$STATE/greeter-enabled" && -x /usr/bin/greetd ]] && greetd_service_tweaks
@@ -247,8 +268,160 @@ check_package_paths() {  # check_package_paths <unpacked package>: only paths th
   done < <(find -L "$root" -mindepth 1 -print0)
 }
 
+# ---------------------------------------------------------------------------- safe updates
+# An update is a transaction kept in $TRANSACTION:
+#   backup/   the files it replaces or removes, exactly as they were
+#   created   the files it adds (deleted again by a rollback)
+#   manifest  the list of installed files before it (absent before the first such update)
+#   phase     "installing" while files are written; "installed" until the new version proves it
+#             starts (confirm-update). A transaction left over at boot is rolled back.
+# Each file is written next to its place and renamed over it, so a file is always either the old
+# one or the new one, never half written. This never offers going back to an older version: a
+# rollback only undoes an update that did not finish or whose new version did not start.
+
+lock_updates() {  # one update command at a time
+  exec 9>"$R$STATE/update.lock"
+  flock 9
+}
+
+write_phase() {
+  printf '%s\n' "$1" >"$R$TRANSACTION/phase.new" && mv -f -- "$R$TRANSACTION/phase.new" "$R$TRANSACTION/phase"
+  sync
+}
+
+transaction_phase() {
+  cat "$R$TRANSACTION/phase" 2>/dev/null || true
+}
+
+discard_transaction() {
+  local tx="$R$TRANSACTION"
+  rm -rf -- "${tx:?}"
+}
+
+remove_file() {  # remove_file <path from />: one file (or link), never a folder
+  local rel="${1:?}" target
+  [[ "$rel" != /* && "$rel" != */ && "$rel" != *..* ]] || return 0
+  target="$R/$rel"
+  [[ -d "$target" && ! -L "$target" ]] && return 0
+  rm -f -- "${target:?}"
+}
+
+package_files() {  # package_files <unpacked package>: its files as paths from /, sorted
+  (cd "$1" && find . -type f -printf '%P\n') | LC_ALL=C sort
+}
+
+installed_files() {  # the installed version's files; before the first transaction, its own folders
+  if [[ -f "$R$MANIFEST" ]]; then
+    LC_ALL=C sort -u "$R$MANIFEST"
+  else
+    local dir
+    for dir in usr/share/alba/web usr/share/alba/server usr/share/alba/shell; do
+      [[ -d "$R/$dir" ]] || continue
+      (cd "$R/" && find "$dir" -type f -printf '%p\n')
+    done | LC_ALL=C sort
+    return 0
+  fi
+}
+
+begin_transaction() {  # begin_transaction <files to write> <files to remove>
+  local tx="$R$TRANSACTION" rel
+  discard_transaction
+  mkdir -p "$tx/backup" || return 1
+  : >"$tx/created"
+  if [[ -f "$R$MANIFEST" ]]; then cp -a -- "$R$MANIFEST" "$tx/manifest" || return 1; fi
+  while IFS= read -r rel; do
+    [[ -n "$rel" ]] || continue
+    if [[ -e "$R/$rel" || -L "$R/$rel" ]]; then
+      mkdir -p "$tx/backup/$(dirname "$rel")" || return 1
+      cp -a -- "$R/$rel" "$tx/backup/$rel" || return 1
+    else
+      echo "$rel" >>"$tx/created"
+    fi
+  done < <(cat "$1" "$2")
+  sync
+  write_phase installing
+}
+
+file_mode() {
+  case "$1" in
+    usr/bin/alba-* | usr/lib/alba/* | usr/share/alba/system/install.sh | usr/share/alba/system/41_alba-safe-mode) echo 755 ;;
+    etc/sudoers.d/*) echo 440 ;;
+    *) echo 644 ;;
+  esac
+}
+
+install_files() {  # install_files <unpacked package> <files to write>
+  local rel dest count=0
+  while IFS= read -r rel; do
+    [[ -n "$rel" ]] || continue
+    dest="$R/$rel"
+    mkdir -p "$(dirname "$dest")" || return 1
+    install -m "$(file_mode "$rel")" "${OWNER[@]}" -- "$1/$rel" "$dest.alba-new" || return 1
+    mv -f -- "$dest.alba-new" "$dest" || return 1
+    count=$((count + 1))
+    [[ "$TEST_STOP_AFTER" == "$count" ]] && exit 99  # tests: the power goes out here
+  done <"$2"
+  return 0
+}
+
+rollback_transaction() {  # put every file back as it was before the update
+  local tx="$R$TRANSACTION" rel
+  [[ -d "$tx" ]] || return 0
+  if [[ -f "$tx/phase" ]]; then  # without a phase nothing was written yet
+    while IFS= read -r rel; do
+      [[ -n "$rel" ]] || continue
+      remove_file "$rel"
+      remove_file "$rel.alba-new"
+    done <"$tx/created"
+    while IFS= read -r rel; do
+      [[ -n "$rel" ]] || continue
+      mkdir -p "$(dirname "$R/$rel")" || true
+      { cp -a -- "$tx/backup/$rel" "$R/$rel.alba-new" && mv -f -- "$R/$rel.alba-new" "$R/$rel"; } || echo "could not restore /$rel" >&2
+    done < <(cd "$tx/backup" && find . \( -type f -o -type l \) -printf '%P\n')
+    if [[ -f "$tx/manifest" ]]; then cp -a -- "$tx/manifest" "$R$MANIFEST"; else remove_file "${MANIFEST#/}"; fi
+    sync
+  fi
+  discard_transaction
+}
+
+install_package() {  # install_package <unpacked package>: all of it, or nothing
+  local pkg="$1" lists rel
+  lists="$(mktemp -d)"
+  package_files "$pkg" >"$lists/new"
+  installed_files >"$lists/old"
+  LC_ALL=C comm -23 "$lists/old" "$lists/new" >"$lists/removed"
+
+  # A transaction left behind (cut off, or never confirmed) is undone before a new one starts.
+  rollback_transaction
+  begin_transaction "$lists/new" "$lists/removed" || { rollback_transaction; fail install_failed backup; }
+  if ! install_files "$pkg" "$lists/new"; then
+    rollback_transaction
+    fail install_failed
+  fi
+  while IFS= read -r rel; do
+    [[ -n "$rel" ]] && remove_file "$rel"
+  done <"$lists/removed"
+  cp -- "$lists/new" "$R$MANIFEST.new" && mv -f -- "$R$MANIFEST.new" "$R$MANIFEST"
+  write_phase installed
+  rm -rf -- "${lists:?}"
+}
+
+check_package() {  # check_package <unpacked package>: only Alba's paths, the essentials, valid scripts
+  local pkg="$1" f
+  check_package_paths "$pkg"
+  for f in usr/share/alba/web/index.html usr/lib/alba/alba-admin usr/bin/alba-session etc/sudoers.d/20-alba-admin; do
+    [[ -f "$pkg/$f" ]] || fail package_incomplete "$f"
+  done
+  for f in "$pkg"/usr/bin/alba-* "$pkg"/usr/lib/alba/*; do
+    if head -n 1 "$f" | grep -q bash; then
+      bash -n "$f" 2>/dev/null || fail package_incomplete "${f#"$pkg/"}"
+    fi
+  done
+}
+
 cmd_update() {
   [[ ! -d /run/archiso ]] || fail live_session_not_updated
+  lock_updates
   local tmp
   tmp="$(mktemp -d /var/tmp/alba-update.XXXXXX)"
   # shellcheck disable=SC2064 # expand now: $tmp is local
@@ -265,12 +438,9 @@ cmd_update() {
   echo "$expected  $tmp/$PACKAGE" | sha256sum -c --quiet - || fail package_corrupted
 
   mkdir "$tmp/x"
-  tar -xzf "$tmp/$PACKAGE" -C "$tmp/x" --no-same-owner --no-same-permissions --delay-directory-restore
-  check_package_paths "$tmp/x"
-  [[ -f "$tmp/x/usr/share/alba/web/index.html" && -f "$tmp/x/usr/lib/alba/alba-admin" ]] || fail package_incomplete
-  if [[ -f "$tmp/x/etc/sudoers.d/20-alba-admin" ]]; then
-    visudo -cqf "$tmp/x/etc/sudoers.d/20-alba-admin" || fail invalid_sudoers
-  fi
+  tar -xzf "$tmp/$PACKAGE" -C "$tmp/x" --no-same-owner --no-same-permissions --delay-directory-restore || fail package_corrupted
+  check_package "$tmp/x"
+  visudo -cqf "$tmp/x/etc/sudoers.d/20-alba-admin" || fail invalid_sudoers
 
   # New programs this version needs (e.g. a new font)
   if [[ -f "$tmp/x/usr/share/alba/packages.txt" ]]; then
@@ -283,20 +453,33 @@ cmd_update() {
   fi
 
   echo "STEP install"
-  local part
-  for part in web server shell; do
-    rm -rf -- "/usr/share/alba/${part:?}.old"
-    if [[ -d "/usr/share/alba/$part" ]]; then mv "/usr/share/alba/$part" "/usr/share/alba/$part.old"; fi
-  done
-  # File by file: system folders (/usr, /etc…) keep their owner and permissions.
-  (cd "$tmp/x" && find . -type f -print0) | while IFS= read -r -d '' f; do
-    install -D -o root -g root -m 644 "$tmp/x/$f" "/${f#./}"
-  done
-  chmod 755 /usr/bin/alba-* /usr/lib/alba/* "$SYSTEM_FILES/install.sh" "$SYSTEM_FILES/41_alba-safe-mode"
-  [[ -f /etc/sudoers.d/20-alba-admin ]] && chmod 440 /etc/sudoers.d/20-alba-admin
-  rm -rf -- /usr/share/alba/web.old /usr/share/alba/server.old /usr/share/alba/shell.old
+  install_package "$tmp/x"
   apply_system_settings
   echo "STEP done"
+}
+
+cmd_confirm_update() {  # the new version started: its backup is no longer needed
+  lock_updates
+  [[ "$(transaction_phase)" == installed ]] && discard_transaction
+  return 0
+}
+
+cmd_rollback_update() {  # the new version did not start: undo the update
+  lock_updates
+  if [[ "$(transaction_phase)" == installed ]]; then
+    rollback_transaction
+    echo "ROLLED_BACK"
+  fi
+  return 0
+}
+
+cmd_recover_update() {  # at boot: whatever is left over did not finish or never started
+  lock_updates
+  if [[ -d "$R$TRANSACTION" ]]; then
+    echo "Undoing an Alba update that did not finish (phase: $(transaction_phase))."
+    rollback_transaction
+  fi
+  return 0
 }
 
 # Tests source this file to reuse its checks without running a command.
@@ -304,6 +487,9 @@ cmd_update() {
 
 case "${1:-}" in
   update) cmd_update ;;
+  confirm-update) cmd_confirm_update ;;
+  rollback-update) cmd_rollback_update ;;
+  recover-update) cmd_recover_update ;;
   upgrade-system) cmd_upgrade_system ;;
   remove-package) cmd_remove_package "${2:-}" ;;
   account) shift; cmd_account "$@" ;;
@@ -314,5 +500,5 @@ case "${1:-}" in
       *) fail usage "login-screen on|off" ;;
     esac ;;
   apply-system-settings) apply_system_settings ;;
-  *) fail usage "update | upgrade-system | remove-package PKG | account … | login-screen on|off | apply-system-settings" ;;
+  *) fail usage "update | confirm-update | rollback-update | recover-update | upgrade-system | remove-package PKG | account … | login-screen on|off | apply-system-settings" ;;
 esac

@@ -38,14 +38,30 @@ TOKEN="$(head -c 48 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 40)"
 LIVE=()
 [[ -d /run/archiso ]] && LIVE=(--live)
 
+server_answers() {
+  (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null
+}
+
 start_server() {
   PYTHONPATH="$SHARE/server" python3 -m alba_server --port "$PORT" --token "$TOKEN" --web-root "$SHARE/web" \
     "${LIVE[@]}" >"$CACHE/server.log" 2>&1 &
   SERVER_PID=$!
   for _ in $(seq 1 100); do
-    (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null && break
+    server_answers && return 0
     sleep 0.1
   done
+  # The server did not start. If an update was just installed, it is the reason: undo it and
+  # start the version that was working (alba-admin only acts on an update not yet confirmed).
+  if [[ "$(cat /var/lib/alba/update-transaction/phase 2>/dev/null)" == installed ]] &&
+     sudo -n /usr/lib/alba/alba-admin rollback-update | grep -q ROLLED_BACK; then
+    echo "The updated server did not start: the update was undone."
+    cp "$CACHE/server.log" "$CACHE/server-failed-update.log" 2>/dev/null
+    kill "$SERVER_PID" 2>/dev/null
+    PYTHONPATH="$SHARE/server" python3 -m alba_server --port "$PORT" --token "$TOKEN" --web-root "$SHARE/web" \
+      "${LIVE[@]}" >"$CACHE/server.log" 2>&1 &
+    SERVER_PID=$!
+  fi
+  echo "The server is not answering yet; see $CACHE/server.log."
 }
 start_server
 trap 'kill "$SERVER_PID" 2>/dev/null' EXIT

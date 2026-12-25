@@ -1,0 +1,16 @@
+[Unit]
+Description=Undo an Alba OS update that did not finish
+# Before anyone logs in, so no session starts on half an update.
+DefaultDependencies=no
+RequiresMountsFor=/usr /var/lib
+After=local-fs.target
+Before=sysinit.target getty@tty1.service greetd.service display-manager.service systemd-user-sessions.service
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/alba/alba-admin recover-update
+StandardOutput=journal
+
+[Install]
+WantedBy=sysinit.target

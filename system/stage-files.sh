@@ -64,6 +64,8 @@ install -Dm644 "$ROOT/system/firefox/policies.json" "$SHARE/system/firefox/polic
 for f in "$ROOT"/system/plymouth/alba/*; do
   install -Dm644 "$f" "$SHARE/system/plymouth/alba/$(basename "$f")"
 done
+# Boot-time recovery of an update that did not finish; alba-admin installs and enables it.
+install -Dm644 "$ROOT/system/systemd/alba-update-recover.service" "$SHARE/system/alba-update-recover.service"
 # The permission rule ships with Alba; alba-admin (and the ISO) puts it in /etc/polkit-1.
 install -Dm644 "$ROOT/system/polkit/50-alba.rules" "$SHARE/system/50-alba.rules"
 

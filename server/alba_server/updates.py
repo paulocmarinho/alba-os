@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import time
 import urllib.request
+from pathlib import Path
 
 from . import VERSION, admin, apps, events, store
 from .errors import ApiError, conflict
@@ -133,6 +134,22 @@ def post_update(_query, body):
         raise conflict("live_session_not_updated")
     parts = body.get("parts") if isinstance(body.get("parts"), list) else ["alba"]
     return install_updates([str(p) for p in parts])
+
+
+UPDATE_PHASE = Path("/var/lib/alba/update-transaction/phase")
+
+
+def confirm_update_in_background() -> None:
+    """This version just started serving: if it came from an update not yet confirmed, keep it.
+    Until then alba-admin holds a backup, and an update never confirmed is undone at the next boot."""
+    if RUNTIME.live or os.getuid() == 0 or not os.path.exists(admin.HELPER):
+        return
+    try:
+        phase = UPDATE_PHASE.read_text().strip()
+    except OSError:
+        return
+    if phase == "installed":
+        admin.run_detached("confirm-update")
 
 
 def apply_system_settings_in_background() -> None:

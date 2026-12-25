@@ -57,8 +57,32 @@ GRUB ─ Plymouth ─ systemd
 | Shell modules compile | CI |
 | Shell scripts: `bash -n` and `shellcheck --severity=error` | CI |
 | Interface: TypeScript type-check and build | CI, update and ISO workflows |
-| Update package only contains paths `alba-admin` accepts | `tests/system/validate-package.sh`, CI and before publishing |
+| Update package only contains paths `alba-admin` accepts, has its essentials and valid scripts | `tests/system/validate-package.sh`, CI and before publishing |
+| Updates install whole or not at all (power cut, failed start, removed files) | `tests/system/update-transaction.sh`, CI |
 | Graphical session in a headless compositor, with screenshots | `tests/system/session.sh` (session-test workflow) |
+
+## Safe updates
+
+`alba-admin update` installs an update as a transaction kept in `/var/lib/alba/update-transaction`:
+
+1. The package is downloaded, checked against its SHA-256, unpacked and validated (`check_package`: only
+   Alba's paths, the essential files present, every bash script passes `bash -n`, sudoers passes `visudo`).
+2. Before any file changes, every file the update replaces or removes is copied to `backup/`, the files it
+   adds are listed in `created`, and `phase` becomes `installing`.
+3. Each file is written as `<file>.alba-new` and renamed over the old one: a file is always whole.
+   Files of the previous version that the new one no longer ships (from `/var/lib/alba/installed-files`)
+   are removed, and the new list replaces it. `phase` becomes `installed`.
+4. The new server confirms the update once it listens (`confirm-update`), which drops the backup.
+
+Recovery, all automatic and internal (there is no user-facing "go back to a previous version"):
+
+- If the new server does not answer, `alba-session` runs `rollback-update` and starts the previous one.
+- At every boot, `alba-update-recover.service` runs `recover-update` before anyone logs in: a transaction
+  that was cut off (`installing`) or never confirmed (`installed`) is rolled back.
+
+Known limits: Arch packages that an update installs (`packages.txt`) are not undone; the shell (not the
+server) failing to start is not detected yet; the boot service is installed by `apply-system-settings`, so the
+first update from 0.10.0 itself still runs the old, non-transactional installer.
 
 ## Roadmap (identified improvements)
 
@@ -67,16 +91,13 @@ Ordered by how much they reduce risk for users.
 1. **Boot test in CI.** Boot the ISO in QEMU (`-nographic`, OVMF), run the installer non-interactively
    against a virtual disk, reboot into the installed system and wait for `alba-session` to report ready.
    This would have caught the greetd black screen before it reached a real machine.
-2. **Staged, atomic updates.** Unpack the update next to the current version and switch a symlink
-   (`/usr/share/alba/current`) only after it validates; keep the previous version for an automatic rollback
-   when the new session fails to start (internal safety net, not a user-facing "go back" feature).
-3. **Sign the update package.** Today integrity relies on HTTPS plus a SHA-256 file from the same release.
+2. **Sign the update package.** Today integrity relies on HTTPS plus a SHA-256 file from the same release.
    Sign `alba-update.tar.gz` (minisign/ssh-keygen -Y) and ship the public key in the ISO.
-4. **Proper packaging.** Build Alba as an Arch package (`alba-os`) in a signed pacman repository instead of
+3. **Proper packaging.** Build Alba as an Arch package (`alba-os`) in a signed pacman repository instead of
    copying files; updates then go through pacman, with file ownership and clean removals.
-5. **systemd user units** instead of bash supervisors: `alba-server.service`, `alba-shell.service` with
+4. **systemd user units** instead of bash supervisors: `alba-server.service`, `alba-shell.service` with
    `Restart=on-failure`, journald logging and proper ordering against the compositor.
-6. **Per-user socket** instead of the fixed TCP port 7070, so two logged-in users never collide and other
+5. **Per-user socket** instead of the fixed TCP port 7070, so two logged-in users never collide and other
    local users can't reach the API (UNIX socket with peer credentials, or a per-session random port).
 7. **Reproducible ISO**: pin the Arch Linux Archive snapshot date used by archiso so the same commit always
    builds the same system; record it in `build-info.json`.

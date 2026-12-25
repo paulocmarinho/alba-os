@@ -8,6 +8,5 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PACKAGE_DIR="$(realpath "${1:?Usage: validate-package.sh PACKAGE_DIR}")"
 # shellcheck source=../../system/libexec/alba-admin
 ALBA_ADMIN_LIBRARY=1 source "$ROOT/system/libexec/alba-admin"
-check_package_paths "$PACKAGE_DIR"
-[[ -f "$PACKAGE_DIR/usr/share/alba/web/index.html" && -f "$PACKAGE_DIR/usr/lib/alba/alba-admin" ]] || fail package_incomplete
+check_package "$PACKAGE_DIR"
 echo "ok: alba-admin accepts the package"
