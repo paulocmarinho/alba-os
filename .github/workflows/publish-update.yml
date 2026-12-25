@@ -100,6 +100,25 @@ jobs:
           ls -lh out
           tar -tzf out/alba-update.tar.gz | head -40
 
+      - name: Sign the package
+        if: env.PUBLISH == '1'
+        env:
+          ALBA_UPDATE_SIGNING_KEY: ${{ secrets.ALBA_UPDATE_SIGNING_KEY }}
+        run: |
+          # Installed systems refuse unsigned packages: never publish one.
+          if [ -z "$ALBA_UPDATE_SIGNING_KEY" ]; then
+            echo "::error::The repository secret ALBA_UPDATE_SIGNING_KEY is missing: the update is not published."
+            exit 1
+          fi
+          key="$(mktemp)"
+          printf '%s\n' "$ALBA_UPDATE_SIGNING_KEY" > "$key"
+          openssl pkeyutl -sign -inkey "$key" -rawin -in out/alba-update.tar.gz -out out/alba-update.tar.gz.sig
+          rm -f "$key"
+          # Check it the way installed systems will, with the public key alba-admin carries.
+          ALBA_ADMIN_LIBRARY=1 bash -c 'source system/libexec/alba-admin; verify_signature out/alba-update.tar.gz out/alba-update.tar.gz.sig' \
+            || { echo "::error::The signature does not match alba-admin's public key."; exit 1; }
+          echo "Signed and verified."
+
       - name: Publish
         if: env.PUBLISH == '1'
         env:

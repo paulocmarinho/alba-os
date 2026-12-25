@@ -124,6 +124,36 @@ check "a package with a broken script is refused" test "$(admin "$WORK/ok" check
 rm "$BAD/etc/sudoers.d/20-alba-admin"
 check "a package without the sudoers rule is refused" bash -c "! (ALBA_ADMIN_LIBRARY=1 source '$ADMIN'; check_package '$BAD') >/dev/null"
 
+echo "5. Signature and version"
+openssl genpkey -algorithm ed25519 -out "$WORK/test.key" 2>/dev/null
+openssl genpkey -algorithm ed25519 -out "$WORK/other.key" 2>/dev/null
+head -c 200000 /dev/urandom >"$WORK/pkg.tar.gz"
+openssl pkeyutl -sign -inkey "$WORK/test.key" -rawin -in "$WORK/pkg.tar.gz" -out "$WORK/good.sig"
+openssl pkeyutl -sign -inkey "$WORK/other.key" -rawin -in "$WORK/pkg.tar.gz" -out "$WORK/other.sig"
+verify() {  # verify <file> <signature>, against the test key's public half
+  (
+    ALBA_ADMIN_LIBRARY=1 source "$ADMIN"
+    UPDATE_PUBLIC_KEY="$(openssl pkey -in "$WORK/test.key" -pubout)"
+    verify_signature "$1" "$2"
+  )
+}
+check "a package signed with the update key is accepted" verify "$WORK/pkg.tar.gz" "$WORK/good.sig"
+check "a package signed with another key is refused" bash -c "! (ALBA_ADMIN_LIBRARY=1 source '$ADMIN'; UPDATE_PUBLIC_KEY=\"\$(openssl pkey -in '$WORK/test.key' -pubout)\"; verify_signature '$WORK/pkg.tar.gz' '$WORK/other.sig')"
+cp "$WORK/pkg.tar.gz" "$WORK/tampered.tar.gz"
+printf x >>"$WORK/tampered.tar.gz"
+check "a package changed after signing is refused" bash -c "! (ALBA_ADMIN_LIBRARY=1 source '$ADMIN'; UPDATE_PUBLIC_KEY=\"\$(openssl pkey -in '$WORK/test.key' -pubout)\"; verify_signature '$WORK/tampered.tar.gz' '$WORK/good.sig')"
+check "the real public key is a valid Ed25519 key" bash -c "(ALBA_ADMIN_LIBRARY=1 source '$ADMIN'; printf '%s\n' \"\$UPDATE_PUBLIC_KEY\" | openssl pkey -pubin -noout -text | grep -q ED25519)"
+FS="$WORK/version"
+make_old "$FS"
+echo '{"version": "0.10.0", "build": 12}' >"$FS/usr/share/alba/build-info.json"
+mkdir -p "$WORK/v/usr/share/alba"
+echo '{"version": "0.10.0", "build": 11}' >"$WORK/v/usr/share/alba/build-info.json"
+check "an older build is refused" test "$(admin "$FS" check_not_older "" "$WORK/v" | cut -d' ' -f1-2)" = "ERROR package_older"
+echo '{"version": "0.10.0", "build": 12}' >"$WORK/v/usr/share/alba/build-info.json"
+check "the same build is accepted (repairs)" test -z "$(admin "$FS" check_not_older "" "$WORK/v")"
+echo '{"version": "0.11.0", "build": 13}' >"$WORK/v/usr/share/alba/build-info.json"
+check "a newer build is accepted" test -z "$(admin "$FS" check_not_older "" "$WORK/v")"
+
 if ((failures)); then
   echo "$failures check(s) failed"
   exit 1

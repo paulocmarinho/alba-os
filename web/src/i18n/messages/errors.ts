@@ -111,6 +111,10 @@ export default defineMessages(
     "error.login_failed": "Não foi possível entrar.",
     "error.update_failed": "A atualização falhou.",
     "error.admin_failed": "O ajudante do sistema não conseguiu concluir.",
+    "error.signature_missing": "O pacote de atualização veio sem assinatura e foi recusado.",
+    "error.signature_invalid": "A assinatura do pacote de atualização não confere. Ele foi recusado por segurança.",
+    "error.package_older": "O pacote de atualização é mais antigo que a versão instalada e foi recusado.",
+    "error.install_failed": "A atualização não pôde ser instalada. Nada foi alterado.",
   },
   {
     "error.generic": "Something went wrong. Please try again.",
@@ -221,5 +225,9 @@ export default defineMessages(
     "error.login_failed": "Couldn't log in.",
     "error.update_failed": "The update failed.",
     "error.admin_failed": "The system helper couldn't finish.",
+    "error.signature_missing": "The update package has no signature and was refused.",
+    "error.signature_invalid": "The update package signature does not match. It was refused for safety.",
+    "error.package_older": "The update package is older than the installed version and was refused.",
+    "error.install_failed": "The update could not be installed. Nothing was changed.",
   },
 );

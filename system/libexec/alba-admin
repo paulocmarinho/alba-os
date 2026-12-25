@@ -19,6 +19,11 @@ set -euo pipefail
 REPOSITORY="paulocmarinho/alba-os"
 DOWNLOAD="https://github.com/$REPOSITORY/releases/latest/download"
 PACKAGE="alba-update.tar.gz"
+# Public half of the Ed25519 key the release workflow signs every update with (the private half is
+# the repository secret ALBA_UPDATE_SIGNING_KEY). An update whose signature does not match is refused.
+UPDATE_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAvls3k8kdB7EHYErTCeDv1/yze5B0WHIl/EoX51hE0zE=
+-----END PUBLIC KEY-----"
 SHARE=/usr/share/alba
 SYSTEM_FILES=/usr/share/alba/system
 STATE=/var/lib/alba
@@ -406,6 +411,28 @@ install_package() {  # install_package <unpacked package>: all of it, or nothing
   rm -rf -- "${lists:?}"
 }
 
+verify_signature() {  # verify_signature <file> <signature>: signed with Alba's update key?
+  local key ok=1
+  key="$(mktemp)"
+  printf '%s\n' "$UPDATE_PUBLIC_KEY" >"$key"
+  openssl pkeyutl -verify -pubin -inkey "$key" -rawin -in "$1" -sigfile "$2" >/dev/null 2>&1 && ok=0
+  rm -f -- "${key:?}"
+  return "$ok"
+}
+
+build_number() {  # build_number <build-info.json>: the release build it came from (0 if unknown)
+  local n
+  n="$(grep -o '"build": *[0-9]*' "$1" 2>/dev/null | grep -o '[0-9]*$' || true)"
+  echo "${n:-0}"
+}
+
+check_not_older() {  # check_not_older <unpacked package>: never install an older build over a newer one
+  local installed new
+  installed="$(build_number "$R/usr/share/alba/build-info.json")"
+  new="$(build_number "$1/usr/share/alba/build-info.json")"
+  (( new >= installed )) || fail package_older "$new < $installed"
+}
+
 check_package() {  # check_package <unpacked package>: only Alba's paths, the essentials, valid scripts
   local pkg="$1" f
   check_package_paths "$pkg"
@@ -430,16 +457,21 @@ cmd_update() {
   echo "STEP download"
   curl -fsSL --retry 3 --connect-timeout 15 -o "$tmp/$PACKAGE" "$DOWNLOAD/$PACKAGE" || fail download_failed
   curl -fsSL --retry 3 --connect-timeout 15 -o "$tmp/$PACKAGE.sha256" "$DOWNLOAD/$PACKAGE.sha256" || fail download_failed
+  curl -fsSL --retry 3 --connect-timeout 15 -o "$tmp/$PACKAGE.sig" "$DOWNLOAD/$PACKAGE.sig" || fail signature_missing
 
   echo "STEP verify"
   local expected
   expected="$(cut -d' ' -f1 "$tmp/$PACKAGE.sha256")"
   [[ "$expected" =~ ^[0-9a-f]{64}$ ]] || fail invalid_checksum
   echo "$expected  $tmp/$PACKAGE" | sha256sum -c --quiet - || fail package_corrupted
+  # The checksum only catches a broken download; the signature proves the package was built by Alba's
+  # release workflow. Nothing in it is unpacked before this check passes.
+  verify_signature "$tmp/$PACKAGE" "$tmp/$PACKAGE.sig" || fail signature_invalid
 
   mkdir "$tmp/x"
   tar -xzf "$tmp/$PACKAGE" -C "$tmp/x" --no-same-owner --no-same-permissions --delay-directory-restore || fail package_corrupted
   check_package "$tmp/x"
+  check_not_older "$tmp/x"
   visudo -cqf "$tmp/x/etc/sudoers.d/20-alba-admin" || fail invalid_sudoers
 
   # New programs this version needs (e.g. a new font)

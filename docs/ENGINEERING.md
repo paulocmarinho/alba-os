@@ -58,14 +58,18 @@ GRUB ─ Plymouth ─ systemd
 | Shell scripts: `bash -n` and `shellcheck --severity=error` | CI |
 | Interface: TypeScript type-check and build | CI, update and ISO workflows |
 | Update package only contains paths `alba-admin` accepts, has its essentials and valid scripts | `tests/system/validate-package.sh`, CI and before publishing |
-| Updates install whole or not at all (power cut, failed start, removed files) | `tests/system/update-transaction.sh`, CI |
+| Updates install whole or not at all (power cut, failed start, removed files); signatures and older builds refused | `tests/system/update-transaction.sh`, CI |
 | Graphical session in a headless compositor, with screenshots | `tests/system/session.sh` (session-test workflow) |
 
 ## Safe updates
 
 `alba-admin update` installs an update as a transaction kept in `/var/lib/alba/update-transaction`:
 
-1. The package is downloaded, checked against its SHA-256, unpacked and validated (`check_package`: only
+1. The package is downloaded and checked against its SHA-256 (a broken download) and its Ed25519 signature
+   (`alba-update.tar.gz.sig`, made by the publish workflow with the repository secret
+   `ALBA_UPDATE_SIGNING_KEY`; the public half is `UPDATE_PUBLIC_KEY` in `alba-admin`). Nothing is
+   unpacked before the signature matches. A package from an older build than the installed one
+   (`build` in `build-info.json`) is refused. Then it is unpacked and validated (`check_package`: only
    Alba's paths, the essential files present, every bash script passes `bash -n`, sudoers passes `visudo`).
 2. Before any file changes, every file the update replaces or removes is copied to `backup/`, the files it
    adds are listed in `created`, and `phase` becomes `installing`.
@@ -91,13 +95,11 @@ Ordered by how much they reduce risk for users.
 1. **Boot test in CI.** Boot the ISO in QEMU (`-nographic`, OVMF), run the installer non-interactively
    against a virtual disk, reboot into the installed system and wait for `alba-session` to report ready.
    This would have caught the greetd black screen before it reached a real machine.
-2. **Sign the update package.** Today integrity relies on HTTPS plus a SHA-256 file from the same release.
-   Sign `alba-update.tar.gz` (minisign/ssh-keygen -Y) and ship the public key in the ISO.
-3. **Proper packaging.** Build Alba as an Arch package (`alba-os`) in a signed pacman repository instead of
+2. **Proper packaging.** Build Alba as an Arch package (`alba-os`) in a signed pacman repository instead of
    copying files; updates then go through pacman, with file ownership and clean removals.
-4. **systemd user units** instead of bash supervisors: `alba-server.service`, `alba-shell.service` with
+3. **systemd user units** instead of bash supervisors: `alba-server.service`, `alba-shell.service` with
    `Restart=on-failure`, journald logging and proper ordering against the compositor.
-5. **Per-user socket** instead of the fixed TCP port 7070, so two logged-in users never collide and other
+4. **Per-user socket** instead of the fixed TCP port 7070, so two logged-in users never collide and other
    local users can't reach the API (UNIX socket with peer credentials, or a per-session random port).
 7. **Reproducible ISO**: pin the Arch Linux Archive snapshot date used by archiso so the same commit always
    builds the same system; record it in `build-info.json`.
